@@ -1,0 +1,66 @@
+# =============================================================================
+# Batterijstrategie – apart apparaat (optioneel)
+# Plaats dit bestand naast batterijstrategie.yaml in /config/packages/ en
+# herlaad daarna "Alle YAML-configuratie" (Ontwikkelaarshulpmiddelen > YAML).
+#
+# Meet het verbruik van één apparaat (bijvoorbeeld de airco) apart, met een
+# eigen energiemeter. Zodra dit bestand er staat (de strategie kijkt of
+# input_text.strategie_apparaat_meting bestaat) en de meter hieronder is
+# ingevuld:
+#   - leert het gewone verbruiksprofiel het huisverbruik ZONDER het apparaat;
+#   - leert het apparaatprofiel (input_text.strategie_apparaat_profiel_per_uur)
+#     het verbruik van het apparaat, alleen als Apparaat vandaag aan staat;
+#   - telt de planner het apparaatprofiel per dag mee: voor de kwartieren van
+#     vandaag als Apparaat vandaag (input_boolean.strategie_apparaat_meenemen)
+#     aan staat, voor die van morgen als Apparaat morgen
+#     (input_boolean.strategie_apparaat_meenemen_morgen) aan staat.
+# Om middernacht neemt Apparaat vandaag de stand van Apparaat morgen over
+# (automatisering_apparaat_dagwissel.yaml); Apparaat morgen blijft staan.
+# Zet beide uit als het apparaat een tijd niet gebruikt wordt (de airco
+# buiten het stookseizoen): de planner rekent dan zonder, en het geleerde
+# apparaatprofiel blijft bewaard tot je hem weer aanzet.
+# Haal je dit bestand weg, dan leert het gewone profiel weer het hele
+# huisverbruik (inclusief het apparaat).
+# =============================================================================
+
+template:
+  # ── Strategie bronnen apparaat ────────────────────────────────────────────
+  # Vul de entity_id van de energiemeter van het apparaat in.
+  #   energie   totaal verbruik van het apparaat (meterstand, Wh, kWh of MWh),
+  #             geen vermogen in W. Leeg ("") = module staat stil: het gewone
+  #             profiel leert dan het hele huisverbruik.
+  #   naam      naam van het apparaat op het dashboard
+  - sensor:
+      - name: "Strategie bronnen apparaat"
+        unique_id: strategie_bronnen_apparaat
+        icon: mdi:power-plug-outline
+        state: "ok"
+        attributes:
+          # Voorbeeld: sensor.airco_energie
+          energie: ""
+          naam: "Airco"
+
+input_boolean:
+  strategie_apparaat_meenemen:
+    name: Strategie apparaat vandaag
+    icon: mdi:power-plug-outline
+  strategie_apparaat_meenemen_morgen:
+    name: Strategie apparaat morgen
+    icon: mdi:calendar-arrow-right
+
+# Opslag: apparaatprofiel (24 waarden in W) en de laatste meterstand van het
+# apparaat (tijd;meterstand in kWh, tijd gelijk aan die van
+# input_text.strategie_kwartiermeting).
+input_text:
+  strategie_apparaat_profiel_per_uur:
+    name: Strategie apparaatprofiel per uur
+    icon: mdi:chart-timeline-variant
+    min: 0
+    max: 255
+    mode: text
+  strategie_apparaat_meting:
+    name: Strategie apparaat meting
+    icon: mdi:meter-electric-outline
+    min: 0
+    max: 255
+    mode: text
