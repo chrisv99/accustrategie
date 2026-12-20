@@ -255,9 +255,22 @@ def test_vol_pas_bij_laadlimiet():
     ]
 
 
-def test_onbekende_soc_limiet_is_niet_vol():
+def test_onbekende_soc_limiet_dan_het_percentage():
     st, ap = Sturing(), NepAccupilot()
-    draai(
-        st, ap, [stand(t, letter="C", soc=100, soc_limiet=None) for t in tijden(0.25)]
-    )
-    assert [o.modus for _, o in ap.wissels] == ["Snel laden"]
+    standen = [stand(t, letter="C", soc=100, soc_limiet=None) for t in tijden(0.25)]
+    draai(st, ap, standen)
+    assert [o.modus for _, o in ap.wissels] == ["Alleen laden"]
+
+
+def test_maximum_onder_100_gewoon_het_percentage():
+    """Maximum 90%: vol op 90%, de laadlimiet speelt dan geen rol."""
+    st, ap = Sturing(), NepAccupilot()
+    standen = [
+        stand(t, letter="C", soc=85 if t < T0 + 300 else 90, max_soc=90, soc_limiet=0)
+        for t in tijden(0.25)
+    ]
+    draai(st, ap, standen)
+    assert [(t - T0, o.modus) for t, o in ap.wissels] == [
+        (0, "Snel laden"),
+        (300, "Alleen laden"),
+    ]

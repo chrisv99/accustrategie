@@ -9,9 +9,10 @@ zelf koos. De regels hieronder zorgen dat dat alleen gebeurt als het moet.
    het kwartier (nieuw percentage, nieuwe prijzen) verandert de opdracht niet;
    het nieuwe plan geldt vanaf het volgende kwartier.
 2. Twee uitzonderingen, alleen in één richting:
-   - snel laden of een laadreeks en de accu is vol: Alleen laden. Vol is pas
-     vol als Accupilot 'Laadlimiet bereikt' meldt (SOC-limiet 1), niet al bij
-     het maximale percentage;
+   - snel laden of een laadreeks en de accu is vol: Alleen laden. Vol is het
+     maximale percentage. Alleen bij een maximum van 100% wacht de sturing tot
+     Accupilot 'Laadlimiet bereikt' meldt (SOC-limiet 1), zodat de accu af en
+     toe echt helemaal vol laadt;
    - snel ontladen of een ontlaadreeks en de accu zit op de reserve:
      Nul op de meter.
    Dat blijft zo zolang het plan blijft laden of ontladen, ook in de volgende
@@ -60,7 +61,7 @@ class Stand:
     snel_laadvermogen: float
     snel_ontlaadvermogen: float
     # SOC-limiet van Accupilot: 0 normaal, 1 laadlimiet, 2 ontlaadlimiet;
-    # None = onbekend (dan geldt de accu niet als vol).
+    # None = onbekend (dan geldt alleen het percentage).
     soc_limiet: int | None = None
 
 
@@ -147,7 +148,7 @@ class Sturing:
             self._reserve = False
         if self._vol and s.soc < s.max_soc - VOL_LOS_PROCENT:
             self._vol = False
-        if s.letter == "C" and (self._vol or s.soc_limiet == 1):
+        if s.letter == "C" and (self._vol or _vol(s)):
             self._vol = True
             gewenst = "Alleen slim opladen"
         elif s.letter == "X" and (self._reserve or s.soc <= s.min_soc + RESERVE * 100):
@@ -174,10 +175,19 @@ class Sturing:
         ontlaadt = huidig.modus == "Snel ontladen" or (
             huidig.modus == "Handmatig" and (huidig.vermogen or 0) < 0
         )
-        if laadt and s.soc_limiet == 1:
+        if laadt and _vol(s):
             self._vol = True
             return opdracht_voor("Alleen slim opladen", "Geen", s.vm, 0, 0)
         if ontlaadt and s.soc <= s.min_soc + RESERVE * 100:
             self._reserve = True
             return opdracht_voor("Nul op de meter", "Geen", s.vm, 0, 0)
         return huidig
+
+
+def _vol(s: Stand) -> bool:
+    """Is de accu vol? Op het maximum; bij 100% pas met de laadlimiet."""
+    if s.soc_limiet == 1:
+        return True
+    if s.soc < s.max_soc - 0.5:
+        return False
+    return not (s.max_soc >= 100 and s.soc_limiet == 0)
