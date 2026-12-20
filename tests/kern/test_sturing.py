@@ -41,6 +41,7 @@ class NepAccupilot:
 
 def stand(nu, letter="N", reeks="Geen", soc=50.0, **kw) -> Stand:
     basis = dict(
+        soc_limiet=1 if soc >= 100 else (2 if soc <= 30 else 0),
         nu=nu,
         actief=True,
         externe_opdrachten=True,
@@ -237,3 +238,26 @@ def test_doorlopende_dag_zonder_terugval_en_wissels_alleen_op_kwartiergrens():
         (t - T0) % 900 == 0 or o.modus in ("Alleen laden", "Nul op de meter")
         for t, o in ap.wissels
     )
+
+
+def test_vol_pas_bij_laadlimiet():
+    """100% maar nog geen laadlimiet (de BMS balanceert nog): door met laden.
+    Pas als Accupilot 'Laadlimiet bereikt' meldt, wordt het Alleen laden."""
+    st, ap = Sturing(), NepAccupilot()
+    standen = [
+        stand(t, letter="C", soc=100, soc_limiet=1 if t >= T0 + 600 else 0)
+        for t in tijden(0.5)
+    ]
+    draai(st, ap, standen)
+    assert [(t - T0, o.modus) for t, o in ap.wissels] == [
+        (0, "Snel laden"),
+        (600, "Alleen laden"),
+    ]
+
+
+def test_onbekende_soc_limiet_is_niet_vol():
+    st, ap = Sturing(), NepAccupilot()
+    draai(
+        st, ap, [stand(t, letter="C", soc=100, soc_limiet=None) for t in tijden(0.25)]
+    )
+    assert [o.modus for _, o in ap.wissels] == ["Snel laden"]
