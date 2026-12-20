@@ -11,6 +11,12 @@ en geeft de batterij opdrachten via de integratie Accupilot.
 
 - Stap 1: de rekenkern (prijzen, invoer, planner, simulatie, reeks en gewenste
   modus) in puur Python, met het bewijs dat de uitkomst gelijk is aan v0.5.
+- Stap 2: aansluiting op Accupilot. De planner rekent met de start- en
+  stopgrenzen en marges van Nul op de meter; een los kwartier snel laden of
+  ontladen wordt Snel laden/ontladen, een reeks Handmatig met het
+  reeksvermogen. De fasebeperking vervalt: die doet Accupilot, en de
+  strategie plant elk kwartier opnieuw vanaf het werkelijke percentage.
+  `python -m tests.kern.vergelijk` vergelijkt de kosten met v0.5.
 
 ## Tests
 

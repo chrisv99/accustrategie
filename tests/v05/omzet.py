@@ -35,7 +35,8 @@ def _zon(s: Scenario, morgen: bool) -> list[Zonperiode]:
     ]
 
 
-def bereken_kern(s: Scenario) -> Uitkomst:
+def kern_invoer(s: Scenario):
+    """Prijzen, invoer, batterij, instellingen, vermogens en nu voor de kern."""
     nu = s.nu.timestamp()
     pi = Prijsinstellingen(
         opslag=s.opslag,
@@ -88,6 +89,11 @@ def bereken_kern(s: Scenario) -> Uitkomst:
         if s.reeks
         else Vermogens(s.gielz_laad, s.gielz_ontlaad, None)
     )
+    return pr, iv, bat, inst, vm, nu
+
+
+def bereken_kern(s: Scenario) -> Uitkomst:
+    pr, iv, bat, inst, vm, nu = kern_invoer(s)
     pu = bereken(pr, iv, bat, inst, vm, nu, s.vorige_modus, s.vorige_reeks)
     sim = pu.simulatie
     return Uitkomst(

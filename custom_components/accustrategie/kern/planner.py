@@ -61,6 +61,55 @@ class Vermogens:
     laad: float
     ontlaad: float
     reeks: float | None
+    # Plafond in Nul op de meter, Alleen laden en Alleen ontladen. None = gelijk
+    # aan laad/ontlaad (zo rekent v0.5). Bij Accupilot: max. (ont)laadvermogen.
+    nom_laad: float | None = None
+    nom_ontlaad: float | None = None
+
+
+@dataclass(frozen=True)
+class Regelgrenzen:
+    """Start- en stopgrenzen van Nul op de meter in Accupilot (W).
+
+    Een kwartier telt zonne-overschot alleen als laadbaar als het gemiddelde
+    overschot boven *laden starten bij* ligt; de batterij laadt dan het
+    overschot min de oplaadmarge. Ontladen gebeurt alleen als de gemiddelde
+    vraag boven *ontladen starten bij* ligt; de batterij levert dan de vraag
+    plus de ontlaadmarge (die marge gaat het net op). Voor het lopende kwartier
+    telt wat de batterij nu doet: laadt of ontlaadt hij al, dan gelden de
+    stopgrenzen in plaats van de startgrenzen.
+    """
+
+    laden_starten_bij: float
+    laden_stoppen_onder: float
+    oplaadmarge: float
+    ontladen_starten_bij: float
+    ontladen_stoppen_onder: float
+    ontlaadmarge: float
+    richting_nu: int = 0  # +1 laadt nu, -1 ontlaadt nu, 0 staat stil
+
+
+def _grenzen(
+    g: Regelgrenzen, R: float, sur: float, dt: float, lopend: bool
+) -> tuple[float, float, float]:
+    """(dekbare vraag, laadbaar overschot, ontlaadmarge) in kWh."""
+    if dt <= 0:
+        return 0, 0, 0
+    vraag_w = R / dt * 1000
+    over_w = sur / dt * 1000
+    r = g.richting_nu if lopend else 0
+    if r < 0:
+        ontladen = vraag_w + g.ontlaadmarge >= g.ontladen_stoppen_onder
+    else:
+        ontladen = vraag_w > g.ontladen_starten_bij
+    if r > 0:
+        laden = over_w - g.oplaadmarge >= g.laden_stoppen_onder
+    else:
+        laden = over_w > g.laden_starten_bij
+    D = R if ontladen else 0
+    M = g.ontlaadmarge * dt / 1000 if ontladen else 0
+    Z = max(sur - g.oplaadmarge * dt / 1000, 0) if laden else 0
+    return D, Z, M
 
 
 @dataclass(frozen=True)
@@ -121,6 +170,7 @@ def plan_maken(
     blok: int,
     rest: float,
     vorige_modus: str | None,
+    g: Regelgrenzen | None = None,
 ) -> str:
     """Het plan: één letter per interval, '.' voor voorbije intervallen.
 
@@ -141,8 +191,8 @@ def plan_maken(
     prk = vm.reeks / 1000 if vm.reeks is not None else None
     pmax = min(vm.laad / 1000, prk) if prk is not None else vm.laad / 1000
     pout = min(vm.ontlaad / 1000, prk) if prk is not None else vm.ontlaad / 1000
-    plN = vm.laad / 1000
-    poN = vm.ontlaad / 1000
+    plN = (vm.nom_laad if vm.nom_laad is not None else vm.laad) / 1000
+    poN = (vm.nom_ontlaad if vm.nom_ontlaad is not None else vm.ontlaad) / 1000
     cap = bat.capaciteit
     minsoc, maxsoc, soc = bat.min_soc, bat.max_soc, bat.soc
     blokf = float(blok)
@@ -171,10 +221,14 @@ def plan_maken(
     hl: list[float] = []
     pvh: list[float] = []
     dtb: list[float] = []
+    hd: list[float] = []  # met grenzen: dekbare vraag per blok
+    hz: list[float] = []  # laadbaar zonne-overschot
+    hm: list[float] = []  # ontlaadmarge
     for b in range(nb):
         a = b * bs
         z = min(a + bs, n)
         w = ip = ep = l_ = pv = 0
+        sd = sz = sm = 0.0
         for q in range(a, z):
             wq = 0 if q < kw else (rest if q == kw else 1)
             w = w + wq
@@ -182,6 +236,15 @@ def plan_maken(
             ep = ep + exl[q] * wq
             l_ = l_ + sl[q] * wq
             pv = pv + spv[q] * wq
+            if g is not None and wq > 0:
+                Lq, pq = sl[q] * wq, spv[q] * wq
+                d_, z_, m_ = _grenzen(
+                    g, Lq - min(Lq, pq), pq - min(Lq, pq), wq * slot_s / 3600, q == kw
+                )
+                sd, sz, sm = sd + d_, sz + z_, sm + m_
+        hd.append(sd)
+        hz.append(sz)
+        hm.append(sm)
         if w > 0:
             hp.append(ip / w)
             hk.append(ep / w)
@@ -210,22 +273,25 @@ def plan_maken(
         dr = min(Lh, pvx)
         R = Lh - dr
         sur = pvx - dr
+        D, Z, M = (R, sur, 0) if g is None else (min(hd[t], R), min(hz[t], sur), hm[t])
         Vn = VV[0]
         Vc: list[float] = []
         for ei in range(21):
             en = lo + ei * step
-            oN = min(R / eta_o, max(en, 0), cO)
-            sN = min(sur, (U - en + oN) / eta_l, cL)
-            fi = min(max((en - oN + sN * eta_l - ed - lo) / step, 0), 20)
+            oN = min(D / eta_o, max(en, 0), cO)
+            mN = M if oN > 0 else 0
+            sN = min(Z, (U - en + oN) / eta_l, cL)
+            fi = min(max((en - oN - mN / eta_o + sN * eta_l - ed - lo) / step, 0), 20)
             ii = min(int(fi), 19)
             best = (
                 -(R - oN * eta_o) * p
                 + (sur - sN) * k
                 - wear * oN * eta_o
+                + mN * k
                 + Vn[ii] * (1 - (fi - ii))
                 + Vn[ii + 1] * (fi - ii)
             )
-            sH = min(sur, (U - en) / eta_l, cL)
+            sH = min(Z, (U - en) / eta_l, cL)
             fi = min(max((en + sH * eta_l - ed - lo) / step, 0), 20)
             ii = min(int(fi), 19)
             q = (
@@ -236,12 +302,13 @@ def plan_maken(
             )
             if q > best:
                 best = q
-            fi = min(max((en - oN - ed - lo) / step, 0), 20)
+            fi = min(max((en - oN - mN / eta_o - ed - lo) / step, 0), 20)
             ii = min(int(fi), 19)
             q = (
                 -(R - oN * eta_o) * p
                 + sur * k
                 - wear * oN * eta_o
+                + mN * k
                 + Vn[ii] * (1 - (fi - ii))
                 + Vn[ii + 1] * (fi - ii)
             )
@@ -293,29 +360,33 @@ def plan_maken(
         dr = min(Lh, pvx)
         R = Lh - dr
         sur = pvx - dr
+        D, Z, M = (R, sur, 0) if g is None else (min(hd[t], R), min(hz[t], sur), hm[t])
         Vn = VV[t - hnow + 1]
         en = en_nu
-        oN = min(R / eta_o, max(en, 0), cO)
-        sN = min(sur, (U - en + oN) / eta_l, cL)
-        e2N = en - oN + sN * eta_l - ed
+        oN = min(D / eta_o, max(en, 0), cO)
+        mN = M if oN > 0 else 0
+        sN = min(Z, (U - en + oN) / eta_l, cL)
+        e2N = en - oN - mN / eta_o + sN * eta_l - ed
         fi, ii = plek(e2N)
         qN = (
             -(R - oN * eta_o) * p
             + (sur - sN) * k
             - wear * oN * eta_o
+            + mN * k
             + Vn[ii] * (1 - (fi - ii))
             + Vn[ii + 1] * (fi - ii)
         )
-        sH = min(sur, (U - en) / eta_l, cL)
+        sH = min(Z, (U - en) / eta_l, cL)
         e2H = en + sH * eta_l - ed
         fi, ii = plek(e2H)
         qH = -R * p + (sur - sH) * k + Vn[ii] * (1 - (fi - ii)) + Vn[ii + 1] * (fi - ii)
-        e2O = en - oN - ed
+        e2O = en - oN - mN / eta_o - ed
         fi, ii = plek(e2O)
         qO = (
             -(R - oN * eta_o) * p
             + sur * k
             - wear * oN * eta_o
+            + mN * k
             + Vn[ii] * (1 - (fi - ii))
             + Vn[ii + 1] * (fi - ii)
         )
@@ -415,6 +486,7 @@ def simuleren(
     vm: Vermogens,
     rest: float,
     reeks: str,
+    g: Regelgrenzen | None = None,
 ) -> Simulatie | None:
     """Verwacht verloop van de batterij als het plan wordt gevolgd."""
     n = len(prijzen.importprijs)
@@ -447,6 +519,8 @@ def simuleren(
     pos = pout * dt
     pmsR = min(pmax, prk) * dt if prk is not None else pms
     posR = min(pout, prk) * dt if prk is not None else pos
+    pmsN = (vm.nom_laad / 1000 * dt) if vm.nom_laad is not None else pms
+    posN = (vm.nom_ontlaad / 1000 * dt) if vm.nom_ontlaad is not None else pos
     en_nu = e0
     rk: list[bool] = []
     socs: list[float | None] = []
@@ -470,6 +544,7 @@ def simuleren(
         dr = min(Lh, pvx)
         R = Lh - dr
         sur = pvx - dr
+        D, Z, M = (R, sur, 0) if g is None else _grenzen(g, R, sur, f * dt, t == kw)
         en = en_nu
         inr = prk is not None and (
             (t > 0 and dp[t - 1] == m)
@@ -480,24 +555,27 @@ def simuleren(
             )
         )
         if m == "H":
-            sH = min(sur, (U - en) / eta_l, pms * f)
+            sH = min(Z, (U - en) / eta_l, pmsN * f)
             e2, gc, sc, ud, xd = en + sH * eta_l, 0, sH, 0, 0
         elif m == "C":
             tC = min((pmsR if inr else pms) * f, (U - en) / eta_l)
             fC = min(sur, tC)
             e2, gc, sc, ud, xd = en + tC * eta_l, tC - fC, fC, 0, 0
         elif m == "O":
-            oO = min(R / eta_o, max(en, 0), pos * f / eta_o)
-            e2, gc, sc, ud, xd = en - oO, 0, 0, oO * eta_o, 0
+            oO = min(D / eta_o, max(en, 0), posN * f / eta_o)
+            mO = M if oO > 0 else 0
+            e2, gc, sc, ud, xd = en - oO - mO / eta_o, 0, 0, oO * eta_o, mO
         elif m == "X":
             oX = min((posR if inr else pos) * f / eta_o, max(en - xr, 0))
             dX = oX * eta_o
             tl = min(R, dX)
             e2, gc, sc, ud, xd = en - oX, 0, 0, tl, dX - tl
         else:
-            oN = min(R / eta_o, max(en, 0), pos * f / eta_o)
-            sN = min(sur, (U - en + oN) / eta_l, pms * f)
-            e2, gc, sc, ud, xd = en - oN + sN * eta_l, 0, sN, oN * eta_o, 0
+            oN = min(D / eta_o, max(en, 0), posN * f / eta_o)
+            mN = M if oN > 0 else 0
+            sN = min(Z, (U - en + oN) / eta_l, pmsN * f)
+            e2 = en - oN - mN / eta_o + sN * eta_l
+            gc, sc, ud, xd = 0, sN, oN * eta_o, mN
         rk.append(bool(inr) and m in ("C", "X"))
         en_nu = min(max(e2 - ed * f, -cap * minsoc / 100), U)
         socs.append(rond(minsoc + en_nu / cap * 100, 3))
@@ -546,6 +624,7 @@ def bereken(
     nu: float,
     vorige_modus: str | None,
     vorige_reeks: str | None,
+    g: Regelgrenzen | None = None,
 ) -> Planuitkomst:
     """Het hele planner-blok: planblok, plan, reeks, simulatie, gewenste modus.
 
@@ -569,9 +648,9 @@ def bereken(
         and blok is not None
     ):
         rest = rest_van_interval(prijzen, nu)
-        plan = plan_maken(prijzen, invoer, bat, inst, vm, blok, rest, vorige_modus)
+        plan = plan_maken(prijzen, invoer, bat, inst, vm, blok, rest, vorige_modus, g)
         reeks = reeks_nu(plan, prijzen.kwartier_nu, vm, vorige_reeks)
-        sim = simuleren(plan, prijzen, invoer, bat, inst, vm, rest, reeks)
+        sim = simuleren(plan, prijzen, invoer, bat, inst, vm, rest, reeks, g)
     elif vm is not None and prijzen is not None:
         reeks = reeks_nu(None, prijzen.kwartier_nu, vm, vorige_reeks)
     modus = gewenste_modus(plan, prijzen, bat) if prijzen and bat else None
@@ -585,6 +664,7 @@ __all__ = [
     "Batterij",
     "Planinstellingen",
     "Planuitkomst",
+    "Regelgrenzen",
     "Simulatie",
     "Vermogens",
     "bereken",
