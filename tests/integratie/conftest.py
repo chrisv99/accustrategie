@@ -54,6 +54,7 @@ class Huis:
 
     def __init__(self, hass: HomeAssistant, freezer) -> None:
         self.hass, self.freezer = hass, freezer
+        self.voor = "thuis"
         self.opdracht: tuple | None = None
         self.eind: float = 0
         self.eigen_modus = "Nul op de meter"
@@ -108,8 +109,9 @@ class Huis:
     def ap(self, domein: str, key: str, waarde, **attr) -> None:
         reg = er.async_get(self.hass)
         # Bewust andere namen dan accupilot_*: alleen de unique_id telt.
+        naam = f"{self.voor}_{key}"
         e = reg.async_get_or_create(
-            domein, "accupilot", f"accupilot_{key}", suggested_object_id=f"thuis_{key}"
+            domein, "accupilot", f"accupilot_{key}", suggested_object_id=naam
         )
         self.hass.states.async_set(e.entity_id, str(waarde), attr)
 
@@ -153,7 +155,7 @@ class Huis:
             self.noteer()
             # Zoals echt: na een opdracht ververst Accupilot zijn sensoren.
             self.tik = getattr(self, "tik", 0) + 1
-            e = "sensor.thuis_laadpercentage"
+            e = f"sensor.{self.voor}_laadpercentage"
             self.hass.states.async_set(
                 e, self.hass.states.get(e).state, {"tik": self.tik}
             )
@@ -179,7 +181,9 @@ class Huis:
         self.hass.services.async_register("accupilot", "stop_opdracht", stop)
 
     def extern(self) -> bool:
-        return self.hass.states.get("switch.thuis_externe_opdrachten").state == "on"
+        return (
+            self.hass.states.get(f"switch.{self.voor}_externe_opdrachten").state == "on"
+        )
 
     def zet_extern(self, aan: bool) -> None:
         if not aan:

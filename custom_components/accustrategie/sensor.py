@@ -19,6 +19,7 @@ from homeassistant.util import dt as dt_util
 from . import const as c
 from .coordinator import AccustrategieEntry, Coordinator
 from .entity import AccustrategieEntity
+from .kern.opdracht import NAAR_ACCUPILOT
 from .kern.werkelijk import Dag
 
 DIAG = EntityCategory.DIAGNOSTIC
@@ -177,7 +178,16 @@ SENSOREN = (
         key="gewenste_modus",
         name="Gewenste modus",
         icon="mdi:battery-sync",
-        lees=lambda co: co.data.uitkomst.gewenste_modus,
+        # In de namen van Accupilot; de letter in het plan is die van v0.5.
+        lees=lambda co: NAAR_ACCUPILOT.get(
+            co.data.uitkomst.gewenste_modus, co.data.uitkomst.gewenste_modus
+        ),
+    ),
+    Sensor(
+        key="huidige_modus",
+        name="Huidige modus",
+        icon="mdi:home-battery",
+        lees=lambda co: co.huidige_modus,
     ),
     Sensor(
         key="reeks",
@@ -197,9 +207,11 @@ SENSOREN = (
         name="Controle",
         icon="mdi:clipboard-check-outline",
         entity_category=DIAG,
-        lees=lambda co: len(co.meldingen),
+        lees=lambda co: len(co.fouten) + len(co.waarschuwingen),
         attributen=lambda co: {
-            "meldingen": co.meldingen,
+            "fouten": co.fouten,
+            "waarschuwingen": co.waarschuwingen,
+            "in_orde": co.in_orde,
             "apparaat_naam": co.apparaat_naam,
             "apparaat_module": co.bron(c.CONF_APPARAAT_ENERGIE) is not None,
         },
@@ -243,7 +255,9 @@ class StrategieSensor(AccustrategieEntity, SensorEntity):
             "laden_zon",
             "ontladen_huis",
             "ontladen_net",
-            "meldingen",
+            "fouten",
+            "waarschuwingen",
+            "in_orde",
         }
     )
 

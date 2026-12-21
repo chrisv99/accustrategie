@@ -91,7 +91,9 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
         self._res: Resultaat | None = None
         self._slot = asyncio.Lock()
         self._prijslijsten: list[Prijzen] = []
-        self.meldingen: list[str] = []
+        self.fouten: list[str] = []  # zonder dit geen plan of verkeerde cijfers
+        self.waarschuwingen: list[str] = []
+        self.in_orde: list[str] = []
         self.laatst_verzonden: datetime | None = None
         self.laatste_fout: str | None = None
 
@@ -127,7 +129,14 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
         )
         direct = [
             e
-            for k in (c.AP_EXTERNE_OPDRACHTEN, c.AP_SOC, c.AP_SOC_LIMIET, c.AP_MODUS)
+            for k in (
+                c.AP_EXTERNE_OPDRACHTEN,
+                c.AP_SOC,
+                c.AP_SOC_LIMIET,
+                c.AP_MODUS,
+                c.AP_OPDRACHT,
+                c.AP_STURING,
+            )
             if (e := self.accupilot.entiteit(k))
         ]
         if direct:
@@ -171,7 +180,7 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
             self._plan_bijgewerkt = res.nu
             self._vorige_modus = res.uitkomst.gewenste_modus
         self._vorige_reeks = res.uitkomst.reeks
-        self.meldingen = self._controleer(res)
+        self._controleer(res)
         await self._async_stuur()
         return res
 
@@ -313,6 +322,12 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
             return "Leest alleen mee"
         return "Stuurt"
 
+    @property
+    def huidige_modus(self) -> str | None:
+        """Wat Accupilot nu volgt: een opdracht, anders de eigen modus."""
+        o = self.accupilot.tekst(c.AP_OPDRACHT)
+        return o if o not in (None, "Geen") else self.accupilot.tekst(c.AP_MODUS)
+
     # ── Meten en bijleren ──────────────────────────────────────────────────
 
     async def _async_kwartier(self, _nu: datetime) -> None:
@@ -370,47 +385,89 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
 
     # ── Controle ───────────────────────────────────────────────────────────
 
-    def _controleer(self, res: Resultaat) -> list[str]:
-        """Meldingen voor het blok Controle op het dashboard."""
-        m: list[str] = []
+    def _controleer(self, res: Resultaat) -> None:
+        """Vul de lijsten voor het blok Controle op het dashboard."""
+        fout: list[str] = []
+        let: list[str] = []
+        goed: list[str] = []
         g, ap = self.gegevens, self.accupilot
-        m += controleer_nordpool(self.hass.states.get(self.conf[c.CONF_NORDPOOL]))
+        inst, knop = g.instellingen, g.schakelaars
+        module = self.bron(c.CONF_APPARAAT_ENERGIE)
+
+        # Bronnen
+        fout += controleer_nordpool(self.hass.states.get(self.conf[c.CONF_NORDPOOL]))
         for k in (
             c.CONF_P1_AFNAME,
             c.CONF_P1_TERUGLEVERING,
             c.CONF_ZON_OPBRENGST,
             c.CONF_APPARAAT_ENERGIE,
         ):
-            if (e := self.bron(k)) and (f := controleer_meter(self.hass, e)):
-                m.append(f)
+            if e := self.bron(k):
+                if f := controleer_meter(self.hass, e):
+                    fout.append(f)
+                elif meterstand(self.hass, e) is None:
+                    fout.append(f"{e} is niet beschikbaar")
         for k in (c.CONF_ZON_VANDAAG, c.CONF_ZON_MORGEN):
             if (e := self.bron(k)) and solcast(self.hass, e) is None:
-                m.append(f"{e} heeft geen bruikbare zonvoorspelling")
+                fout.append(f"{e} heeft geen bruikbare zonvoorspelling")
+        if knop["zonbonus"] and None in zon_op_onder(self.hass):
+            fout.append("De zonbonus staat aan, maar de integratie Zon ontbreekt")
+
+        # Instellingen
         nodig = [
             i.naam
             for i in c.INSTELLINGEN
-            if g.instellingen[i.key] is None
-            and (i.key != "zonbonus_percentage" or g.schakelaars["zonbonus"])
+            if inst[i.key] is None
+            and (i.key != "zonbonus_percentage" or knop["zonbonus"])
         ]
         if nodig:
-            m.append(f"Nog niet ingesteld: {', '.join(nodig)}")
-        if g.schakelaars["zonbonus"] and None in zon_op_onder(self.hass):
-            m.append("De zonbonus staat aan, maar de integratie Zon ontbreekt")
+            fout.append(f"Nog niet ingesteld: {', '.join(nodig)}")
+        for i in c.INSTELLINGEN:
+            if i.key in ("btw", "energiebelasting", "opslag") and inst[i.key] == 0:
+                let.append(f"{i.naam} staat op 0: klopt dat?")
+            if (
+                i.key.startswith(("rendement", "laadvermogen", "ontlaad", "vermogen"))
+                and inst[i.key] == i.laag
+            ):
+                let.append(
+                    f"{i.naam} staat op het minimum ({i.laag:g} {i.eenheid}): "
+                    "klopt dat?"
+                )
+        if inst["leertempo"] == 0:
+            let.append("Leertempo staat op 0: het verbruiksprofiel leert niet bij")
+
+        # Accupilot
         if ap.entiteit(c.AP_SOC) is None:
-            m.append("Accupilot is niet gevonden")
-        elif res.bat is None or res.vm is None and not nodig:
-            m.append("Accupilot geeft niet alle waarden door")
-        if not g.profiel:
-            m.append(
-                "Het verbruiksprofiel is nog leeg; bij de eerste twee metingen "
-                "wordt het gevuld"
-            )
+            fout.append("Accupilot is niet gevonden")
+        elif res.bat is None or (res.vm is None and not nodig):
+            fout.append("Accupilot geeft niet alle waarden door")
         eigen = ap.tekst(c.AP_MODUS)
         if eigen is not None and eigen != c.EIGEN_MODUS_GEWENST:
-            m.append(
+            let.append(
                 f"De eigen modus van Accupilot staat op {eigen}. Valt het plan weg, "
                 "of na een herstart, dan geldt die modus. Aangeraden: "
                 f"{c.EIGEN_MODUS_GEWENST}"
+            )
+
+        # Profielen en het aparte apparaat
+        if not g.profiel:
+            let.append(
+                "Het verbruiksprofiel is nog leeg; bij de eerste twee metingen "
+                "wordt het gevuld"
+            )
+        if module:
+            mee = {True: "mee", False: "niet mee"}
+            goed.append(
+                f"Apart apparaat ({self.apparaat_naam}): "
+                f"vandaag {mee[knop['apparaat_vandaag']]}, "
+                f"morgen {mee[knop['apparaat_morgen']]}"
+                + ("" if g.apparaat_profiel else " (profiel nog leeg)")
+            )
+        elif g.apparaat_profiel or knop["apparaat_vandaag"] or knop["apparaat_morgen"]:
+            let.append(
+                "Er is geen meter voor het aparte apparaat gekozen: het "
+                "apparaatprofiel en de knoppen vandaag en morgen tellen niet mee. "
+                "Kies de meter bij de bronnen"
             )
         for s in c.SCHAKELAARS:
             if s.v05 is None or not s.key.startswith("apparaat"):
@@ -419,11 +476,16 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
             if (
                 oud is not None
                 and oud.state in ("on", "off")
-                and (oud.state == "on") != g.schakelaars[s.key]
+                and (oud.state == "on") != knop[s.key]
             ):
-                m.append(
+                let.append(
                     f"input_boolean.{s.v05} (v0.5) staat anders dan "
                     f"'{s.naam}'. Stuurt een automatisering, bijvoorbeeld het "
                     "verwarmingsproject, nog de oude knop?"
                 )
-        return m
+        goed.append(
+            "Prijzen per uur (gemiddelde van 4 kwartieren)"
+            if knop["uurprijzen"]
+            else "Prijzen per kwartier"
+        )
+        self.fouten, self.waarschuwingen, self.in_orde = fout, let, goed

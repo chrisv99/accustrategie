@@ -30,7 +30,7 @@ async def test_installeren(hass, huis) -> None:
     assert huis.staat("number.accustrategie_vermogen_bij_reeks") == "3500"
     for s in ("prijzen", "invoer", "plan", "simulatie"):
         assert huis.staat(f"sensor.accustrategie_{s}") == "unavailable"
-    m = hass.states.get("sensor.accustrategie_controle").attributes["meldingen"]
+    m = hass.states.get("sensor.accustrategie_controle").attributes["fouten"]
     assert any("Nog niet ingesteld" in x and "Btw" in x for x in m)
 
 
@@ -186,7 +186,7 @@ async def test_oude_apparaatknop_wijkt_af(hass, huis) -> None:
 
     def meldingen():
         a = hass.states.get("sensor.accustrategie_controle").attributes
-        return [x for x in a["meldingen"] if "strategie_apparaat_meenemen" in x]
+        return [x for x in a["waarschuwingen"] if "strategie_apparaat_meenemen" in x]
 
     assert len(meldingen()) == 1
     await hass.services.async_call(

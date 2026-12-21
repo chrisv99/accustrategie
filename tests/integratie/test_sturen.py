@@ -155,7 +155,7 @@ async def test_leest_alleen_mee_en_eigen_modus(hass, huis) -> None:
     await huis.start()
     await huis.loop(1)
     assert huis.staat("sensor.accustrategie_sturing") == "Leest alleen mee"
-    m = hass.states.get("sensor.accustrategie_controle").attributes["meldingen"]
+    m = hass.states.get("sensor.accustrategie_controle").attributes["waarschuwingen"]
     assert any("Standby" in x for x in m)
 
 
