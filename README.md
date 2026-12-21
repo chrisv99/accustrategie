@@ -35,8 +35,9 @@ Versie 0.1.0. De opvolger van batterijstrategie v0.5 (YAML-pakket).
 
 **Stappen**
 
-1. Zet de map `custom_components/accustrategie` in `/config/custom_components/`
-   en herstart Home Assistant.
+1. Voeg `https://github.com/chrisv99/accustrategie` toe als eigen repository in
+   HACS (Marketplace), categorie *Integratie*. Installeer *Accustrategie* en
+   herstart Home Assistant.
 2. Ga naar **Instellingen > Apparaten en diensten > Integratie toevoegen** en
    kies **Accustrategie**.
 3. Kies je bronnen. Klopt een sensor niet, dan staat erbij wat er mis is.
