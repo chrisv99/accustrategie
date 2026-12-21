@@ -70,17 +70,10 @@ views:
       name: Sturing door het plan
       grid_options:
         columns: 6
-    - type: tile
-      entity: switch.accupilot_externe_opdrachten
-      name: Externe opdrachten (uit = zelf bepalen)
-      tap_action:
-        action: toggle
-      grid_options:
-        columns: 6
     - type: markdown
       content: |-
         {% set st = states('sensor.accustrategie_sturing') %}{% set em = states('select.accupilot_modus') %}
-        {% if st == 'Genegeerd' %}<ha-alert alert-type="warning" title="Het plan wordt genegeerd">Externe opdrachten staan uit. De batterij volgt nu de eigen modus van Accupilot: {{ em }}. Zet Externe opdrachten aan om het plan weer te volgen.</ha-alert>
+        {% if st == 'Genegeerd' %}<ha-alert alert-type="warning" title="Het plan wordt genegeerd">Externe opdrachten staat uit in Accupilot. De batterij volgt nu de eigen modus van Accupilot: {{ em }}. Zet Externe opdrachten in Accupilot aan om het plan weer te volgen.</ha-alert>
         {% elif st == 'Leest alleen mee' %}<ha-alert alert-type="info" title="Leest alleen mee">Sturing staat uit in Accupilot. De opdrachten komen aan, maar de batterij voert ze niet uit.</ha-alert>
         {% elif st == 'Geen plan' %}<ha-alert alert-type="error" title="Geen plan">Er is geen bruikbaar plan. Kijk bij Instellingen, blok Controle. Tot die tijd geldt de eigen modus van Accupilot: {{ em }}.</ha-alert>
         {% elif st == 'Accupilot niet gevonden' %}<ha-alert alert-type="error" title="Accupilot niet gevonden">De strategie kan de batterij niet bereiken.</ha-alert>
