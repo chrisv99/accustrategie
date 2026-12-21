@@ -1,11 +1,16 @@
 # Accustrategie
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/accustrategie/brand/dark_logo.png">
+  <img src="custom_components/accustrategie/brand/logo.png" alt="Logo van Accustrategie" height="96">
+</picture>
+
 Slimme laad- en ontlaadstrategie voor een Zendure-thuisbatterij, als Home
 Assistant-integratie. Accustrategie kijkt naar de dynamische stroomprijzen, de
 zonvoorspelling en je eigen verbruik, maakt een plan per kwartier en geeft de
 batterij opdrachten via de integratie [Accupilot](https://github.com/chrisv99/accupilot).
 
-Versie 0.1.0. De opvolger van batterijstrategie v0.5 (YAML-pakket).
+Versie 0.1.1. De opvolger van batterijstrategie v0.5 (YAML-pakket).
 
 - [Installeren](#installeren)
 - [Overnemen uit v0.5](#overnemen-uit-v05)
