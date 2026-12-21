@@ -71,6 +71,10 @@ views:
       grid_options:
         columns: 6
     - type: markdown
+      content: '{% set iv = ''sensor.accustrategie_invoer'' %}{% set z = state_attr(iv, ''zon'') or [] %}{% set t0 = state_attr(iv, ''start'') %}{% set s = state_attr(iv, ''interval_s'') %}{% set nu = now().timestamp() %}{% set vd = now().strftime(''%Y-%m-%d'') %}{% set ns = namespace(r=0, m=0, mk=false) %}{% if z and is_number(t0) and is_number(s) %}{% for v in z %}{% set ts = t0 + loop.index0 * s %}{% set d = ts | timestamp_custom(''%Y-%m-%d'') %}{% if d == vd and ts + s > nu %}{% set ns.r = ns.r + v %}{% elif d > vd %}{% set ns.m = ns.m + v %}{% set ns.mk = true %}{% endif %}{% endfor %}☀️ Zon verwacht · rest van vandaag **{{ (''%.1f'' | format(ns.r)) | replace(''.'', '','') }} kWh** · morgen **{{ ((''%.1f'' | format(ns.m)) | replace(''.'', '','') ~ '' kWh'') if ns.mk else ''nog niet bekend'' }}**{% else %}☀️ Zonverwachting niet beschikbaar{% endif %}'
+      grid_options:
+        columns: 12
+    - type: markdown
       content: |-
         {% set st = states('sensor.accustrategie_sturing') %}{% set em = states('select.accupilot_modus') %}
         {% if st == 'Genegeerd' %}<ha-alert alert-type="warning" title="Het plan wordt genegeerd">Externe opdrachten staat uit in Accupilot. De batterij volgt nu de eigen modus van Accupilot: {{ em }}. Zet Externe opdrachten in Accupilot aan om het plan weer te volgen.</ha-alert>
@@ -79,14 +83,11 @@ views:
         {% elif st == 'Accupilot niet gevonden' %}<ha-alert alert-type="error" title="Accupilot niet gevonden">De strategie kan de batterij niet bereiken.</ha-alert>
         {% endif %}{% if em not in ['Nul op de meter', 'unknown', 'unavailable'] %}<ha-alert alert-type="warning" title="Eigen modus van Accupilot: {{ em }}">Valt het plan weg, of na een herstart, dan geldt deze modus. Aangeraden: Nul op de meter.</ha-alert>{% endif %}
       grid_options:
-        columns: 12
+        columns: full
+        rows: auto
       visibility:
       - condition: template
         value_template: '{{ states(''sensor.accustrategie_sturing'') in [''Genegeerd'', ''Leest alleen mee'', ''Geen plan'', ''Accupilot niet gevonden''] or states(''select.accupilot_modus'') not in [''Nul op de meter'', ''unknown'', ''unavailable''] }}'
-    - type: markdown
-      content: '{% set iv = ''sensor.accustrategie_invoer'' %}{% set z = state_attr(iv, ''zon'') or [] %}{% set t0 = state_attr(iv, ''start'') %}{% set s = state_attr(iv, ''interval_s'') %}{% set nu = now().timestamp() %}{% set vd = now().strftime(''%Y-%m-%d'') %}{% set ns = namespace(r=0, m=0, mk=false) %}{% if z and is_number(t0) and is_number(s) %}{% for v in z %}{% set ts = t0 + loop.index0 * s %}{% set d = ts | timestamp_custom(''%Y-%m-%d'') %}{% if d == vd and ts + s > nu %}{% set ns.r = ns.r + v %}{% elif d > vd %}{% set ns.m = ns.m + v %}{% set ns.mk = true %}{% endif %}{% endfor %}☀️ Zon verwacht · rest van vandaag **{{ (''%.1f'' | format(ns.r)) | replace(''.'', '','') }} kWh** · morgen **{{ ((''%.1f'' | format(ns.m)) | replace(''.'', '','') ~ '' kWh'') if ns.mk else ''nog niet bekend'' }}**{% else %}☀️ Zonverwachting niet beschikbaar{% endif %}'
-      grid_options:
-        columns: 12
     column_span: 3
     type: grid
   - cards:
