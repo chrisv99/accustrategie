@@ -1,0 +1,76 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bronnen",
+        "description": "Kies de sensoren waarmee de strategie rekent. {uitleg}",
+        "data": {
+          "nordpool": "Nordpool-sensor (kale prijs)",
+          "p1_afname": "P1: totale afname",
+          "p1_teruglevering": "P1: totale teruglevering",
+          "zon_vandaag": "Solcast: voorspelling vandaag",
+          "zon_morgen": "Solcast: voorspelling morgen",
+          "zon_opbrengst": "Meterstand zonne-opbrengst",
+          "apparaat_energie": "Energiemeter van het aparte apparaat",
+          "apparaat_naam": "Naam van het aparte apparaat",
+          "overnemen_v05": "Instellingen, profielen en werkelijke kosten overnemen uit batterijstrategie v0.5"
+        },
+        "data_description": {
+          "nordpool": "De kale prijs per kWh, zonder opslag, belasting en btw. Die stel je later in bij de instellingen van Accustrategie.",
+          "p1_afname": "Meterstand in Wh, kWh of MWh, geen vermogen in W.",
+          "p1_teruglevering": "Meterstand in Wh, kWh of MWh, geen vermogen in W.",
+          "zon_vandaag": "Leeg laten zonder zonnepanelen.",
+          "zon_morgen": "Leeg laten zonder zonnepanelen.",
+          "zon_opbrengst": "Optioneel. Meterstand van alle zonnepanelen samen.",
+          "apparaat_energie": "Optioneel. Bijvoorbeeld de airco. Het verbruik wordt dan apart geleerd."
+        }
+      }
+    },
+    "error": {
+      "nordpool": "Deze sensor is niet bruikbaar.",
+      "meter": "Dit is geen meterstand in Wh, kWh of MWh.",
+      "solcast": "Deze sensor heeft geen voorspelling."
+    },
+    "abort": {
+      "single_instance_allowed": "Accustrategie is al ingesteld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bronnen wijzigen",
+        "description": "De instellingen en profielen blijven staan. {uitleg}",
+        "data": {
+          "nordpool": "Nordpool-sensor (kale prijs)",
+          "p1_afname": "P1: totale afname",
+          "p1_teruglevering": "P1: totale teruglevering",
+          "zon_vandaag": "Solcast: voorspelling vandaag",
+          "zon_morgen": "Solcast: voorspelling morgen",
+          "zon_opbrengst": "Meterstand zonne-opbrengst",
+          "apparaat_energie": "Energiemeter van het aparte apparaat",
+          "apparaat_naam": "Naam van het aparte apparaat"
+        },
+        "data_description": {
+          "nordpool": "De kale prijs per kWh, zonder opslag, belasting en btw. Die stel je later in bij de instellingen van Accustrategie.",
+          "p1_afname": "Meterstand in Wh, kWh of MWh, geen vermogen in W.",
+          "p1_teruglevering": "Meterstand in Wh, kWh of MWh, geen vermogen in W.",
+          "zon_vandaag": "Leeg laten zonder zonnepanelen.",
+          "zon_morgen": "Leeg laten zonder zonnepanelen.",
+          "zon_opbrengst": "Optioneel. Meterstand van alle zonnepanelen samen.",
+          "apparaat_energie": "Optioneel. Bijvoorbeeld de airco. Het verbruik wordt dan apart geleerd."
+        }
+      }
+    },
+    "error": {
+      "nordpool": "Deze sensor is niet bruikbaar.",
+      "meter": "Dit is geen meterstand in Wh, kWh of MWh.",
+      "solcast": "Deze sensor heeft geen voorspelling."
+    }
+  },
+  "services": {
+    "overnemen_uit_v05": {
+      "name": "Overnemen uit v0.5",
+      "description": "Neemt instellingen, profielen, de laatste meting en de werkelijke kosten over van batterijstrategie v0.5. Overschrijft de waarden hier. Strategie actief blijft zoals die staat; in v0.5 verandert niets."
+    }
+  }
+}

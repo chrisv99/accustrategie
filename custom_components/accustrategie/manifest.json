@@ -1,0 +1,14 @@
+{
+  "domain": "accustrategie",
+  "name": "Accustrategie",
+  "after_dependencies": ["accupilot", "sun"],
+  "codeowners": ["@chrisv99"],
+  "config_flow": true,
+  "documentation": "https://github.com/chrisv99/accustrategie",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/chrisv99/accustrategie/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

@@ -11,3 +11,6 @@ extend-exclude = ["tests/v05/bron"]
 select = ["E", "F", "I", "B", "UP", "SIM", "RET"]
 isort.force-sort-within-sections = true
 isort.known-first-party = ["custom_components", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"custom_components/accustrategie/const.py" = ["E501"]

@@ -17,6 +17,10 @@ en geeft de batterij opdrachten via de integratie Accupilot.
   reeksvermogen. De fasebeperking vervalt: die doet Accupilot, en de
   strategie plant elk kwartier opnieuw vanaf het werkelijke percentage.
   `python -m tests.kern.vergelijk` vergelijkt de kosten met v0.5.
+- Stap 3: de integratie zelf: bronnen kiezen, instellingen en profielen als
+  entiteit, meten en bijleren, werkelijke kosten, sturen via Accupilot en
+  overnemen uit v0.5 (actie `accustrategie.overnemen_uit_v05`).
+- Nog te doen: dashboard en handleiding.
 
 ## Tests
 
@@ -28,7 +32,8 @@ python3.14 -m venv .venv
 
 `tests/v05` laat het pakket van v0.5 (een ongewijzigde kopie in
 `tests/v05/bron`) rekenen in een nagebootst Home Assistant en vergelijkt de
-uitkomst met de kern. Met `V05_AANTAL=500` draaien er meer scenario's.
+uitkomst met de kern, ook voor meten, bijleren en kosten. `tests/integratie`
+test de integratie met een nagebootste Accupilot. Met `V05_AANTAL=500` draaien er meer scenario's.
 
 ## Licentie
 
