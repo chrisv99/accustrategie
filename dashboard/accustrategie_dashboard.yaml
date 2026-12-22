@@ -738,7 +738,7 @@ views:
           trigger: axis
           axisPointer:
             type: line
-          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const h=document.querySelector(''home-assistant'').hass;const st=e=>(h.states[e]||{});const pa=st(''sensor.accustrategie_prijzen'').attributes||{};const plan=st(''sensor.accustrategie_plan'').state||'''';const sm=st(''sensor.accustrategie_simulatie'').attributes||{};const inv=st(''sensor.accustrategie_invoer'').attributes||{};const t=ps[0].axisValue;const t0=pa.start*1000,iv=pa.interval_s*1000;const i=Math.floor((t-t0)/iv);if(i<0)return '''';const np=i>=(pa.import||[]).length;if(np&&i>=(inv.zon||[]).length)return '''';const kl={C:[''#378ADD'',''Snel laden''],H:[''#EF9F27'',''Alleen laden''],N:[''#5DCAA5'',''Nul op de meter''],O:[''#A0705A'',''Alleen ontladen''],X:[''#E24B4A'',''Snel ontladen'']};const dot=c=>''<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>'';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span>''+dot(c)+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const kw=v=>(v*4).toLocaleString(''nl-NL'',{minimumFractionDigits:1,maximumFractionDigits:1})+'' kW'';const s=new Date(t0+i*iv);const e=new Date(t0+(i+1)*iv);const hm=d=>d.toLocaleTimeString(''nl-NL'',{hour:''2-digit'',minute:''2-digit''});let r='''';const m=plan[i];const voorbij=m===''.'';if(np){r+=row(''#B4B2A9'',''Nog geen prijzen'','''');const L=(sm.soc||[]).filter(v=>v!=null);if(L.length)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(L[L.length-1])+'' %'');}else{r+=row(voorbij?''#B4B2A9'':(kl[m]||[''#999'',m])[0],voorbij?''Voorbij'':(kl[m]||['''',m])[1],'''');r+=row(''#888780'',''Inkoopprijs'',eur(pa.import[i]));if(pa.export)r+=row(''#E8E8E8'',''Terugleverprijs'',eur(pa.export[i]));if(!voorbij&&sm.soc)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(sm.soc[i])+'' %'');}const fl=[[''laden_net'',''#378ADD'',''Laden van het net''],[''laden_zon'',''#FAC775'',''Laden van de zon''],[''ontladen_huis'',''#5DCAA5'',''Ontladen naar huis''],[''ontladen_net'',''#E24B4A'',''Ontladen naar het net'']];if(!voorbij)for(const f of fl){const v=(sm[f[0]]||[])[i];if(v>0)r+=row(f[1],f[2],kw(v));}if(inv.zon)r+=row(''#FAC775'',''Zon'',Math.round(inv.zon[i]*4000)+'' W'');if(inv.verbruik)r+=row(''#D4537E'',''Verbruik'',Math.round(inv.verbruik[i]*4000)+'' W'');const kop=s.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+hm(s)+'' – ''+hm(e);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+kop+''</div>''+r+''</div>'';}; ]]]'
+          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const h=document.querySelector(''home-assistant'').hass;const st=e=>(h.states[e]||{});const pa=st(''sensor.accustrategie_prijzen'').attributes||{};const plan=st(''sensor.accustrategie_plan'').state||'''';const sm=st(''sensor.accustrategie_simulatie'').attributes||{};const inv=st(''sensor.accustrategie_invoer'').attributes||{};const t=Math.min(ps[0].axisValue,new Date().setHours(0,0,0,0)+172800000-1);const t0=pa.start*1000,iv=pa.interval_s*1000;const i=Math.floor((t-t0)/iv);if(i<0)return '''';const np=i>=(pa.import||[]).length;if(np&&i>=(inv.zon||[]).length)return '''';const kl={C:[''#378ADD'',''Snel laden''],H:[''#EF9F27'',''Alleen laden''],N:[''#5DCAA5'',''Nul op de meter''],O:[''#A0705A'',''Alleen ontladen''],X:[''#E24B4A'',''Snel ontladen'']};const dot=c=>''<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>'';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span>''+dot(c)+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const kw=v=>(v*4).toLocaleString(''nl-NL'',{minimumFractionDigits:1,maximumFractionDigits:1})+'' kW'';const s=new Date(t0+i*iv);const e=new Date(t0+(i+1)*iv);const hm=d=>d.toLocaleTimeString(''nl-NL'',{hour:''2-digit'',minute:''2-digit''});let r='''';const m=plan[i];const voorbij=m===''.'';if(np){r+=row(''#B4B2A9'',''Nog geen prijzen'','''');const L=(sm.soc||[]).filter(v=>v!=null);if(L.length)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(L[L.length-1])+'' %'');}else{r+=row(voorbij?''#B4B2A9'':(kl[m]||[''#999'',m])[0],voorbij?''Voorbij'':(kl[m]||['''',m])[1],'''');r+=row(''#888780'',''Inkoopprijs'',eur(pa.import[i]));if(pa.export)r+=row(''#E8E8E8'',''Terugleverprijs'',eur(pa.export[i]));if(!voorbij&&sm.soc)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(sm.soc[i])+'' %'');}const fl=[[''laden_net'',''#378ADD'',''Laden van het net''],[''laden_zon'',''#FAC775'',''Laden van de zon''],[''ontladen_huis'',''#5DCAA5'',''Ontladen naar huis''],[''ontladen_net'',''#E24B4A'',''Ontladen naar het net'']];if(!voorbij)for(const f of fl){const v=(sm[f[0]]||[])[i];if(v>0)r+=row(f[1],f[2],kw(v));}if(inv.zon)r+=row(''#FAC775'',''Zon'',Math.round(inv.zon[i]*4000)+'' W'');if(inv.verbruik)r+=row(''#D4537E'',''Verbruik'',Math.round(inv.verbruik[i]*4000)+'' W'');const kop=s.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+hm(s)+'' – ''+hm(e);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+kop+''</div>''+r+''</div>'';}; ]]]'
         legend:
           bottom: 0
           itemWidth: 10
@@ -792,7 +792,7 @@ views:
         color: '#378ADD'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='C'?p:null]);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='C'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -815,7 +815,7 @@ views:
         color: '#EF9F27'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='H'?p:null]);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='H'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -838,7 +838,7 @@ views:
         color: '#5DCAA5'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='N'?p:null]);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='N'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -861,7 +861,7 @@ views:
         color: '#A0705A'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='O'?p:null]);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='O'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -884,7 +884,7 @@ views:
         color: '#E24B4A'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='X'?p:null]);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='X'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -907,7 +907,7 @@ views:
         color: '#B4B2A9'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='P'?p:null]);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='P'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -936,7 +936,7 @@ views:
           legend_value: false
           in_legend: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const ex=a.export||[];const t0=a.start*1000,iv=a.interval_s*1000;const out=[];ex.forEach((p,i)=>{out.push([t0+i*iv,p]);out.push([t0+(i+1)*iv-1,p]);});return out;
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const ex=a.export||[];const t0=a.start*1000,iv=a.interval_s*1000;const out=[];ex.forEach((p,i)=>{out.push([t0+i*iv,p]);out.push([t0+(i+1)*iv-1,p]);});return out;})()||[]).filter(p=>p[0]<__e);
         echarts_config:
           xAxisIndex: 0
           showSymbol: false
@@ -960,7 +960,7 @@ views:
         stroke_width: 2
         yaxis_id: soc
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const sa=(hass.states['sensor.accustrategie_simulatie']||{}).attributes||{};const s=sa.soc||[];const k=plan.search(/[^.]/);const r=[];if(k<0)return r;let p=sa.soc_start;for(let i=k;i<s.length;i++){if(plan[i]==='.'||s[i]==null)continue;r.push([t0+i*iv,p]);r.push([t0+(i+1)*iv-1,s[i]]);p=s[i];}return r;
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const sa=(hass.states['sensor.accustrategie_simulatie']||{}).attributes||{};const s=sa.soc||[];const k=plan.search(/[^.]/);const r=[];if(k<0)return r;let p=sa.soc_start;for(let i=k;i<s.length;i++){if(plan[i]==='.'||s[i]==null)continue;r.push([t0+i*iv,p]);r.push([t0+(i+1)*iv-1,s[i]]);p=s[i];}return r;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 1
           showSymbol: false
@@ -1000,7 +1000,7 @@ views:
           legend_value: false
           in_legend: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const sm=(hass.states['sensor.accustrategie_simulatie']||{}).attributes||{};const d=sm['laden_net']||[];return d.map((v,i)=>[t0+i*iv+iv/2,v>0?v*4:null]);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const sm=(hass.states['sensor.accustrategie_simulatie']||{}).attributes||{};const d=sm['laden_net']||[];return d.map((v,i)=>[t0+i*iv+iv/2,v>0?v*4:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 1
           stack: f
@@ -1023,7 +1023,7 @@ views:
           legend_value: false
           in_legend: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const sm=(hass.states['sensor.accustrategie_simulatie']||{}).attributes||{};const d=sm['laden_zon']||[];return d.map((v,i)=>[t0+i*iv+iv/2,v>0?v*4:null]);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const sm=(hass.states['sensor.accustrategie_simulatie']||{}).attributes||{};const d=sm['laden_zon']||[];return d.map((v,i)=>[t0+i*iv+iv/2,v>0?v*4:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 1
           stack: f
@@ -1046,7 +1046,7 @@ views:
           legend_value: false
           in_legend: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const sm=(hass.states['sensor.accustrategie_simulatie']||{}).attributes||{};const d=sm['ontladen_huis']||[];return d.map((v,i)=>[t0+i*iv+iv/2,v>0?v*4:null]);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const sm=(hass.states['sensor.accustrategie_simulatie']||{}).attributes||{};const d=sm['ontladen_huis']||[];return d.map((v,i)=>[t0+i*iv+iv/2,v>0?v*4:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 1
           stack: f
@@ -1069,7 +1069,7 @@ views:
           legend_value: false
           in_legend: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const sm=(hass.states['sensor.accustrategie_simulatie']||{}).attributes||{};const d=sm['ontladen_net']||[];return d.map((v,i)=>[t0+i*iv+iv/2,v>0?v*4:null]);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const sm=(hass.states['sensor.accustrategie_simulatie']||{}).attributes||{};const d=sm['ontladen_net']||[];return d.map((v,i)=>[t0+i*iv+iv/2,v>0?v*4:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 1
           stack: f
@@ -1095,7 +1095,7 @@ views:
           legend_value: false
           in_legend: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const sm=(hass.states['sensor.accustrategie_simulatie']||{}).attributes||{};const m=parseFloat((hass.states['number.accupilot_minimaal_laadpercentage']||{}).state);const n=(a.import||[]).length;return isNaN(m)?[]:[[t0,m],[t0+86400000,m],[t0+172800000-1,m]];
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const sm=(hass.states['sensor.accustrategie_simulatie']||{}).attributes||{};const m=parseFloat((hass.states['number.accupilot_minimaal_laadpercentage']||{}).state);const n=(a.import||[]).length;return isNaN(m)?[]:[[t0,m],[t0+86400000,m],[t0+172800000-1,m]];})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 1
           showSymbol: false
@@ -1114,7 +1114,7 @@ views:
         stroke_width: 1.5
         yaxis_id: w
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.zon)||[];return z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.zon)||[];return z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 2
           showSymbol: false
@@ -1131,7 +1131,7 @@ views:
         stroke_dash: 4
         yaxis_id: w
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.verbruik)||[];return z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.verbruik)||[];return z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 2
           showSymbol: false
@@ -1148,7 +1148,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='C'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='C'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1171,7 +1171,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='H'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='H'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1194,7 +1194,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='N'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='N'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1217,7 +1217,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='O'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='O'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1240,7 +1240,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='X'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='X'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1263,7 +1263,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='P'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='P'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1391,7 +1391,7 @@ views:
           trigger: axis
           axisPointer:
             type: line
-          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const h=document.querySelector(''home-assistant'').hass;const st=e=>(h.states[e]||{});const pa=st(''sensor.accustrategie_prijzen'').attributes||{};const plan=st(''sensor.accustrategie_plan'').state||'''';const sm=st(''sensor.accustrategie_simulatie'').attributes||{};const inv=st(''sensor.accustrategie_invoer'').attributes||{};const t=ps[0].axisValue;const t0=pa.start*1000,iv=pa.interval_s*1000;const i=Math.floor((t-t0)/iv);if(i<0)return '''';const np=i>=(pa.import||[]).length;if(np&&i>=(inv.zon||[]).length)return '''';const kl={C:[''#378ADD'',''Snel laden''],H:[''#EF9F27'',''Alleen laden''],N:[''#5DCAA5'',''Nul op de meter''],O:[''#A0705A'',''Alleen ontladen''],X:[''#E24B4A'',''Snel ontladen'']};const dot=c=>''<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>'';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span>''+dot(c)+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const kw=v=>(v*4).toLocaleString(''nl-NL'',{minimumFractionDigits:1,maximumFractionDigits:1})+'' kW'';const s=new Date(t0+i*iv);const e=new Date(t0+(i+1)*iv);const hm=d=>d.toLocaleTimeString(''nl-NL'',{hour:''2-digit'',minute:''2-digit''});let r='''';const m=plan[i];const voorbij=m===''.'';if(np){r+=row(''#B4B2A9'',''Nog geen prijzen'','''');const L=(sm.soc||[]).filter(v=>v!=null);if(L.length)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(L[L.length-1])+'' %'');}else{r+=row(voorbij?''#B4B2A9'':(kl[m]||[''#999'',m])[0],voorbij?''Voorbij'':(kl[m]||['''',m])[1],'''');r+=row(''#888780'',''Inkoopprijs'',eur(pa.import[i]));if(pa.export)r+=row(''#E8E8E8'',''Terugleverprijs'',eur(pa.export[i]));if(!voorbij&&sm.soc)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(sm.soc[i])+'' %'');}const fl=[[''laden_net'',''#378ADD'',''Laden van het net''],[''laden_zon'',''#FAC775'',''Laden van de zon''],[''ontladen_huis'',''#5DCAA5'',''Ontladen naar huis''],[''ontladen_net'',''#E24B4A'',''Ontladen naar het net'']];if(!voorbij)for(const f of fl){const v=(sm[f[0]]||[])[i];if(v>0)r+=row(f[1],f[2],kw(v));}if(inv.zon)r+=row(''#FAC775'',''Zon'',Math.round(inv.zon[i]*4000)+'' W'');if(inv.verbruik)r+=row(''#D4537E'',''Verbruik'',Math.round(inv.verbruik[i]*4000)+'' W'');const kop=s.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+hm(s)+'' – ''+hm(e);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+kop+''</div>''+r+''</div>'';}; ]]]'
+          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const h=document.querySelector(''home-assistant'').hass;const st=e=>(h.states[e]||{});const pa=st(''sensor.accustrategie_prijzen'').attributes||{};const plan=st(''sensor.accustrategie_plan'').state||'''';const sm=st(''sensor.accustrategie_simulatie'').attributes||{};const inv=st(''sensor.accustrategie_invoer'').attributes||{};const t=Math.min(ps[0].axisValue,new Date().setHours(0,0,0,0)+86400000-1);const t0=pa.start*1000,iv=pa.interval_s*1000;const i=Math.floor((t-t0)/iv);if(i<0)return '''';const np=i>=(pa.import||[]).length;if(np&&i>=(inv.zon||[]).length)return '''';const kl={C:[''#378ADD'',''Snel laden''],H:[''#EF9F27'',''Alleen laden''],N:[''#5DCAA5'',''Nul op de meter''],O:[''#A0705A'',''Alleen ontladen''],X:[''#E24B4A'',''Snel ontladen'']};const dot=c=>''<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>'';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span>''+dot(c)+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const kw=v=>(v*4).toLocaleString(''nl-NL'',{minimumFractionDigits:1,maximumFractionDigits:1})+'' kW'';const s=new Date(t0+i*iv);const e=new Date(t0+(i+1)*iv);const hm=d=>d.toLocaleTimeString(''nl-NL'',{hour:''2-digit'',minute:''2-digit''});let r='''';const m=plan[i];const voorbij=m===''.'';if(np){r+=row(''#B4B2A9'',''Nog geen prijzen'','''');const L=(sm.soc||[]).filter(v=>v!=null);if(L.length)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(L[L.length-1])+'' %'');}else{r+=row(voorbij?''#B4B2A9'':(kl[m]||[''#999'',m])[0],voorbij?''Voorbij'':(kl[m]||['''',m])[1],'''');r+=row(''#888780'',''Inkoopprijs'',eur(pa.import[i]));if(pa.export)r+=row(''#E8E8E8'',''Terugleverprijs'',eur(pa.export[i]));if(!voorbij&&sm.soc)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(sm.soc[i])+'' %'');}const fl=[[''laden_net'',''#378ADD'',''Laden van het net''],[''laden_zon'',''#FAC775'',''Laden van de zon''],[''ontladen_huis'',''#5DCAA5'',''Ontladen naar huis''],[''ontladen_net'',''#E24B4A'',''Ontladen naar het net'']];if(!voorbij)for(const f of fl){const v=(sm[f[0]]||[])[i];if(v>0)r+=row(f[1],f[2],kw(v));}if(inv.zon)r+=row(''#FAC775'',''Zon'',Math.round(inv.zon[i]*4000)+'' W'');if(inv.verbruik)r+=row(''#D4537E'',''Verbruik'',Math.round(inv.verbruik[i]*4000)+'' W'');const kop=s.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+hm(s)+'' – ''+hm(e);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+kop+''</div>''+r+''</div>'';}; ]]]'
         legend:
           show: false
     - type: heading
@@ -2044,7 +2044,7 @@ views:
           trigger: axis
           axisPointer:
             type: line
-          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const h=document.querySelector(''home-assistant'').hass;const st=e=>(h.states[e]||{});const pa=st(''sensor.accustrategie_prijzen'').attributes||{};const plan=st(''sensor.accustrategie_plan'').state||'''';const sm=st(''sensor.accustrategie_simulatie'').attributes||{};const inv=st(''sensor.accustrategie_invoer'').attributes||{};const t=ps[0].axisValue;const t0=pa.start*1000,iv=pa.interval_s*1000;const i=Math.floor((t-t0)/iv);if(i<0)return '''';const np=i>=(pa.import||[]).length;if(np&&i>=(inv.zon||[]).length)return '''';const kl={C:[''#378ADD'',''Snel laden''],H:[''#EF9F27'',''Alleen laden''],N:[''#5DCAA5'',''Nul op de meter''],O:[''#A0705A'',''Alleen ontladen''],X:[''#E24B4A'',''Snel ontladen'']};const dot=c=>''<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>'';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span>''+dot(c)+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const kw=v=>(v*4).toLocaleString(''nl-NL'',{minimumFractionDigits:1,maximumFractionDigits:1})+'' kW'';const s=new Date(t0+i*iv);const e=new Date(t0+(i+1)*iv);const hm=d=>d.toLocaleTimeString(''nl-NL'',{hour:''2-digit'',minute:''2-digit''});let r='''';const m=plan[i];const voorbij=m===''.'';if(np){r+=row(''#B4B2A9'',''Nog geen prijzen'','''');const L=(sm.soc||[]).filter(v=>v!=null);if(L.length)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(L[L.length-1])+'' %'');}else{r+=row(voorbij?''#B4B2A9'':(kl[m]||[''#999'',m])[0],voorbij?''Voorbij'':(kl[m]||['''',m])[1],'''');r+=row(''#888780'',''Inkoopprijs'',eur(pa.import[i]));if(pa.export)r+=row(''#E8E8E8'',''Terugleverprijs'',eur(pa.export[i]));if(!voorbij&&sm.soc)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(sm.soc[i])+'' %'');}const fl=[[''laden_net'',''#378ADD'',''Laden van het net''],[''laden_zon'',''#FAC775'',''Laden van de zon''],[''ontladen_huis'',''#5DCAA5'',''Ontladen naar huis''],[''ontladen_net'',''#E24B4A'',''Ontladen naar het net'']];if(!voorbij)for(const f of fl){const v=(sm[f[0]]||[])[i];if(v>0)r+=row(f[1],f[2],kw(v));}if(inv.zon)r+=row(''#FAC775'',''Zon'',Math.round(inv.zon[i]*4000)+'' W'');if(inv.verbruik)r+=row(''#D4537E'',''Verbruik'',Math.round(inv.verbruik[i]*4000)+'' W'');const kop=s.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+hm(s)+'' – ''+hm(e);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+kop+''</div>''+r+''</div>'';}; ]]]'
+          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const h=document.querySelector(''home-assistant'').hass;const st=e=>(h.states[e]||{});const pa=st(''sensor.accustrategie_prijzen'').attributes||{};const plan=st(''sensor.accustrategie_plan'').state||'''';const sm=st(''sensor.accustrategie_simulatie'').attributes||{};const inv=st(''sensor.accustrategie_invoer'').attributes||{};const t=Math.min(ps[0].axisValue,new Date().setHours(0,0,0,0)+172800000-1);const t0=pa.start*1000,iv=pa.interval_s*1000;const i=Math.floor((t-t0)/iv);if(i<0)return '''';const np=i>=(pa.import||[]).length;if(np&&i>=(inv.zon||[]).length)return '''';const kl={C:[''#378ADD'',''Snel laden''],H:[''#EF9F27'',''Alleen laden''],N:[''#5DCAA5'',''Nul op de meter''],O:[''#A0705A'',''Alleen ontladen''],X:[''#E24B4A'',''Snel ontladen'']};const dot=c=>''<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>'';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span>''+dot(c)+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const kw=v=>(v*4).toLocaleString(''nl-NL'',{minimumFractionDigits:1,maximumFractionDigits:1})+'' kW'';const s=new Date(t0+i*iv);const e=new Date(t0+(i+1)*iv);const hm=d=>d.toLocaleTimeString(''nl-NL'',{hour:''2-digit'',minute:''2-digit''});let r='''';const m=plan[i];const voorbij=m===''.'';if(np){r+=row(''#B4B2A9'',''Nog geen prijzen'','''');const L=(sm.soc||[]).filter(v=>v!=null);if(L.length)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(L[L.length-1])+'' %'');}else{r+=row(voorbij?''#B4B2A9'':(kl[m]||[''#999'',m])[0],voorbij?''Voorbij'':(kl[m]||['''',m])[1],'''');r+=row(''#888780'',''Inkoopprijs'',eur(pa.import[i]));if(pa.export)r+=row(''#E8E8E8'',''Terugleverprijs'',eur(pa.export[i]));if(!voorbij&&sm.soc)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(sm.soc[i])+'' %'');}const fl=[[''laden_net'',''#378ADD'',''Laden van het net''],[''laden_zon'',''#FAC775'',''Laden van de zon''],[''ontladen_huis'',''#5DCAA5'',''Ontladen naar huis''],[''ontladen_net'',''#E24B4A'',''Ontladen naar het net'']];if(!voorbij)for(const f of fl){const v=(sm[f[0]]||[])[i];if(v>0)r+=row(f[1],f[2],kw(v));}if(inv.zon)r+=row(''#FAC775'',''Zon'',Math.round(inv.zon[i]*4000)+'' W'');if(inv.verbruik)r+=row(''#D4537E'',''Verbruik'',Math.round(inv.verbruik[i]*4000)+'' W'');const kop=s.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+hm(s)+'' – ''+hm(e);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+kop+''</div>''+r+''</div>'';}; ]]]'
         legend:
           show: false
     - type: heading
