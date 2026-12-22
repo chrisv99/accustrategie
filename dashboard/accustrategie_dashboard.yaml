@@ -37,34 +37,32 @@ views:
       name: Huidige modus batterij
       type: tile
     - entity: number.accupilot_max_laadvermogen
+      color: red
       grid_options:
         columns: 6
       icon: mdi:battery-arrow-down
       name: Max. laden
       type: tile
     - entity: number.accupilot_max_ontlaadvermogen
+      color: green
       grid_options:
         columns: 6
       icon: mdi:battery-arrow-up
       name: Max. ontladen
       type: tile
     - entity: sensor.accustrategie_importprijs_nu
+      color: red
       grid_options:
         columns: 6
       name: Importprijs nu (incl. alles)
       type: tile
     - entity: sensor.accustrategie_exportprijs_nu
+      color: green
       grid_options:
         columns: 6
       icon: mdi:transmission-tower-export
       name: Exportprijs nu (incl. exportvergoeding en zonbonus)
       type: tile
-    - type: tile
-      entity: sensor.accustrategie_reeks
-      name: Reeks nu (laden/ontladen met reeksvermogen)
-      icon: mdi:battery-sync-outline
-      grid_options:
-        columns: 6
     - type: tile
       entity: sensor.accustrategie_sturing
       name: Sturing door het plan
