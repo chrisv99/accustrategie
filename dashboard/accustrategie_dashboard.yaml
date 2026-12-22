@@ -257,7 +257,7 @@ views:
           stack: p
           barCategoryGap: 15%
           itemStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
             borderRadius:
             - 3
             - 3
@@ -282,7 +282,7 @@ views:
           stack: p
           barCategoryGap: 15%
           itemStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
             borderRadius:
             - 3
             - 3
@@ -307,7 +307,7 @@ views:
           stack: p
           barCategoryGap: 15%
           itemStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
             borderRadius:
             - 3
             - 3
@@ -332,7 +332,7 @@ views:
           stack: p
           barCategoryGap: 15%
           itemStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
             borderRadius:
             - 3
             - 3
@@ -357,7 +357,7 @@ views:
           stack: p
           barCategoryGap: 15%
           itemStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
             borderRadius:
             - 3
             - 3
@@ -399,7 +399,7 @@ views:
         name: Terugleverprijs
         type: line
         curve: stepline
-        color: '#E8E8E8'
+        color: var(--primary-text-color)
         stroke_width: 1.5
         yaxis_id: p
         show:
@@ -740,12 +740,12 @@ views:
           lineStyle:
             width: 0
           areaStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
           tooltip:
             show: false
           connectNulls: false
         curve: straight
-        opacity: 0.4
+        opacity: 0.65
         stroke_width: 0
       - entity: sensor.accustrategie_plan
         name: _Alleen laden (voorbij)
@@ -763,12 +763,12 @@ views:
           lineStyle:
             width: 0
           areaStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
           tooltip:
             show: false
           connectNulls: false
         curve: straight
-        opacity: 0.4
+        opacity: 0.65
         stroke_width: 0
       - entity: sensor.accustrategie_plan
         name: _Nul op de meter (voorbij)
@@ -786,12 +786,12 @@ views:
           lineStyle:
             width: 0
           areaStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
           tooltip:
             show: false
           connectNulls: false
         curve: straight
-        opacity: 0.4
+        opacity: 0.65
         stroke_width: 0
       - entity: sensor.accustrategie_plan
         name: _Alleen ontladen (voorbij)
@@ -809,12 +809,12 @@ views:
           lineStyle:
             width: 0
           areaStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
           tooltip:
             show: false
           connectNulls: false
         curve: straight
-        opacity: 0.4
+        opacity: 0.65
         stroke_width: 0
       - entity: sensor.accustrategie_plan
         name: _Snel ontladen (voorbij)
@@ -832,12 +832,12 @@ views:
           lineStyle:
             width: 0
           areaStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
           tooltip:
             show: false
           connectNulls: false
         curve: straight
-        opacity: 0.4
+        opacity: 0.65
         stroke_width: 0
       - entity: sensor.accustrategie_plan
         name: _Voorbij
@@ -926,7 +926,7 @@ views:
           gridIndex: 3
           axisLabel:
             show: true
-            color: '#e8e8e8'
+            color: '[[[ return getComputedStyle(document.documentElement).getPropertyValue(''--primary-text-color'').trim()||''#888''; ]]]'
             formatter: '{HH}:{mm}'
             hideOverlap: true
           axisTick:
@@ -976,7 +976,7 @@ views:
           trigger: axis
           axisPointer:
             type: line
-          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const h=document.querySelector(''home-assistant'').hass;const st=e=>(h.states[e]||{});const pa=st(''sensor.accustrategie_prijzen'').attributes||{};const plan=st(''sensor.accustrategie_plan'').state||'''';const sm=st(''sensor.accustrategie_simulatie'').attributes||{};const inv=st(''sensor.accustrategie_invoer'').attributes||{};const t=Math.min(ps[0].axisValue,new Date().setHours(0,0,0,0)+172800000-1);const t0=pa.start*1000,iv=pa.interval_s*1000;const i=Math.floor((t-t0)/iv);if(i<0)return '''';const np=i>=(pa.import||[]).length;if(np&&i>=(inv.zon||[]).length)return '''';const kl={C:[''#378ADD'',''Snel laden''],H:[''#EF9F27'',''Alleen laden''],N:[''#5DCAA5'',''Nul op de meter''],O:[''#A0705A'',''Alleen ontladen''],X:[''#E24B4A'',''Snel ontladen'']};const dot=c=>''<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>'';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span>''+dot(c)+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const kw=v=>(v*4).toLocaleString(''nl-NL'',{minimumFractionDigits:1,maximumFractionDigits:1})+'' kW'';const s=new Date(t0+i*iv);const e=new Date(t0+(i+1)*iv);const hm=d=>d.toLocaleTimeString(''nl-NL'',{hour:''2-digit'',minute:''2-digit''});let r='''';const m=plan[i];const voorbij=m===''.'';if(np){r+=row(''#B4B2A9'',''Nog geen prijzen'','''');const L=(sm.soc||[]).filter(v=>v!=null);if(L.length)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(L[L.length-1])+'' %'');}else{const kz=voorbij?kl[((st(''sensor.accustrategie_plan'').attributes||{}).gekozen||'''')[i]]:null;r+=row(voorbij?(kz?kz[0]:''#B4B2A9''):(kl[m]||[''#999'',m])[0],voorbij?(kz?kz[1]+'' (voorbij)'':''Voorbij''):(kl[m]||['''',m])[1],'''');r+=row(''#888780'',''Inkoopprijs'',eur(pa.import[i]));if(pa.export)r+=row(''#E8E8E8'',''Terugleverprijs'',eur(pa.export[i]));if(!voorbij&&sm.soc)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(sm.soc[i])+'' %'');}const fl=[[''laden_net'',''#378ADD'',''Laden van het net''],[''laden_zon'',''#FAC775'',''Laden van de zon''],[''ontladen_huis'',''#5DCAA5'',''Ontladen naar huis''],[''ontladen_net'',''#E24B4A'',''Ontladen naar het net'']];if(!voorbij)for(const f of fl){const v=(sm[f[0]]||[])[i];if(v>0)r+=row(f[1],f[2],kw(v));}if(inv.zon)r+=row(''#FAC775'',''Zon'',Math.round(inv.zon[i]*4000)+'' W'');if(inv.verbruik)r+=row(''#D4537E'',''Verbruik'',Math.round(inv.verbruik[i]*4000)+'' W'');const kop=s.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+hm(s)+'' – ''+hm(e);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+kop+''</div>''+r+''</div>'';}; ]]]'
+          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const h=document.querySelector(''home-assistant'').hass;const st=e=>(h.states[e]||{});const pa=st(''sensor.accustrategie_prijzen'').attributes||{};const plan=st(''sensor.accustrategie_plan'').state||'''';const sm=st(''sensor.accustrategie_simulatie'').attributes||{};const inv=st(''sensor.accustrategie_invoer'').attributes||{};const t=Math.min(ps[0].axisValue,new Date().setHours(0,0,0,0)+172800000-1);const t0=pa.start*1000,iv=pa.interval_s*1000;const i=Math.floor((t-t0)/iv);if(i<0)return '''';const np=i>=(pa.import||[]).length;if(np&&i>=(inv.zon||[]).length)return '''';const kl={C:[''#378ADD'',''Snel laden''],H:[''#EF9F27'',''Alleen laden''],N:[''#5DCAA5'',''Nul op de meter''],O:[''#A0705A'',''Alleen ontladen''],X:[''#E24B4A'',''Snel ontladen'']};const dot=c=>''<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>'';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span>''+dot(c)+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const kw=v=>(v*4).toLocaleString(''nl-NL'',{minimumFractionDigits:1,maximumFractionDigits:1})+'' kW'';const s=new Date(t0+i*iv);const e=new Date(t0+(i+1)*iv);const hm=d=>d.toLocaleTimeString(''nl-NL'',{hour:''2-digit'',minute:''2-digit''});let r='''';const m=plan[i];const voorbij=m===''.'';if(np){r+=row(''#B4B2A9'',''Nog geen prijzen'','''');const L=(sm.soc||[]).filter(v=>v!=null);if(L.length)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(L[L.length-1])+'' %'');}else{const kz=voorbij?kl[((st(''sensor.accustrategie_plan'').attributes||{}).gekozen||'''')[i]]:null;r+=row(voorbij?(kz?kz[0]:''#B4B2A9''):(kl[m]||[''#999'',m])[0],voorbij?(kz?kz[1]+'' (voorbij)'':''Voorbij''):(kl[m]||['''',m])[1],'''');r+=row(''#888780'',''Inkoopprijs'',eur(pa.import[i]));if(pa.export)r+=row(''var(--primary-text-color)'',''Terugleverprijs'',eur(pa.export[i]));if(!voorbij&&sm.soc)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(sm.soc[i])+'' %'');}const fl=[[''laden_net'',''#378ADD'',''Laden van het net''],[''laden_zon'',''#FAC775'',''Laden van de zon''],[''ontladen_huis'',''#5DCAA5'',''Ontladen naar huis''],[''ontladen_net'',''#E24B4A'',''Ontladen naar het net'']];if(!voorbij)for(const f of fl){const v=(sm[f[0]]||[])[i];if(v>0)r+=row(f[1],f[2],kw(v));}if(inv.zon)r+=row(''#FAC775'',''Zon'',Math.round(inv.zon[i]*4000)+'' W'');if(inv.verbruik)r+=row(''#D4537E'',''Verbruik'',Math.round(inv.verbruik[i]*4000)+'' W'');const kop=s.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+hm(s)+'' – ''+hm(e);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+kop+''</div>''+r+''</div>'';}; ]]]'
         legend:
           bottom: 0
           itemWidth: 10
@@ -1150,7 +1150,7 @@ views:
           stack: p
           barCategoryGap: 15%
           itemStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
             borderRadius:
             - 3
             - 3
@@ -1175,7 +1175,7 @@ views:
           stack: p
           barCategoryGap: 15%
           itemStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
             borderRadius:
             - 3
             - 3
@@ -1200,7 +1200,7 @@ views:
           stack: p
           barCategoryGap: 15%
           itemStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
             borderRadius:
             - 3
             - 3
@@ -1225,7 +1225,7 @@ views:
           stack: p
           barCategoryGap: 15%
           itemStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
             borderRadius:
             - 3
             - 3
@@ -1250,7 +1250,7 @@ views:
           stack: p
           barCategoryGap: 15%
           itemStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
             borderRadius:
             - 3
             - 3
@@ -1292,7 +1292,7 @@ views:
         name: Terugleverprijs
         type: line
         curve: stepline
-        color: '#E8E8E8'
+        color: var(--primary-text-color)
         stroke_width: 1.5
         yaxis_id: p
         show:
@@ -1633,12 +1633,12 @@ views:
           lineStyle:
             width: 0
           areaStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
           tooltip:
             show: false
           connectNulls: false
         curve: straight
-        opacity: 0.4
+        opacity: 0.65
         stroke_width: 0
       - entity: sensor.accustrategie_plan
         name: _Alleen laden (voorbij)
@@ -1656,12 +1656,12 @@ views:
           lineStyle:
             width: 0
           areaStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
           tooltip:
             show: false
           connectNulls: false
         curve: straight
-        opacity: 0.4
+        opacity: 0.65
         stroke_width: 0
       - entity: sensor.accustrategie_plan
         name: _Nul op de meter (voorbij)
@@ -1679,12 +1679,12 @@ views:
           lineStyle:
             width: 0
           areaStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
           tooltip:
             show: false
           connectNulls: false
         curve: straight
-        opacity: 0.4
+        opacity: 0.65
         stroke_width: 0
       - entity: sensor.accustrategie_plan
         name: _Alleen ontladen (voorbij)
@@ -1702,12 +1702,12 @@ views:
           lineStyle:
             width: 0
           areaStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
           tooltip:
             show: false
           connectNulls: false
         curve: straight
-        opacity: 0.4
+        opacity: 0.65
         stroke_width: 0
       - entity: sensor.accustrategie_plan
         name: _Snel ontladen (voorbij)
@@ -1725,12 +1725,12 @@ views:
           lineStyle:
             width: 0
           areaStyle:
-            opacity: 0.4
+            opacity: '[[[ return hass.themes&&hass.themes.darkMode===false?0.4:0.65; ]]]'
           tooltip:
             show: false
           connectNulls: false
         curve: straight
-        opacity: 0.4
+        opacity: 0.65
         stroke_width: 0
       - entity: sensor.accustrategie_plan
         name: _Voorbij
@@ -1819,7 +1819,7 @@ views:
           gridIndex: 3
           axisLabel:
             show: true
-            color: '#e8e8e8'
+            color: '[[[ return getComputedStyle(document.documentElement).getPropertyValue(''--primary-text-color'').trim()||''#888''; ]]]'
             formatter: '{HH}:{mm}'
             hideOverlap: true
           axisTick:
@@ -1869,7 +1869,7 @@ views:
           trigger: axis
           axisPointer:
             type: line
-          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const h=document.querySelector(''home-assistant'').hass;const st=e=>(h.states[e]||{});const pa=st(''sensor.accustrategie_prijzen'').attributes||{};const plan=st(''sensor.accustrategie_plan'').state||'''';const sm=st(''sensor.accustrategie_simulatie'').attributes||{};const inv=st(''sensor.accustrategie_invoer'').attributes||{};const t=Math.min(ps[0].axisValue,new Date().setHours(0,0,0,0)+86400000-1);const t0=pa.start*1000,iv=pa.interval_s*1000;const i=Math.floor((t-t0)/iv);if(i<0)return '''';const np=i>=(pa.import||[]).length;if(np&&i>=(inv.zon||[]).length)return '''';const kl={C:[''#378ADD'',''Snel laden''],H:[''#EF9F27'',''Alleen laden''],N:[''#5DCAA5'',''Nul op de meter''],O:[''#A0705A'',''Alleen ontladen''],X:[''#E24B4A'',''Snel ontladen'']};const dot=c=>''<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>'';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span>''+dot(c)+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const kw=v=>(v*4).toLocaleString(''nl-NL'',{minimumFractionDigits:1,maximumFractionDigits:1})+'' kW'';const s=new Date(t0+i*iv);const e=new Date(t0+(i+1)*iv);const hm=d=>d.toLocaleTimeString(''nl-NL'',{hour:''2-digit'',minute:''2-digit''});let r='''';const m=plan[i];const voorbij=m===''.'';if(np){r+=row(''#B4B2A9'',''Nog geen prijzen'','''');const L=(sm.soc||[]).filter(v=>v!=null);if(L.length)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(L[L.length-1])+'' %'');}else{const kz=voorbij?kl[((st(''sensor.accustrategie_plan'').attributes||{}).gekozen||'''')[i]]:null;r+=row(voorbij?(kz?kz[0]:''#B4B2A9''):(kl[m]||[''#999'',m])[0],voorbij?(kz?kz[1]+'' (voorbij)'':''Voorbij''):(kl[m]||['''',m])[1],'''');r+=row(''#888780'',''Inkoopprijs'',eur(pa.import[i]));if(pa.export)r+=row(''#E8E8E8'',''Terugleverprijs'',eur(pa.export[i]));if(!voorbij&&sm.soc)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(sm.soc[i])+'' %'');}const fl=[[''laden_net'',''#378ADD'',''Laden van het net''],[''laden_zon'',''#FAC775'',''Laden van de zon''],[''ontladen_huis'',''#5DCAA5'',''Ontladen naar huis''],[''ontladen_net'',''#E24B4A'',''Ontladen naar het net'']];if(!voorbij)for(const f of fl){const v=(sm[f[0]]||[])[i];if(v>0)r+=row(f[1],f[2],kw(v));}if(inv.zon)r+=row(''#FAC775'',''Zon'',Math.round(inv.zon[i]*4000)+'' W'');if(inv.verbruik)r+=row(''#D4537E'',''Verbruik'',Math.round(inv.verbruik[i]*4000)+'' W'');const kop=s.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+hm(s)+'' – ''+hm(e);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+kop+''</div>''+r+''</div>'';}; ]]]'
+          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const h=document.querySelector(''home-assistant'').hass;const st=e=>(h.states[e]||{});const pa=st(''sensor.accustrategie_prijzen'').attributes||{};const plan=st(''sensor.accustrategie_plan'').state||'''';const sm=st(''sensor.accustrategie_simulatie'').attributes||{};const inv=st(''sensor.accustrategie_invoer'').attributes||{};const t=Math.min(ps[0].axisValue,new Date().setHours(0,0,0,0)+86400000-1);const t0=pa.start*1000,iv=pa.interval_s*1000;const i=Math.floor((t-t0)/iv);if(i<0)return '''';const np=i>=(pa.import||[]).length;if(np&&i>=(inv.zon||[]).length)return '''';const kl={C:[''#378ADD'',''Snel laden''],H:[''#EF9F27'',''Alleen laden''],N:[''#5DCAA5'',''Nul op de meter''],O:[''#A0705A'',''Alleen ontladen''],X:[''#E24B4A'',''Snel ontladen'']};const dot=c=>''<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>'';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span>''+dot(c)+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const kw=v=>(v*4).toLocaleString(''nl-NL'',{minimumFractionDigits:1,maximumFractionDigits:1})+'' kW'';const s=new Date(t0+i*iv);const e=new Date(t0+(i+1)*iv);const hm=d=>d.toLocaleTimeString(''nl-NL'',{hour:''2-digit'',minute:''2-digit''});let r='''';const m=plan[i];const voorbij=m===''.'';if(np){r+=row(''#B4B2A9'',''Nog geen prijzen'','''');const L=(sm.soc||[]).filter(v=>v!=null);if(L.length)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(L[L.length-1])+'' %'');}else{const kz=voorbij?kl[((st(''sensor.accustrategie_plan'').attributes||{}).gekozen||'''')[i]]:null;r+=row(voorbij?(kz?kz[0]:''#B4B2A9''):(kl[m]||[''#999'',m])[0],voorbij?(kz?kz[1]+'' (voorbij)'':''Voorbij''):(kl[m]||['''',m])[1],'''');r+=row(''#888780'',''Inkoopprijs'',eur(pa.import[i]));if(pa.export)r+=row(''var(--primary-text-color)'',''Terugleverprijs'',eur(pa.export[i]));if(!voorbij&&sm.soc)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(sm.soc[i])+'' %'');}const fl=[[''laden_net'',''#378ADD'',''Laden van het net''],[''laden_zon'',''#FAC775'',''Laden van de zon''],[''ontladen_huis'',''#5DCAA5'',''Ontladen naar huis''],[''ontladen_net'',''#E24B4A'',''Ontladen naar het net'']];if(!voorbij)for(const f of fl){const v=(sm[f[0]]||[])[i];if(v>0)r+=row(f[1],f[2],kw(v));}if(inv.zon)r+=row(''#FAC775'',''Zon'',Math.round(inv.zon[i]*4000)+'' W'');if(inv.verbruik)r+=row(''#D4537E'',''Verbruik'',Math.round(inv.verbruik[i]*4000)+'' W'');const kop=s.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+hm(s)+'' – ''+hm(e);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+kop+''</div>''+r+''</div>'';}; ]]]'
         legend:
           show: false
     - type: heading
@@ -2058,7 +2058,7 @@ views:
         name: Terugleverprijs
         type: line
         curve: stepline
-        color: '#E8E8E8'
+        color: var(--primary-text-color)
         stroke_width: 1.5
         yaxis_id: p
         show:
@@ -2470,7 +2470,7 @@ views:
           gridIndex: 3
           axisLabel:
             show: true
-            color: '#e8e8e8'
+            color: '[[[ return getComputedStyle(document.documentElement).getPropertyValue(''--primary-text-color'').trim()||''#888''; ]]]'
             formatter: '{HH}:{mm}'
             hideOverlap: true
           axisTick:
@@ -2522,7 +2522,7 @@ views:
           trigger: axis
           axisPointer:
             type: line
-          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const h=document.querySelector(''home-assistant'').hass;const st=e=>(h.states[e]||{});const pa=st(''sensor.accustrategie_prijzen'').attributes||{};const plan=st(''sensor.accustrategie_plan'').state||'''';const sm=st(''sensor.accustrategie_simulatie'').attributes||{};const inv=st(''sensor.accustrategie_invoer'').attributes||{};const t=Math.min(ps[0].axisValue,new Date().setHours(0,0,0,0)+172800000-1);const t0=pa.start*1000,iv=pa.interval_s*1000;const i=Math.floor((t-t0)/iv);if(i<0)return '''';const np=i>=(pa.import||[]).length;if(np&&i>=(inv.zon||[]).length)return '''';const kl={C:[''#378ADD'',''Snel laden''],H:[''#EF9F27'',''Alleen laden''],N:[''#5DCAA5'',''Nul op de meter''],O:[''#A0705A'',''Alleen ontladen''],X:[''#E24B4A'',''Snel ontladen'']};const dot=c=>''<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>'';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span>''+dot(c)+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const kw=v=>(v*4).toLocaleString(''nl-NL'',{minimumFractionDigits:1,maximumFractionDigits:1})+'' kW'';const s=new Date(t0+i*iv);const e=new Date(t0+(i+1)*iv);const hm=d=>d.toLocaleTimeString(''nl-NL'',{hour:''2-digit'',minute:''2-digit''});let r='''';const m=plan[i];const voorbij=m===''.'';if(np){r+=row(''#B4B2A9'',''Nog geen prijzen'','''');const L=(sm.soc||[]).filter(v=>v!=null);if(L.length)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(L[L.length-1])+'' %'');}else{r+=row(voorbij?''#B4B2A9'':(kl[m]||[''#999'',m])[0],voorbij?''Voorbij'':(kl[m]||['''',m])[1],'''');r+=row(''#888780'',''Inkoopprijs'',eur(pa.import[i]));if(pa.export)r+=row(''#E8E8E8'',''Terugleverprijs'',eur(pa.export[i]));if(!voorbij&&sm.soc)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(sm.soc[i])+'' %'');}const fl=[[''laden_net'',''#378ADD'',''Laden van het net''],[''laden_zon'',''#FAC775'',''Laden van de zon''],[''ontladen_huis'',''#5DCAA5'',''Ontladen naar huis''],[''ontladen_net'',''#E24B4A'',''Ontladen naar het net'']];if(!voorbij)for(const f of fl){const v=(sm[f[0]]||[])[i];if(v>0)r+=row(f[1],f[2],kw(v));}if(inv.zon)r+=row(''#FAC775'',''Zon'',Math.round(inv.zon[i]*4000)+'' W'');if(inv.verbruik)r+=row(''#D4537E'',''Verbruik'',Math.round(inv.verbruik[i]*4000)+'' W'');const kop=s.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+hm(s)+'' – ''+hm(e);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+kop+''</div>''+r+''</div>'';}; ]]]'
+          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const h=document.querySelector(''home-assistant'').hass;const st=e=>(h.states[e]||{});const pa=st(''sensor.accustrategie_prijzen'').attributes||{};const plan=st(''sensor.accustrategie_plan'').state||'''';const sm=st(''sensor.accustrategie_simulatie'').attributes||{};const inv=st(''sensor.accustrategie_invoer'').attributes||{};const t=Math.min(ps[0].axisValue,new Date().setHours(0,0,0,0)+172800000-1);const t0=pa.start*1000,iv=pa.interval_s*1000;const i=Math.floor((t-t0)/iv);if(i<0)return '''';const np=i>=(pa.import||[]).length;if(np&&i>=(inv.zon||[]).length)return '''';const kl={C:[''#378ADD'',''Snel laden''],H:[''#EF9F27'',''Alleen laden''],N:[''#5DCAA5'',''Nul op de meter''],O:[''#A0705A'',''Alleen ontladen''],X:[''#E24B4A'',''Snel ontladen'']};const dot=c=>''<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>'';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span>''+dot(c)+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const kw=v=>(v*4).toLocaleString(''nl-NL'',{minimumFractionDigits:1,maximumFractionDigits:1})+'' kW'';const s=new Date(t0+i*iv);const e=new Date(t0+(i+1)*iv);const hm=d=>d.toLocaleTimeString(''nl-NL'',{hour:''2-digit'',minute:''2-digit''});let r='''';const m=plan[i];const voorbij=m===''.'';if(np){r+=row(''#B4B2A9'',''Nog geen prijzen'','''');const L=(sm.soc||[]).filter(v=>v!=null);if(L.length)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(L[L.length-1])+'' %'');}else{r+=row(voorbij?''#B4B2A9'':(kl[m]||[''#999'',m])[0],voorbij?''Voorbij'':(kl[m]||['''',m])[1],'''');r+=row(''#888780'',''Inkoopprijs'',eur(pa.import[i]));if(pa.export)r+=row(''var(--primary-text-color)'',''Terugleverprijs'',eur(pa.export[i]));if(!voorbij&&sm.soc)r+=row(''#7F77DD'',''Batterij (verwacht)'',Math.round(sm.soc[i])+'' %'');}const fl=[[''laden_net'',''#378ADD'',''Laden van het net''],[''laden_zon'',''#FAC775'',''Laden van de zon''],[''ontladen_huis'',''#5DCAA5'',''Ontladen naar huis''],[''ontladen_net'',''#E24B4A'',''Ontladen naar het net'']];if(!voorbij)for(const f of fl){const v=(sm[f[0]]||[])[i];if(v>0)r+=row(f[1],f[2],kw(v));}if(inv.zon)r+=row(''#FAC775'',''Zon'',Math.round(inv.zon[i]*4000)+'' W'');if(inv.verbruik)r+=row(''#D4537E'',''Verbruik'',Math.round(inv.verbruik[i]*4000)+'' W'');const kop=s.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+hm(s)+'' – ''+hm(e);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+kop+''</div>''+r+''</div>'';}; ]]]'
         legend:
           show: false
     - type: heading
@@ -2590,7 +2590,7 @@ views:
         curve: straight
         type: line
         name: Terugleverprijs
-        color: '#E8E8E8'
+        color: var(--primary-text-color)
         stroke_width: 1.5
         show:
           legend_value: false
@@ -2687,7 +2687,7 @@ views:
           max: '[[[ return ()=>{const p=((document.querySelector(''home-assistant'').hass.states[''sensor.epexpredictor_nl_price_prediction'']||{}).attributes||{}).prices||[];return p.length?Date.parse(p[p.length-1].startsAt)+900000:Date.now()+432000000;}; ]]]'
           axisLabel:
             show: true
-            color: '#e8e8e8'
+            color: '[[[ return getComputedStyle(document.documentElement).getPropertyValue(''--primary-text-color'').trim()||''#888''; ]]]'
             hideOverlap: true
             align: left
             formatter: '[[[ return v=>{const d=new Date(v);return d.getHours()===0&&d.getMinutes()===0?d.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric''}):'''';}; ]]]'
@@ -2707,7 +2707,7 @@ views:
           trigger: axis
           axisPointer:
             type: line
-          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const __h=document.querySelector(''home-assistant'').hass;const S=e=>__h.states[e]||{attributes:{}};const N=e=>parseFloat(S(''number.accustrategie_''+e).state);const x=S(''sensor.epexpredictor_nl_price_prediction'').attributes,a=S(''sensor.accustrategie_prijzen'').attributes,z=S(''sun.sun'').attributes;const HM=d=>String(d.getHours()).padStart(2,''0'')+'':''+String(d.getMinutes()).padStart(2,''0'');const zr=HM(new Date(z.next_rising)),zs=HM(new Date(z.next_setting));const zb=S(''switch.accustrategie_zonbonus_terugleveren'').state===''on''?N(''zonbonus_percentage'')/100:0;const uur=S(''switch.accustrategie_uurprijzen'').state===''on'';const ku=Date.parse(x.knownUntil);const q=(x.prices||[]).map(p=>({t:Date.parse(p.startsAt),k:p.total}));if(uur){const u={};q.forEach(p=>{const i=Math.floor(p.t/3600000);(u[i]=u[i]||[]).push(p.k);});q.forEach(p=>{const l=u[Math.floor(p.t/3600000)];p.k=l.reduce((b,c)=>b+c,0)/l.length;});}const G=q.map(p=>{const i=Math.floor((p.t-a.start*1000)/(a.interval_s*1000));if(i>=0&&i<(a.import||[]).length)return {t:p.t,b:true,i:a.import[i],e:a.export[i]};const k=p.k+N(''exportvergoeding''),h=HM(new Date(p.t));return {t:p.t,b:p.t<=ku,i:(p.k+N(''opslag_leverancier'')+N(''energiebelasting''))*(1+N(''btw'')/100),e:zb&&zr<=h&&h<zs&&k>0?k*(1+zb):k};});const t=ps[0].axisValue;const p=G.find(p=>p.t<=t&&t<p.t+900000);if(!p)return '''';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>''+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const d=new Date(p.t);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+d.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+HM(d)+'' – ''+HM(new Date(p.t+900000))+''</div>''+row(p.b?''#5DCAA5'':''#7F77DD'',p.b?''Prijs bekend'':''Prijs verwacht'','''')+row(''#888780'',''Inkoopprijs'',eur(p.i))+row(''#E8E8E8'',''Terugleverprijs'',eur(p.e))+''</div>'';}; ]]]'
+          formatter: '[[[ return function(ps){if(!Array.isArray(ps))ps=[ps];if(!ps.length)return '''';const __h=document.querySelector(''home-assistant'').hass;const S=e=>__h.states[e]||{attributes:{}};const N=e=>parseFloat(S(''number.accustrategie_''+e).state);const x=S(''sensor.epexpredictor_nl_price_prediction'').attributes,a=S(''sensor.accustrategie_prijzen'').attributes,z=S(''sun.sun'').attributes;const HM=d=>String(d.getHours()).padStart(2,''0'')+'':''+String(d.getMinutes()).padStart(2,''0'');const zr=HM(new Date(z.next_rising)),zs=HM(new Date(z.next_setting));const zb=S(''switch.accustrategie_zonbonus_terugleveren'').state===''on''?N(''zonbonus_percentage'')/100:0;const uur=S(''switch.accustrategie_uurprijzen'').state===''on'';const ku=Date.parse(x.knownUntil);const q=(x.prices||[]).map(p=>({t:Date.parse(p.startsAt),k:p.total}));if(uur){const u={};q.forEach(p=>{const i=Math.floor(p.t/3600000);(u[i]=u[i]||[]).push(p.k);});q.forEach(p=>{const l=u[Math.floor(p.t/3600000)];p.k=l.reduce((b,c)=>b+c,0)/l.length;});}const G=q.map(p=>{const i=Math.floor((p.t-a.start*1000)/(a.interval_s*1000));if(i>=0&&i<(a.import||[]).length)return {t:p.t,b:true,i:a.import[i],e:a.export[i]};const k=p.k+N(''exportvergoeding''),h=HM(new Date(p.t));return {t:p.t,b:p.t<=ku,i:(p.k+N(''opslag_leverancier'')+N(''energiebelasting''))*(1+N(''btw'')/100),e:zb&&zr<=h&&h<zs&&k>0?k*(1+zb):k};});const t=ps[0].axisValue;const p=G.find(p=>p.t<=t&&t<p.t+900000);if(!p)return '''';const row=(c,n,v)=>''<div style="display:flex;justify-content:space-between;gap:16px"><span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:''+c+''"></span>''+n+''</span><b>''+v+''</b></div>'';const eur=v=>''€ ''+Number(v).toFixed(2).replace(''.'','','')+'' /kWh'';const d=new Date(p.t);return ''<div style="font-size:12px;min-width:200px"><div style="font-weight:600;margin-bottom:4px">''+d.toLocaleDateString(''nl-NL'',{weekday:''short'',day:''numeric'',month:''short''})+'', ''+HM(d)+'' – ''+HM(new Date(p.t+900000))+''</div>''+row(p.b?''#5DCAA5'':''#7F77DD'',p.b?''Prijs bekend'':''Prijs verwacht'','''')+row(''#888780'',''Inkoopprijs'',eur(p.i))+row(''var(--primary-text-color)'',''Terugleverprijs'',eur(p.e))+''</div>'';}; ]]]'
         legend:
           bottom: 0
           itemWidth: 10
@@ -2998,7 +2998,7 @@ views:
             show: true
             formatter: '{dd}-{MM}'
             hideOverlap: true
-            color: '#e8e8e8'
+            color: '[[[ return getComputedStyle(document.documentElement).getPropertyValue(''--primary-text-color'').trim()||''#888''; ]]]'
           axisTick:
             show: false
           splitLine:
