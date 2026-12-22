@@ -64,6 +64,14 @@ NAAR_PLANNER = {
     "Snel laden": "Snel opladen",
     "Snel ontladen": "Snel ontladen",
 }
+# De planletter per modus van de planner, voor de kwartieren die voorbij zijn.
+LETTER = {
+    "Nul op de meter": "N",
+    "Alleen slim opladen": "H",
+    "Alleen slim ontladen": "O",
+    "Snel opladen": "C",
+    "Snel ontladen": "X",
+}
 
 type AccustrategieEntry = ConfigEntry[Coordinator]
 
@@ -182,7 +190,27 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
         self._vorige_reeks = res.uitkomst.reeks
         self._controleer(res)
         await self._async_stuur()
+        self._onthoud_keuze(res)
         return res
+
+    def _onthoud_keuze(self, res: Resultaat) -> None:
+        """Bewaar per kwartier de modus die bij het begin gekozen is.
+
+        Dat is het besluit van de sturing (een volle accu geeft Alleen laden),
+        of de keuze van het plan als er niets gestuurd wordt.
+        """
+        ts, p = res.kwartier, res.prijzen
+        if res.letter is None or ts is None or p is None:
+            return
+        g = self.gegevens
+        if ts in g.gekozen:
+            return
+        letter = res.letter
+        if self.sturing.lopend is not None:
+            letter = LETTER.get(self._modus_nu() or "", letter)
+        g.gekozen = {t: ch for t, ch in g.gekozen.items() if t >= p.start}
+        g.gekozen[ts] = letter
+        self.opslag.bewaren()
 
     def _bewaar_prijzen(self, p: Prijzen) -> None:
         """De lijst van nu en die van de vorige dag, voor de meting van 00:00."""

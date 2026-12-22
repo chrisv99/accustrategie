@@ -10,7 +10,7 @@ Assistant-integratie. Accustrategie kijkt naar de dynamische stroomprijzen, de
 zonvoorspelling en je eigen verbruik, maakt een plan per kwartier en geeft de
 batterij opdrachten via de integratie [Accupilot](https://github.com/chrisv99/accupilot).
 
-Versie 0.1.1. De opvolger van batterijstrategie v0.5 (YAML-pakket).
+Versie 0.1.2. De opvolger van batterijstrategie v0.5 (YAML-pakket).
 
 - [Installeren](#installeren)
 - [Overnemen uit v0.5](#overnemen-uit-v05)
@@ -167,6 +167,8 @@ v0.5 heeft intussen gewoon doorgemeten, zolang je hem had laten staan.
 | C | Snel laden; in een reeks Handmatig met het vermogen bij reeks |
 | X | Snel ontladen (houdt 5% reserve); in een reeks Handmatig |
 
+- **Terugkijken:** de grafiek toont voor kwartieren die voorbij zijn de modus die bij
+  het begin gekozen is, in dezelfde kleur maar doorzichtig. Grijs is niet bekend.
 - **Naadloos:** een nieuwe opdracht vervangt de vorige direct. Dezelfde opdracht
   wordt elke 5 minuten verlengd en geldt 12 minuten.
 - **Binnen een kwartier** wisselt hij alleen als de accu vol is of op de reserve

@@ -34,6 +34,8 @@ class Gegevens:
     meting: Kwartiermeting | None = None
     apparaat_meting: Apparaatmeting | None = None
     werkelijk: Werkelijk = field(default_factory=Werkelijk)
+    # Begin van het kwartier -> gekozen planletter, alleen van vandaag
+    gekozen: dict[int, str] = field(default_factory=dict)
 
 
 def _dag(d: Dag | None) -> dict[str, Any] | None:
@@ -68,6 +70,7 @@ def naar_dict(g: Gegevens) -> dict[str, Any]:
             "vandaag": _dag(g.werkelijk.vandaag),
             "dagen": [_dag(d) for d in g.werkelijk.dagen],
         },
+        "gekozen": {str(ts): ch for ts, ch in g.gekozen.items()},
     }
 
 
@@ -93,6 +96,7 @@ def uit_dict(data: dict[str, Any] | None) -> Gegevens:
     dagen = [_naar_dag(d) for d in (w.get("dagen") or [])][:4]
     dagen += [None] * (4 - len(dagen))
     g.werkelijk = Werkelijk(_naar_dag(w.get("vandaag")), dagen)
+    g.gekozen = {int(ts): ch for ts, ch in (data.get("gekozen") or {}).items()}
     return g
 
 

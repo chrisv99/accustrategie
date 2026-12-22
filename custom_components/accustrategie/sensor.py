@@ -52,6 +52,19 @@ def _prijzen(co: Coordinator) -> dict[str, Any] | None:
     }
 
 
+def _plan(co: Coordinator) -> dict[str, Any] | None:
+    """De gekozen modus per kwartier: een letter, of een punt als die er niet is."""
+    p, plan = co.data.prijzen, co.data.uitkomst.plan
+    if p is None or plan is None:
+        return None
+    g = co.gegevens.gekozen
+    return {
+        "gekozen": "".join(
+            g.get(p.start + i * p.interval_s, ".") for i in range(len(plan))
+        )
+    }
+
+
 def _invoer(co: Coordinator) -> dict[str, Any] | None:
     i = co.data.invoer
     return i and {
@@ -158,6 +171,7 @@ SENSOREN = (
         name="Plan",
         icon="mdi:calendar-clock",
         lees=lambda co: co.data.uitkomst.plan,
+        attributen=_plan,
     ),
     Sensor(
         key="planblok",
@@ -258,6 +272,7 @@ class StrategieSensor(AccustrategieEntity, SensorEntity):
             "fouten",
             "waarschuwingen",
             "in_orde",
+            "gekozen",
         }
     )
 
