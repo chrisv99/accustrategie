@@ -137,7 +137,7 @@ views:
         color: '#378ADD'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='C'?p:null]);
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='C'?p:null]);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -160,7 +160,7 @@ views:
         color: '#EF9F27'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='H'?p:null]);
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='H'?p:null]);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -183,7 +183,7 @@ views:
         color: '#5DCAA5'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='N'?p:null]);
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='N'?p:null]);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -206,7 +206,7 @@ views:
         color: '#A0705A'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='O'?p:null]);
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='O'?p:null]);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -229,7 +229,7 @@ views:
         color: '#E24B4A'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='X'?p:null]);
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='X'?p:null]);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -252,7 +252,7 @@ views:
         color: '#378ADD'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vC'?p:null]);
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vC'?p:null]);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -277,7 +277,7 @@ views:
         color: '#EF9F27'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vH'?p:null]);
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vH'?p:null]);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -302,7 +302,7 @@ views:
         color: '#5DCAA5'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vN'?p:null]);
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vN'?p:null]);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -327,7 +327,7 @@ views:
         color: '#A0705A'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vO'?p:null]);
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vO'?p:null]);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -352,7 +352,7 @@ views:
         color: '#E24B4A'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vX'?p:null]);
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vX'?p:null]);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -377,7 +377,7 @@ views:
         color: '#B4B2A9'
         yaxis_id: p
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='P'?p:null]);
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='P'?p:null]);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -406,7 +406,7 @@ views:
           legend_value: false
           in_legend: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const ex=a.export||[];const t0=a.start*1000,iv=a.interval_s*1000;const out=[];ex.forEach((p,i)=>{out.push([t0+i*iv,p]);out.push([t0+(i+1)*iv-1,p]);});return out;
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const ex=(a.export||[]).map(p=>p==null?p:+p.toFixed(2));const t0=a.start*1000,iv=a.interval_s*1000;const out=[];ex.forEach((p,i)=>{out.push([t0+i*iv,p]);out.push([t0+(i+1)*iv-1,p]);});return out;
         echarts_config:
           xAxisIndex: 0
           showSymbol: false
@@ -584,7 +584,7 @@ views:
         stroke_width: 1.5
         yaxis_id: w
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.zon)||[];return z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.zon)||[];const r=z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);if(z.length)r.push([t0+z.length*iv,Math.round(z[z.length-1]*4000)]);return r;
         echarts_config:
           xAxisIndex: 2
           showSymbol: false
@@ -601,7 +601,7 @@ views:
         stroke_dash: 4
         yaxis_id: w
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.verbruik)||[];return z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.verbruik)||[];const r=z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);if(z.length)r.push([t0+z.length*iv,Math.round(z[z.length-1]*4000)]);return r;
         echarts_config:
           xAxisIndex: 2
           showSymbol: false
@@ -618,7 +618,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='C'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='C'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -641,7 +641,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='H'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='H'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -664,7 +664,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='N'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='N'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -687,7 +687,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='O'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='O'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -710,7 +710,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='X'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='X'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -733,7 +733,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vC'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vC'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -756,7 +756,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vH'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vH'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -779,7 +779,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vN'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vN'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -802,7 +802,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vO'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vO'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -825,7 +825,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vX'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vX'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -848,7 +848,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='P'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
+        data_generator: const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='P'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1030,7 +1030,7 @@ views:
         color: '#378ADD'
         yaxis_id: p
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='C'?p:null]);})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='C'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1053,7 +1053,7 @@ views:
         color: '#EF9F27'
         yaxis_id: p
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='H'?p:null]);})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='H'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1076,7 +1076,7 @@ views:
         color: '#5DCAA5'
         yaxis_id: p
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='N'?p:null]);})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='N'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1099,7 +1099,7 @@ views:
         color: '#A0705A'
         yaxis_id: p
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='O'?p:null]);})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='O'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1122,7 +1122,7 @@ views:
         color: '#E24B4A'
         yaxis_id: p
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='X'?p:null]);})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='X'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1145,7 +1145,7 @@ views:
         color: '#378ADD'
         yaxis_id: p
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vC'?p:null]);})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vC'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1170,7 +1170,7 @@ views:
         color: '#EF9F27'
         yaxis_id: p
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vH'?p:null]);})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vH'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1195,7 +1195,7 @@ views:
         color: '#5DCAA5'
         yaxis_id: p
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vN'?p:null]);})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vN'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1220,7 +1220,7 @@ views:
         color: '#A0705A'
         yaxis_id: p
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vO'?p:null]);})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vO'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1245,7 +1245,7 @@ views:
         color: '#E24B4A'
         yaxis_id: p
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vX'?p:null]);})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='vX'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1270,7 +1270,7 @@ views:
         color: '#B4B2A9'
         yaxis_id: p
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='P'?p:null]);})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='P'?p:null]);})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1299,7 +1299,7 @@ views:
           legend_value: false
           in_legend: false
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const ex=a.export||[];const t0=a.start*1000,iv=a.interval_s*1000;const out=[];ex.forEach((p,i)=>{out.push([t0+i*iv,p]);out.push([t0+(i+1)*iv-1,p]);});return out;})()||[]).filter(p=>p[0]<__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const ex=(a.export||[]).map(p=>p==null?p:+p.toFixed(2));const t0=a.start*1000,iv=a.interval_s*1000;const out=[];ex.forEach((p,i)=>{out.push([t0+i*iv,p]);out.push([t0+(i+1)*iv-1,p]);});return out;})()||[]).filter(p=>p[0]<__e);
         echarts_config:
           xAxisIndex: 0
           showSymbol: false
@@ -1477,7 +1477,7 @@ views:
         stroke_width: 1.5
         yaxis_id: w
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.zon)||[];return z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.zon)||[];const r=z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);if(z.length)r.push([t0+z.length*iv,Math.round(z[z.length-1]*4000)]);return r;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 2
           showSymbol: false
@@ -1494,7 +1494,7 @@ views:
         stroke_dash: 4
         yaxis_id: w
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.verbruik)||[];return z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.verbruik)||[];const r=z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);if(z.length)r.push([t0+z.length*iv,Math.round(z[z.length-1]*4000)]);return r;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 2
           showSymbol: false
@@ -1511,7 +1511,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='C'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='C'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1534,7 +1534,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='H'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='H'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1557,7 +1557,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='N'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='N'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1580,7 +1580,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='O'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='O'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1603,7 +1603,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='X'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='X'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1626,7 +1626,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vC'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vC'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1649,7 +1649,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vH'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vH'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1672,7 +1672,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vN'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vN'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1695,7 +1695,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vO'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vO'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1718,7 +1718,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vX'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='vX'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1741,7 +1741,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='P'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
+        data_generator: const __e=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const gk=((hass.states['sensor.accustrategie_plan']||{}).attributes||{}).gekozen||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?(/[CHNOX]/.test(gk[i]||'')?'v'+gk[i]:'P'):plan[i];const v=md==='P'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]<=__e);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -1921,7 +1921,7 @@ views:
         color: '#378ADD'
         yaxis_id: p
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='C'?p:null]);})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='C'?p:null]);})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1944,7 +1944,7 @@ views:
         color: '#EF9F27'
         yaxis_id: p
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='H'?p:null]);})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='H'?p:null]);})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1967,7 +1967,7 @@ views:
         color: '#5DCAA5'
         yaxis_id: p
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='N'?p:null]);})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='N'?p:null]);})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -1990,7 +1990,7 @@ views:
         color: '#A0705A'
         yaxis_id: p
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='O'?p:null]);})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='O'?p:null]);})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -2013,7 +2013,7 @@ views:
         color: '#E24B4A'
         yaxis_id: p
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='X'?p:null]);})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='X'?p:null]);})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -2036,7 +2036,7 @@ views:
         color: '#B4B2A9'
         yaxis_id: p
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='P'?p:null]);})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const md=i=>plan[i]==='.'?'P':plan[i];return imp.map((p,i)=>[t0+i*iv+iv/2, md(i)==='P'?p:null]);})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           stack: p
           barCategoryGap: 15%
@@ -2065,7 +2065,7 @@ views:
           legend_value: false
           in_legend: false
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const ex=a.export||[];const t0=a.start*1000,iv=a.interval_s*1000;const out=[];ex.forEach((p,i)=>{out.push([t0+i*iv,p]);out.push([t0+(i+1)*iv-1,p]);});return out;})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const ex=(a.export||[]).map(p=>p==null?p:+p.toFixed(2));const t0=a.start*1000,iv=a.interval_s*1000;const out=[];ex.forEach((p,i)=>{out.push([t0+i*iv,p]);out.push([t0+(i+1)*iv-1,p]);});return out;})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           xAxisIndex: 0
           showSymbol: false
@@ -2243,7 +2243,7 @@ views:
         stroke_width: 1.5
         yaxis_id: w
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.zon)||[];return z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.zon)||[];const r=z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);if(z.length)r.push([t0+z.length*iv,Math.round(z[z.length-1]*4000)]);return r;})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           xAxisIndex: 2
           showSymbol: false
@@ -2260,7 +2260,7 @@ views:
         stroke_dash: 4
         yaxis_id: w
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.verbruik)||[];return z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const t0=a.start*1000,iv=a.interval_s*1000;const z=(hass.states['sensor.accustrategie_invoer'].attributes.verbruik)||[];const r=z.map((v,i)=>[t0+i*iv,Math.round(v*4000)]);if(z.length)r.push([t0+z.length*iv,Math.round(z[z.length-1]*4000)]);return r;})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           xAxisIndex: 2
           showSymbol: false
@@ -2277,7 +2277,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='C'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='C'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -2300,7 +2300,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='H'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='H'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -2323,7 +2323,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='N'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='N'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -2346,7 +2346,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='O'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='O'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -2369,7 +2369,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='X'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='X'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -2392,7 +2392,7 @@ views:
           in_legend: false
           legend_value: false
         extend_to: false
-        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=a.import||[];const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='P'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]>=__m);
+        data_generator: const __m=new Date().setHours(0,0,0,0)+86400000;return ((()=>{const a=(hass.states['sensor.accustrategie_prijzen']||{}).attributes||{};const imp=(a.import||[]).map(p=>p==null?p:+p.toFixed(2));const plan=(hass.states['sensor.accustrategie_plan']||{}).state||'';const t0=a.start*1000,iv=a.interval_s*1000;const out=[];imp.forEach((p,i)=>{const md=plan[i]==='.'?'P':plan[i];const v=md==='P'?1:null;out.push([t0+i*iv,v]);out.push([t0+(i+1)*iv,v]);});return out;})()||[]).filter(p=>p[0]>=__m);
         echarts_config:
           xAxisIndex: 3
           showSymbol: false
@@ -2563,7 +2563,7 @@ views:
           legend_value: false
         name: Inkoop, bekend
         color: '#5DCAA5'
-        data_generator: const __h=hass;const S=e=>__h.states[e]||{attributes:{}};const N=e=>parseFloat(S('number.accustrategie_'+e).state);const x=S('sensor.epexpredictor_nl_price_prediction').attributes,a=S('sensor.accustrategie_prijzen').attributes,z=S('sun.sun').attributes;const HM=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const zr=HM(new Date(z.next_rising)),zs=HM(new Date(z.next_setting));const zb=S('switch.accustrategie_zonbonus_terugleveren').state==='on'?N('zonbonus_percentage')/100:0;const uur=S('switch.accustrategie_uurprijzen').state==='on';const ku=Date.parse(x.knownUntil);const q=(x.prices||[]).map(p=>({t:Date.parse(p.startsAt),k:p.total}));if(uur){const u={};q.forEach(p=>{const i=Math.floor(p.t/3600000);(u[i]=u[i]||[]).push(p.k);});q.forEach(p=>{const l=u[Math.floor(p.t/3600000)];p.k=l.reduce((b,c)=>b+c,0)/l.length;});}const G=q.map(p=>{const i=Math.floor((p.t-a.start*1000)/(a.interval_s*1000));if(i>=0&&i<(a.import||[]).length)return {t:p.t,b:true,i:a.import[i],e:a.export[i]};const k=p.k+N('exportvergoeding'),h=HM(new Date(p.t));return {t:p.t,b:p.t<=ku,i:(p.k+N('opslag_leverancier')+N('energiebelasting'))*(1+N('btw')/100),e:zb&&zr<=h&&h<zs&&k>0?k*(1+zb):k};});return G.filter(p=>p.b).map(p=>[p.t,p.i]);
+        data_generator: const __h=hass;const S=e=>__h.states[e]||{attributes:{}};const N=e=>parseFloat(S('number.accustrategie_'+e).state);const x=S('sensor.epexpredictor_nl_price_prediction').attributes,a=S('sensor.accustrategie_prijzen').attributes,z=S('sun.sun').attributes;const HM=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const zr=HM(new Date(z.next_rising)),zs=HM(new Date(z.next_setting));const zb=S('switch.accustrategie_zonbonus_terugleveren').state==='on'?N('zonbonus_percentage')/100:0;const uur=S('switch.accustrategie_uurprijzen').state==='on';const ku=Date.parse(x.knownUntil);const q=(x.prices||[]).map(p=>({t:Date.parse(p.startsAt),k:p.total}));if(uur){const u={};q.forEach(p=>{const i=Math.floor(p.t/3600000);(u[i]=u[i]||[]).push(p.k);});q.forEach(p=>{const l=u[Math.floor(p.t/3600000)];p.k=l.reduce((b,c)=>b+c,0)/l.length;});}const G=q.map(p=>{const i=Math.floor((p.t-a.start*1000)/(a.interval_s*1000));if(i>=0&&i<(a.import||[]).length)return {t:p.t,b:true,i:a.import[i],e:a.export[i]};const k=p.k+N('exportvergoeding'),h=HM(new Date(p.t));return {t:p.t,b:p.t<=ku,i:(p.k+N('opslag_leverancier')+N('energiebelasting'))*(1+N('btw')/100),e:zb&&zr<=h&&h<zs&&k>0?k*(1+zb):k};});return G.filter(p=>p.b).map(p=>[p.t,+p.i.toFixed(2)]);
         echarts_config:
           showSymbol: false
       - entity: sensor.epexpredictor_nl_price_prediction
@@ -2579,7 +2579,7 @@ views:
           legend_value: false
         name: Inkoop, verwacht
         color: '#7F77DD'
-        data_generator: const __h=hass;const S=e=>__h.states[e]||{attributes:{}};const N=e=>parseFloat(S('number.accustrategie_'+e).state);const x=S('sensor.epexpredictor_nl_price_prediction').attributes,a=S('sensor.accustrategie_prijzen').attributes,z=S('sun.sun').attributes;const HM=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const zr=HM(new Date(z.next_rising)),zs=HM(new Date(z.next_setting));const zb=S('switch.accustrategie_zonbonus_terugleveren').state==='on'?N('zonbonus_percentage')/100:0;const uur=S('switch.accustrategie_uurprijzen').state==='on';const ku=Date.parse(x.knownUntil);const q=(x.prices||[]).map(p=>({t:Date.parse(p.startsAt),k:p.total}));if(uur){const u={};q.forEach(p=>{const i=Math.floor(p.t/3600000);(u[i]=u[i]||[]).push(p.k);});q.forEach(p=>{const l=u[Math.floor(p.t/3600000)];p.k=l.reduce((b,c)=>b+c,0)/l.length;});}const G=q.map(p=>{const i=Math.floor((p.t-a.start*1000)/(a.interval_s*1000));if(i>=0&&i<(a.import||[]).length)return {t:p.t,b:true,i:a.import[i],e:a.export[i]};const k=p.k+N('exportvergoeding'),h=HM(new Date(p.t));return {t:p.t,b:p.t<=ku,i:(p.k+N('opslag_leverancier')+N('energiebelasting'))*(1+N('btw')/100),e:zb&&zr<=h&&h<zs&&k>0?k*(1+zb):k};});const i=G.findIndex(p=>!p.b);return i<0?[]:G.slice(Math.max(i-1,0)).map(p=>[p.t,p.i]);
+        data_generator: const __h=hass;const S=e=>__h.states[e]||{attributes:{}};const N=e=>parseFloat(S('number.accustrategie_'+e).state);const x=S('sensor.epexpredictor_nl_price_prediction').attributes,a=S('sensor.accustrategie_prijzen').attributes,z=S('sun.sun').attributes;const HM=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const zr=HM(new Date(z.next_rising)),zs=HM(new Date(z.next_setting));const zb=S('switch.accustrategie_zonbonus_terugleveren').state==='on'?N('zonbonus_percentage')/100:0;const uur=S('switch.accustrategie_uurprijzen').state==='on';const ku=Date.parse(x.knownUntil);const q=(x.prices||[]).map(p=>({t:Date.parse(p.startsAt),k:p.total}));if(uur){const u={};q.forEach(p=>{const i=Math.floor(p.t/3600000);(u[i]=u[i]||[]).push(p.k);});q.forEach(p=>{const l=u[Math.floor(p.t/3600000)];p.k=l.reduce((b,c)=>b+c,0)/l.length;});}const G=q.map(p=>{const i=Math.floor((p.t-a.start*1000)/(a.interval_s*1000));if(i>=0&&i<(a.import||[]).length)return {t:p.t,b:true,i:a.import[i],e:a.export[i]};const k=p.k+N('exportvergoeding'),h=HM(new Date(p.t));return {t:p.t,b:p.t<=ku,i:(p.k+N('opslag_leverancier')+N('energiebelasting'))*(1+N('btw')/100),e:zb&&zr<=h&&h<zs&&k>0?k*(1+zb):k};});const i=G.findIndex(p=>!p.b);return i<0?[]:G.slice(Math.max(i-1,0)).map(p=>[p.t,+p.i.toFixed(2)]);
         echarts_config:
           showSymbol: false
       - entity: sensor.epexpredictor_nl_price_prediction
@@ -2594,7 +2594,7 @@ views:
         stroke_width: 1.5
         show:
           legend_value: false
-        data_generator: const __h=hass;const S=e=>__h.states[e]||{attributes:{}};const N=e=>parseFloat(S('number.accustrategie_'+e).state);const x=S('sensor.epexpredictor_nl_price_prediction').attributes,a=S('sensor.accustrategie_prijzen').attributes,z=S('sun.sun').attributes;const HM=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const zr=HM(new Date(z.next_rising)),zs=HM(new Date(z.next_setting));const zb=S('switch.accustrategie_zonbonus_terugleveren').state==='on'?N('zonbonus_percentage')/100:0;const uur=S('switch.accustrategie_uurprijzen').state==='on';const ku=Date.parse(x.knownUntil);const q=(x.prices||[]).map(p=>({t:Date.parse(p.startsAt),k:p.total}));if(uur){const u={};q.forEach(p=>{const i=Math.floor(p.t/3600000);(u[i]=u[i]||[]).push(p.k);});q.forEach(p=>{const l=u[Math.floor(p.t/3600000)];p.k=l.reduce((b,c)=>b+c,0)/l.length;});}const G=q.map(p=>{const i=Math.floor((p.t-a.start*1000)/(a.interval_s*1000));if(i>=0&&i<(a.import||[]).length)return {t:p.t,b:true,i:a.import[i],e:a.export[i]};const k=p.k+N('exportvergoeding'),h=HM(new Date(p.t));return {t:p.t,b:p.t<=ku,i:(p.k+N('opslag_leverancier')+N('energiebelasting'))*(1+N('btw')/100),e:zb&&zr<=h&&h<zs&&k>0?k*(1+zb):k};});return G.map(p=>[p.t,p.e]);
+        data_generator: const __h=hass;const S=e=>__h.states[e]||{attributes:{}};const N=e=>parseFloat(S('number.accustrategie_'+e).state);const x=S('sensor.epexpredictor_nl_price_prediction').attributes,a=S('sensor.accustrategie_prijzen').attributes,z=S('sun.sun').attributes;const HM=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const zr=HM(new Date(z.next_rising)),zs=HM(new Date(z.next_setting));const zb=S('switch.accustrategie_zonbonus_terugleveren').state==='on'?N('zonbonus_percentage')/100:0;const uur=S('switch.accustrategie_uurprijzen').state==='on';const ku=Date.parse(x.knownUntil);const q=(x.prices||[]).map(p=>({t:Date.parse(p.startsAt),k:p.total}));if(uur){const u={};q.forEach(p=>{const i=Math.floor(p.t/3600000);(u[i]=u[i]||[]).push(p.k);});q.forEach(p=>{const l=u[Math.floor(p.t/3600000)];p.k=l.reduce((b,c)=>b+c,0)/l.length;});}const G=q.map(p=>{const i=Math.floor((p.t-a.start*1000)/(a.interval_s*1000));if(i>=0&&i<(a.import||[]).length)return {t:p.t,b:true,i:a.import[i],e:a.export[i]};const k=p.k+N('exportvergoeding'),h=HM(new Date(p.t));return {t:p.t,b:p.t<=ku,i:(p.k+N('opslag_leverancier')+N('energiebelasting'))*(1+N('btw')/100),e:zb&&zr<=h&&h<zs&&k>0?k*(1+zb):k};});return G.map(p=>[p.t,+p.e.toFixed(2)]);
         echarts_config:
           showSymbol: false
           z: 5
@@ -2617,7 +2617,7 @@ views:
           in_legend: false
         name: Laagste van de dag
         color: '#5DCAA5'
-        data_generator: const __h=hass;const S=e=>__h.states[e]||{attributes:{}};const N=e=>parseFloat(S('number.accustrategie_'+e).state);const x=S('sensor.epexpredictor_nl_price_prediction').attributes,a=S('sensor.accustrategie_prijzen').attributes,z=S('sun.sun').attributes;const HM=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const zr=HM(new Date(z.next_rising)),zs=HM(new Date(z.next_setting));const zb=S('switch.accustrategie_zonbonus_terugleveren').state==='on'?N('zonbonus_percentage')/100:0;const uur=S('switch.accustrategie_uurprijzen').state==='on';const ku=Date.parse(x.knownUntil);const q=(x.prices||[]).map(p=>({t:Date.parse(p.startsAt),k:p.total}));if(uur){const u={};q.forEach(p=>{const i=Math.floor(p.t/3600000);(u[i]=u[i]||[]).push(p.k);});q.forEach(p=>{const l=u[Math.floor(p.t/3600000)];p.k=l.reduce((b,c)=>b+c,0)/l.length;});}const G=q.map(p=>{const i=Math.floor((p.t-a.start*1000)/(a.interval_s*1000));if(i>=0&&i<(a.import||[]).length)return {t:p.t,b:true,i:a.import[i],e:a.export[i]};const k=p.k+N('exportvergoeding'),h=HM(new Date(p.t));return {t:p.t,b:p.t<=ku,i:(p.k+N('opslag_leverancier')+N('energiebelasting'))*(1+N('btw')/100),e:zb&&zr<=h&&h<zs&&k>0?k*(1+zb):k};});const d={};G.forEach(p=>{const s=new Date(p.t).toDateString();(d[s]=d[s]||[]).push(p);});return Object.values(d).filter(l=>l.length>=24).map(l=>{const m=l.reduce((b,p)=>p.i<b.i?p:b);return [m.t,m.i];});
+        data_generator: const __h=hass;const S=e=>__h.states[e]||{attributes:{}};const N=e=>parseFloat(S('number.accustrategie_'+e).state);const x=S('sensor.epexpredictor_nl_price_prediction').attributes,a=S('sensor.accustrategie_prijzen').attributes,z=S('sun.sun').attributes;const HM=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const zr=HM(new Date(z.next_rising)),zs=HM(new Date(z.next_setting));const zb=S('switch.accustrategie_zonbonus_terugleveren').state==='on'?N('zonbonus_percentage')/100:0;const uur=S('switch.accustrategie_uurprijzen').state==='on';const ku=Date.parse(x.knownUntil);const q=(x.prices||[]).map(p=>({t:Date.parse(p.startsAt),k:p.total}));if(uur){const u={};q.forEach(p=>{const i=Math.floor(p.t/3600000);(u[i]=u[i]||[]).push(p.k);});q.forEach(p=>{const l=u[Math.floor(p.t/3600000)];p.k=l.reduce((b,c)=>b+c,0)/l.length;});}const G=q.map(p=>{const i=Math.floor((p.t-a.start*1000)/(a.interval_s*1000));if(i>=0&&i<(a.import||[]).length)return {t:p.t,b:true,i:a.import[i],e:a.export[i]};const k=p.k+N('exportvergoeding'),h=HM(new Date(p.t));return {t:p.t,b:p.t<=ku,i:(p.k+N('opslag_leverancier')+N('energiebelasting'))*(1+N('btw')/100),e:zb&&zr<=h&&h<zs&&k>0?k*(1+zb):k};});const d={};G.forEach(p=>{const s=new Date(p.t).toDateString();(d[s]=d[s]||[]).push(p);});return Object.values(d).filter(l=>l.length>=24).map(l=>{const m=l.reduce((b,p)=>p.i<b.i?p:b);return [m.t,+m.i.toFixed(2)];});
         echarts_config:
           showSymbol: true
           showAllSymbol: true
@@ -2650,7 +2650,7 @@ views:
           in_legend: false
         name: Hoogste van de dag
         color: '#F0997B'
-        data_generator: const __h=hass;const S=e=>__h.states[e]||{attributes:{}};const N=e=>parseFloat(S('number.accustrategie_'+e).state);const x=S('sensor.epexpredictor_nl_price_prediction').attributes,a=S('sensor.accustrategie_prijzen').attributes,z=S('sun.sun').attributes;const HM=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const zr=HM(new Date(z.next_rising)),zs=HM(new Date(z.next_setting));const zb=S('switch.accustrategie_zonbonus_terugleveren').state==='on'?N('zonbonus_percentage')/100:0;const uur=S('switch.accustrategie_uurprijzen').state==='on';const ku=Date.parse(x.knownUntil);const q=(x.prices||[]).map(p=>({t:Date.parse(p.startsAt),k:p.total}));if(uur){const u={};q.forEach(p=>{const i=Math.floor(p.t/3600000);(u[i]=u[i]||[]).push(p.k);});q.forEach(p=>{const l=u[Math.floor(p.t/3600000)];p.k=l.reduce((b,c)=>b+c,0)/l.length;});}const G=q.map(p=>{const i=Math.floor((p.t-a.start*1000)/(a.interval_s*1000));if(i>=0&&i<(a.import||[]).length)return {t:p.t,b:true,i:a.import[i],e:a.export[i]};const k=p.k+N('exportvergoeding'),h=HM(new Date(p.t));return {t:p.t,b:p.t<=ku,i:(p.k+N('opslag_leverancier')+N('energiebelasting'))*(1+N('btw')/100),e:zb&&zr<=h&&h<zs&&k>0?k*(1+zb):k};});const d={};G.forEach(p=>{const s=new Date(p.t).toDateString();(d[s]=d[s]||[]).push(p);});return Object.values(d).filter(l=>l.length>=24).map(l=>{const m=l.reduce((b,p)=>p.i>b.i?p:b);return [m.t,m.i];});
+        data_generator: const __h=hass;const S=e=>__h.states[e]||{attributes:{}};const N=e=>parseFloat(S('number.accustrategie_'+e).state);const x=S('sensor.epexpredictor_nl_price_prediction').attributes,a=S('sensor.accustrategie_prijzen').attributes,z=S('sun.sun').attributes;const HM=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const zr=HM(new Date(z.next_rising)),zs=HM(new Date(z.next_setting));const zb=S('switch.accustrategie_zonbonus_terugleveren').state==='on'?N('zonbonus_percentage')/100:0;const uur=S('switch.accustrategie_uurprijzen').state==='on';const ku=Date.parse(x.knownUntil);const q=(x.prices||[]).map(p=>({t:Date.parse(p.startsAt),k:p.total}));if(uur){const u={};q.forEach(p=>{const i=Math.floor(p.t/3600000);(u[i]=u[i]||[]).push(p.k);});q.forEach(p=>{const l=u[Math.floor(p.t/3600000)];p.k=l.reduce((b,c)=>b+c,0)/l.length;});}const G=q.map(p=>{const i=Math.floor((p.t-a.start*1000)/(a.interval_s*1000));if(i>=0&&i<(a.import||[]).length)return {t:p.t,b:true,i:a.import[i],e:a.export[i]};const k=p.k+N('exportvergoeding'),h=HM(new Date(p.t));return {t:p.t,b:p.t<=ku,i:(p.k+N('opslag_leverancier')+N('energiebelasting'))*(1+N('btw')/100),e:zb&&zr<=h&&h<zs&&k>0?k*(1+zb):k};});const d={};G.forEach(p=>{const s=new Date(p.t).toDateString();(d[s]=d[s]||[]).push(p);});return Object.values(d).filter(l=>l.length>=24).map(l=>{const m=l.reduce((b,p)=>p.i>b.i?p:b);return [m.t,+m.i.toFixed(2)];});
         echarts_config:
           showSymbol: true
           showAllSymbol: true
