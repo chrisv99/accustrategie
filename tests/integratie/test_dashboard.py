@@ -191,3 +191,13 @@ async def test_meldingen(hass, beide) -> None:
     await beide.co.async_refresh()
     uit = controle.async_render(parse_result=False)
     assert "Nog niet ingesteld: Btw" in uit and "Alles beschikbaar" not in uit
+
+
+async def test_alle_teksten(hass, beide) -> None:
+    """Elke tekstkaart laat zich uitrekenen, ook die de andere tests overslaan."""
+    teksten = [
+        k["content"] for k in _kaarten(load_yaml(NIEUW)) if k.get("type") == "markdown"
+    ]
+    assert teksten
+    for tekst in teksten:
+        Template(tekst, hass).async_render(parse_result=False)
