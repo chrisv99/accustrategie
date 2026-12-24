@@ -16,6 +16,7 @@ from homeassistant.helpers.typing import ConfigType
 
 from . import const as c
 from .coordinator import AccustrategieEntry, Coordinator
+from .meegeleverd import async_registreer_opdracht, async_registreer_script
 from .opslag import Opslag
 from .overnemen import neem_over
 
@@ -40,6 +41,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         overnemen,
         supports_response=SupportsResponse.OPTIONAL,
     )
+    async_registreer_opdracht(hass)
+    await async_registreer_script(hass)
     return True
 
 

@@ -14,7 +14,7 @@ from homeassistant.util.yaml import load_yaml
 import pytest
 
 HIER = Path(__file__).parent
-NIEUW = HIER.parents[1] / "dashboard" / "accustrategie_dashboard.yaml"
+NIEUW = HIER.parents[1] / "custom_components" / "accustrategie" / "dashboard.yaml"
 OUD = HIER.parent / "v05" / "bron" / "batterijstrategie_dashboard.yaml"
 MODI = {
     "Alleen slim opladen": "Alleen laden",

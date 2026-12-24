@@ -1,7 +1,7 @@
 {
   "domain": "accustrategie",
   "name": "Accustrategie",
-  "after_dependencies": ["accupilot", "sun"],
+  "after_dependencies": ["accupilot", "frontend", "http", "sun", "websocket_api"],
   "codeowners": ["@chrisv99"],
   "config_flow": true,
   "documentation": "https://github.com/chrisv99/accustrategie",
@@ -10,5 +10,5 @@
   "issue_tracker": "https://github.com/chrisv99/accustrategie/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.1.3"
+  "version": "0.2.0b1"
 }

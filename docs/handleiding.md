@@ -2,9 +2,14 @@
 
 Installeren staat in de [README](../README.md#installeren).
 
+- [Dashboard zelf aanpassen](#dashboard-zelf-aanpassen)
 - [Alle instellingen](#alle-instellingen)
 - [Hoe de opdrachten werken](#hoe-de-opdrachten-werken)
 - [Problemen oplossen](#problemen-oplossen)
+
+## Dashboard zelf aanpassen
+
+Het meegeleverde dashboard werkt mee met elke nieuwe versie. Wil je het aanpassen, maak dan een leeg dashboard, kies het potlood, daarna **⋮ → Ruwe configuratie-editor**, en plak de inhoud van [`dashboard.yaml`](../custom_components/accustrategie/dashboard.yaml). Die kopie werkt niet vanzelf bij, en gebruikt de standaardnamen van de entiteiten.
 
 ## Alle instellingen
 

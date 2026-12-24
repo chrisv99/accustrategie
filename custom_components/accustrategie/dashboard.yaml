@@ -1,9 +1,7 @@
-# Accustrategie – dashboard
-# Installeren: Instellingen > Dashboards > Dashboard toevoegen > "Nieuw dashboard
-# vanaf nul". Open het dashboard, kies rechtsboven ⋮ > Bewerken > ⋮ > "Ruwe
-# configuratie-editor", vervang alles door de inhoud van dit bestand en sla op.
-# Nodig: echarts-card en card-mod (HACS), en de integraties Accustrategie en
-# Accupilot. Kan naast het dashboard van batterijstrategie v0.5 staan.
+# Accustrategie - dashboard
+# Kies het bij Dashboard toevoegen > Community-dashboards; dan werkt het mee.
+# Zelf aanpassen: maak een leeg dashboard en plak dit in de ruwe configuratie-editor.
+# Nodig: echarts-card en card-mod, en de integraties Accustrategie en Accupilot.
 views:
 - icon: mdi:calendar-clock
   max_columns: 3

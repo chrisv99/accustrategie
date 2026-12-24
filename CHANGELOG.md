@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0b1 (24 december 2026)
+
+Testversie.
+
+- Het dashboard zit in de integratie: kies bij **Dashboard toevoegen** onder *Community-dashboards* **Accustrategie**. Het werkt mee met elke nieuwe versie.
+- Het dashboardbestand is verhuisd naar `custom_components/accustrategie/dashboard.yaml`.
+
 ## 0.1.3 (24 december 2026)
 
 - Nieuw logo met turkooise tekst, leesbaar op licht en donker

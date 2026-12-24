@@ -51,8 +51,18 @@ De sensoren moeten aan het volgende voldoen:
 2. Voeg `https://github.com/chrisv99/accustrategie` toe als eigen repository in de Marketplace, categorie *Integratie*, en installeer *Accustrategie*.
 3. Herstart Home Assistant.
 4. Ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen**, kies *Accustrategie* en kies je sensoren. Klopt een sensor niet, dan staat erbij wat er mis is.
-5. Maak een leeg dashboard en plak in de ruwe configuratie-editor de inhoud van [`accustrategie_dashboard.yaml`](dashboard/accustrategie_dashboard.yaml). Het gebruikt de standaardnamen van de entiteiten.
+5. Voeg het dashboard toe, zie hieronder.
 6. Vul op het tabblad *Instellingen* je prijzen en batterijgegevens in. Het blok *Controle* toont wat nog ontbreekt.
+
+### Dashboard toevoegen
+
+Het dashboard zit in de integratie, je hoeft niets te kopiëren.
+
+1. Ververs na het herstarten de pagina in je browser.
+2. Ga naar **Instellingen → Dashboards → Dashboard toevoegen**.
+3. Kies onder *Community-dashboards* **Accustrategie**, geef een titel en bevestig.
+
+Het dashboard werkt mee met elke nieuwe versie. Wil je het zelf aanpassen, zie de [handleiding](docs/handleiding.md#dashboard-zelf-aanpassen).
 
 Na het installeren staat *Strategie actief* uit: het plan wordt berekend, maar er gaat niets naar de batterij tot jij dat aanzet.
 
@@ -128,7 +138,7 @@ Het plan rust op voorspellingen van zon en verbruik. Een besparing is niet gegar
 
 ## Schermen
 
-Het dashboard wordt meegeleverd. Kleuren en achtergrond hangen af van je thema.
+Het dashboard zit in de integratie. Kleuren en achtergrond hangen af van je thema.
 
 **Planning:** prijs en plan voor vandaag en morgen.
 
