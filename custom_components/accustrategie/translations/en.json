@@ -22,7 +22,7 @@
           "zon_vandaag": "Leeg laten zonder zonnepanelen.",
           "zon_morgen": "Leeg laten zonder zonnepanelen.",
           "zon_opbrengst": "Optioneel. Meterstand van alle zonnepanelen samen.",
-          "apparaat_energie": "Optioneel. Bijvoorbeeld de airco. Het verbruik wordt dan apart geleerd."
+          "apparaat_energie": "Optioneel. Bijvoorbeeld de airco of laadpaal. Het verbruik wordt dan apart geleerd."
         }
       }
     },
@@ -57,7 +57,7 @@
           "zon_vandaag": "Leeg laten zonder zonnepanelen.",
           "zon_morgen": "Leeg laten zonder zonnepanelen.",
           "zon_opbrengst": "Optioneel. Meterstand van alle zonnepanelen samen.",
-          "apparaat_energie": "Optioneel. Bijvoorbeeld de airco. Het verbruik wordt dan apart geleerd."
+          "apparaat_energie": "Optioneel. Bijvoorbeeld de airco of laadpaal. Het verbruik wordt dan apart geleerd."
         }
       }
     },

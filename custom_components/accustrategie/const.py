@@ -8,7 +8,7 @@ from homeassistant.const import Platform
 
 DOMAIN = "accustrategie"
 NAAM = "Accustrategie"
-VERSIE = "0.1.2"
+VERSIE = "0.1.3"
 
 PLATFORMS = [Platform.NUMBER, Platform.SENSOR, Platform.SWITCH, Platform.TEXT]
 

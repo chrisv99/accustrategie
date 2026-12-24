@@ -1,0 +1,48 @@
+# Handleiding Accustrategie
+
+Installeren staat in de [README](../README.md#installeren).
+
+- [Alle instellingen](#alle-instellingen)
+- [Hoe de opdrachten werken](#hoe-de-opdrachten-werken)
+- [Problemen oplossen](#problemen-oplossen)
+
+## Alle instellingen
+
+| Instelling | Betekenis |
+|---|---|
+| Opslag leverancier, Energiebelasting | Per kWh, zonder btw |
+| Btw | Over de importprijs |
+| Exportvergoeding | Vergoeding (+) of kosten (−) per teruggeleverde kWh |
+| Zonbonus terugleveren, percentage | Extra op de exportprijs overdag bij een positieve prijs. Vraagt de integratie Zon |
+| Uurprijzen | Aan als je leverancier per uur afrekent |
+| Minimale winstmarge | Wat laden uit het net minstens moet opleveren per kWh |
+| Slijtagekosten | Per ontladen kWh |
+| Lengte planblok | 15 tot 120 minuten |
+| Voorzichtigheid zonvoorspelling | 0% = middenschatting, 100% = pessimistisch |
+| Rendement laden, ontladen | Waar het plan mee rekent. Het gemeten rendement van Accupilot staat er ter info bij |
+| Eigen verbruik in rust | Wat de batterij in rust zelf verbruikt |
+| Laad- en ontlaadvermogen los kwartier | Nooit meer dan het snelle vermogen van Accupilot |
+| Vermogen bij reeks | Bij twee of meer kwartieren achter elkaar |
+| Leertempo verbruiksprofiel | 0 = niet bijleren, bijvoorbeeld tijdens vakantie |
+| Verbruiksprofiel, Apparaatprofiel per uur | 24 waarden in W, met de hand te wijzigen. Leeg = opnieuw leren |
+
+Bronnen wijzig je later via **Configureren** bij de integratie. Instellingen en profielen blijven dan staan.
+
+## Hoe de opdrachten werken
+
+- **Reeks:** duurt snel laden of ontladen meerdere kwartieren achter elkaar, dan krijgt Accupilot de modus Handmatig met het vermogen bij reeks.
+- **Naadloos:** een nieuwe opdracht vervangt de vorige direct.
+- **Vol** is het maximale laadpercentage van Accupilot. Bij een maximum van 100% laadt de batterij door tot Accupilot *Laadlimiet bereikt* meldt.
+- **Valt het plan weg,** dan loopt de opdracht nog 5 minuten door. Daarna geldt de eigen modus van Accupilot.
+- **Na een herstart van Home Assistant** geldt een paar seconden de eigen modus van Accupilot, tot het plan weer stuurt.
+- **Leren:** het apparaatprofiel leert alleen als *Apparaat vandaag* aan staat. Om middernacht neemt vandaag de stand van morgen over.
+
+## Problemen oplossen
+
+| Probleem | Oplossing |
+|---|---|
+| Geen plan | Kijk in het blok *Controle* wat er ontbreekt |
+| Nordpool wordt geweigerd | Gebruik een sensor per kWh zonder extra kosten (`additional_costs`) |
+| Plan verspringt rond 13:00 | Normaal: de prijzen van morgen zijn binnen |
+| Prijsverwachting van 5 dagen niet zichtbaar | Alleen met EpexPredictor |
+| Opmaak van *Planning in tijden* of *Kosten* ontbreekt soms (doorgestreepte bedragen, "nu" in felgeel) | Laad card-mod ook via `frontend:` → `extra_module_url:` in `configuration.yaml`, met het adres uit **Instellingen → Dashboards → Bronnen** |

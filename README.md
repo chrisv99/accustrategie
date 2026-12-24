@@ -1,241 +1,157 @@
 # Accustrategie
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="custom_components/accustrategie/brand/dark_logo.png">
-  <img src="custom_components/accustrategie/brand/logo.png" alt="Logo van Accustrategie" height="96">
-</picture>
+<img src="custom_components/accustrategie/brand/logo.png" alt="Logo van Accustrategie" height="96">
 
-Slimme laad- en ontlaadstrategie voor een Zendure-thuisbatterij, als Home
-Assistant-integratie. Accustrategie kijkt naar de dynamische stroomprijzen, de
-zonvoorspelling en je eigen verbruik, maakt een plan per kwartier en geeft de
-batterij opdrachten via de integratie [Accupilot](https://github.com/chrisv99/accupilot).
+Bepaalt per kwartier wat je Zendure-thuisbatterij moet doen, op basis van dynamische stroomprijzen, de zonvoorspelling en je eigen verbruik. De opdrachten gaan naar de batterij via [Accupilot](https://github.com/chrisv99/accupilot).
 
-Versie 0.1.2. De opvolger van batterijstrategie v0.5 (YAML-pakket).
+[Installeren](#installeren) · [Functies](#functies) · [Accupilot en zelf ingrijpen](#accupilot-en-zelf-ingrijpen) · [Veiligheidsfuncties](#veiligheidsfuncties) · [Schermen](#schermen) · [Handleiding](docs/handleiding.md)
 
-- [Installeren](#installeren)
-- [Overnemen uit v0.5](#overnemen-uit-v05)
-- [Naast v0.5 laten meerekenen](#naast-v05-laten-meerekenen)
-- [Overstappen](#overstappen)
-- [Overrulen: zelf bepalen wat de batterij doet](#overrulen-zelf-bepalen-wat-de-batterij-doet)
-- [Teruggaan naar v0.5](#teruggaan-naar-v05)
-- [Hoe het werkt](#hoe-het-werkt)
-- [Instellingen](#instellingen)
-- [Verschillen met v0.5](#verschillen-met-v05)
-- [Problemen oplossen](#problemen-oplossen)
+Gemaakt voor een dynamisch energiecontract met prijzen per kwartier of per uur.
 
 ## Installeren
 
-**Nodig**
+### Wat je nodig hebt
 
-- Home Assistant 2026.10 of nieuwer.
-- Accupilot 0.2 of nieuwer, werkend met je batterij.
-- Een Nordpool-sensor (HACS) met de **kale prijs** per kWh: zonder opslag,
-  belasting, btw of extra kosten. Die stel je in Accustrategie in.
-- Een P1-meter met de totale afname en teruglevering als meterstand.
-- Optioneel: Solcast (vandaag en morgen), een meterstand van je
-  zonne-opbrengst, en de energiemeter van één apart apparaat, zoals de airco.
-- Voor het dashboard: echarts-card (4 of nieuwer) en card-mod, beide via HACS.
-  Optioneel EpexPredictor (regio NL, opslag en belasting op 0) voor de
-  prijsverwachting van 5 dagen.
+**Software**
 
-**Stappen**
+- Home Assistant 2026.10 of nieuwer
+- [Accupilot](https://github.com/chrisv99/accupilot) 0.2 of nieuwer, werkend met je batterij
+- de Marketplace (voorheen HACS)
+- de [Nordpool-integratie](https://github.com/custom-components/nordpool) voor de stroomprijzen
 
-1. Voeg `https://github.com/chrisv99/accustrategie` toe als eigen repository in
-   HACS (Marketplace), categorie *Integratie*. Installeer *Accustrategie* en
-   herstart Home Assistant.
-2. Ga naar **Instellingen > Apparaten en diensten > Integratie toevoegen** en
-   kies **Accustrategie**.
-3. Kies je bronnen. Klopt een sensor niet, dan staat erbij wat er mis is.
-   Later wijzigen kan via **Configureren**; instellingen en profielen blijven
-   dan staan.
-4. Maak een leeg dashboard en plak in de ruwe configuratie-editor de inhoud van
-   [`dashboard/accustrategie_dashboard.yaml`](dashboard/accustrategie_dashboard.yaml).
-   Het gebruikt de standaardnamen van de entiteiten. Heb je die hernoemd, pas ze
-   dan ook in het dashboard aan.
-5. Vul op het tabblad **Instellingen** alles in. Het blok **Controle** laat zien
-   wat er nog ontbreekt.
+**Sensoren uit je eigen Home Assistant**
 
-Strategie actief staat na de installatie uit: alles rekent mee, er wordt niets
-gestuurd.
+| Sensor | Apparaatklasse | Eenheid | Waarde | Nodig |
+|---|---|---|---|---|
+| Nordpool-prijs | `monetary` | EUR/kWh | De **kale prijs**, zonder opslag, belasting, btw of extra kosten | Verplicht |
+| P1: totale afname | `energy` | Wh, kWh of MWh | Meterstand | Verplicht |
+| P1: totale teruglevering | `energy` | Wh, kWh of MWh | Meterstand | Verplicht |
+| Solcast: voorspelling vandaag en morgen | | | Voorspelling van [Solcast](https://github.com/BJReplay/ha-solcast-solar) | Optioneel, met zonnepanelen |
+| Zonne-opbrengst | `energy` | Wh, kWh of MWh | Meterstand van alle zonnepanelen samen | Optioneel |
+| Apart apparaat, bijvoorbeeld de airco of laadpaal | `energy` | Wh, kWh of MWh | Meterstand van dat apparaat | Optioneel |
 
-## Overnemen uit v0.5
+De sensoren moeten aan het volgende voldoen:
 
-Zet bij de installatie het vinkje **overnemen uit v0.5** aan. Of doe het later
-met de actie `accustrategie.overnemen_uit_v05` (Ontwikkelaarshulpmiddelen >
-Acties).
+- Een meterstand is een oplopende teller, geen vermogen in W.
+- De Nordpool-sensor heeft de attributen `raw_today`, `raw_tomorrow` en `tomorrow_valid`, en `additional_costs_current_hour` staat op 0. Opslag, belasting en btw vul je in Accustrategie in.
+- De Solcast-sensoren hebben het attribuut `detailedForecast`.
+- Heb je zonnepanelen, kies dan ook de meterstand van de opbrengst. Zonder die meter schat Accustrategie je verbruik overdag te laag.
 
-| Wat | Hoe |
+**Voor het dashboard**
+
+| Kaart of integratie | Nodig | Installeren |
+|---|---|---|
+| [echarts-card](https://github.com/tvcsantos/echarts-card) 4 of nieuwer | Verplicht | Voeg `https://github.com/tvcsantos/echarts-card` in de Marketplace toe als eigen repository, categorie *Dashboard* |
+| [card-mod](https://github.com/thomasloven/lovelace-card-mod) | Verplicht | Via de Marketplace |
+| [EpexPredictor](https://github.com/b3nn0/EpexPredictor) | Optioneel, voor de prijsverwachting van 5 dagen | Via de Marketplace. Kies regio NL en zet opslag en belasting op 0 |
+
+### Stappen
+
+1. Installeer echarts-card en card-mod.
+2. Voeg `https://github.com/chrisv99/accustrategie` toe als eigen repository in de Marketplace, categorie *Integratie*, en installeer *Accustrategie*.
+3. Herstart Home Assistant.
+4. Ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen**, kies *Accustrategie* en kies je sensoren. Klopt een sensor niet, dan staat erbij wat er mis is.
+5. Maak een leeg dashboard en plak in de ruwe configuratie-editor de inhoud van [`accustrategie_dashboard.yaml`](dashboard/accustrategie_dashboard.yaml). Het gebruikt de standaardnamen van de entiteiten.
+6. Vul op het tabblad *Instellingen* je prijzen en batterijgegevens in. Het blok *Controle* toont wat nog ontbreekt.
+
+Na het installeren staat *Strategie actief* uit: het plan wordt berekend, maar er gaat niets naar de batterij tot jij dat aanzet.
+
+## Functies
+
+### Hoe het werkt
+
+1. **Prijzen:** importprijs = (kale prijs + opslag + energiebelasting) × (1 + btw). De exportprijs is de kale prijs plus de exportvergoeding, overdag eventueel met zonbonus.
+2. **Verwachting:** de zon komt uit Solcast, het verbruik uit je geleerde profiel.
+3. **Plan:** voor elk blok de voordeligste keuze, tot het eind van de bekende prijzen.
+4. **Sturen:** het plan wordt elke minuut opnieuw berekend. Per kwartier valt één besluit.
+
+| Keuze van het plan | Wat de batterij doet |
 |---|---|
-| Instellingen | Zoals ze in v0.5 staan |
-| Verbruiksprofiel | De 24 geleerde uurwaarden, zonder het aparte apparaat |
-| Apparaatprofiel (airco) | De 24 geleerde uurwaarden |
-| Knoppen apparaat vandaag en morgen, zonbonus, uurprijzen | Zoals ze staan |
-| Laatste meterstanden | Zodat de volgende meting aansluit |
-| Werkelijke kosten | Vandaag en de vier dagen daarvoor |
+| Nul op de meter | Laadt met zonne-overschot en ontlaadt naar het huis |
+| Alleen laden | Laadt met zonne-overschot, ontlaadt niet |
+| Alleen ontladen | Ontlaadt naar het huis, laadt niet |
+| Snel laden | Laadt ook van het net |
+| Snel ontladen | Ontlaadt ook naar het net |
 
-**Niet** overgenomen: Strategie actief, het vermogen bij een reeks (begint op
-3500 W) en de fasebeperking (die zit in Accupilot).
+Duurt snel laden of ontladen meerdere kwartieren achter elkaar, dan geldt het *vermogen bij reeks*. Dat kun je lager zetten dan het vermogen voor een los kwartier.
 
-> **Heb je een apart apparaat, kies dan ook zijn energiemeter bij de bronnen.**
-> Het gewone profiel uit v0.5 is het huis zonder dat apparaat. Zonder meter telt
-> het apparaat niet mee en rekent het plan met te weinig verbruik. Het blok
-> Controle waarschuwt daarvoor.
+### Verbruik leren
 
-Doe je de actie nog een keer, dan overschrijft hij de waarden en profielen in
-Accustrategie. In v0.5 verandert niets.
+Elk kwartier past Accustrategie het verbruiksprofiel van dat uur een stukje aan. Hoe snel, stel je in met het leertempo.
 
-## Naast v0.5 laten meerekenen
+Een groot apparaat, zoals de airco of laadpaal, kun je apart laten leren. Met de schakelaars *Apparaat vandaag* en *Apparaat morgen* bepaal je of het plan er rekening mee houdt. Die kun je ook vanuit een automatisering bedienen.
 
-Laat Strategie actief in Accustrategie uit. Beide strategieën rekenen dan naast
-elkaar, elk met een eigen dashboard en een eigen profiel dat verder leert.
+### Meekijken
 
-- **Het plan mag iets verschillen.** Accustrategie rekent met de start- en
-  stopgrenzen van Accupilot en met 3500 W in een reeks.
-- **De werkelijke kosten** moeten vrijwel gelijk zijn: beide lezen dezelfde
-  meters.
-- **De apparaatknoppen zijn los van elkaar.** Een automatisering die
-  `input_boolean.strategie_apparaat_meenemen` of `..._morgen` zet, verandert
-  niets in Accustrategie. Het blok Controle meldt het als ze verschillen. Pas
-  die automatisering aan naar `switch.accustrategie_apparaat_vandaag` en
-  `switch.accustrategie_apparaat_morgen`.
+Staat *Strategie actief* uit, dan **rekent Accustrategie alleen**. Je ziet het plan en de kosten, zonder dat er iets naar de batterij gaat. Zo controleer je je instellingen zonder risico.
 
-## Overstappen
+### Dashboard
 
-Er mag maar één regeling tegelijk de batterij sturen.
+- **Planning:** prijs, plan, laadpercentage, zon en verbruik van vandaag en morgen. Voorbije kwartieren tonen doorzichtig wat er gekozen was.
+- **Planning in tijden:** per periode wat de batterij doet en waarom.
+- **Prijsverwachting:** vijf dagen vooruit, met EpexPredictor. Het plan gebruikt deze verwachting niet.
+- **Kosten:** verwacht voor vandaag en morgen, en werkelijk voor vandaag en de vier dagen daarvoor.
+- **Instellingen:** alle instellingen, met een controle op wat ontbreekt.
 
-1. Zet in v0.5 **Strategie Actief** uit.
-2. Zet de automatisering van Gielz die de batterij regelt uit, en de
-   automatisering *Zendure Strategie - vermogen* van v0.5. Heb je zelf nog
-   automatiseringen die de batterij sturen, zet die dan ook uit.
-3. Zet in Accupilot de eigen modus op **Nul op de meter** en zet **Sturing** aan.
-   Kijk of de batterij goed regelt.
-4. Controleer dat het blok Controle geen rode melding heeft.
-5. Zet **Strategie actief** aan in Accustrategie. *Sturing door het plan* staat
-   dan op **Stuurt**.
+Alle instellingen staan in de [handleiding](docs/handleiding.md#alle-instellingen).
 
-Verwijder v0.5 pas als alles een tijd goed loopt.
+## Accupilot en zelf ingrijpen
 
-## Overrulen: zelf bepalen wat de batterij doet
+[Accupilot](https://github.com/chrisv99/accupilot) stuurt de batterij aan. Accustrategie geeft het tijdelijke opdrachten met `accupilot.geef_opdracht` en past geen instellingen van de batterij aan.
 
-Zet in Accupilot **Externe opdrachten** uit. De batterij volgt dan de modus die
-je zelf in Accupilot kiest.
-
-- Accustrategie zet die schakelaar nooit zelf aan of uit, ook niet na een
-  herstart.
-- Het plan rekent door. Het dashboard toont dat het genegeerd wordt.
-- Zet je de schakelaar weer aan, dan stuurt het plan direct verder.
-
-De modus in Accupilot kiezen terwijl Externe opdrachten aan staat, verandert het
-plan niet.
+Wil je zelf bepalen wat de batterij doet, zet dan in Accupilot *Externe opdrachten* uit. De batterij volgt dan de modus die je in Accupilot kiest. Het plan rekent door, en na het aanzetten stuurt het direct weer.
 
 | Sturing door het plan | Betekenis |
 |---|---|
 | Stuurt | De batterij volgt het plan |
-| Genegeerd | Externe opdrachten staat uit |
-| Leest alleen mee | Sturing staat uit in Accupilot |
-| Geen plan | Er ontbreekt iets; zie het blok Controle |
-| Uit | Strategie actief staat uit |
+| Genegeerd | *Externe opdrachten* staat uit |
+| Leest alleen mee | *Sturing* staat uit in Accupilot |
+| Geen plan | Er ontbreekt iets, zie het blok *Controle* |
+| Uit | *Strategie actief* staat uit |
 
-**Na een herstart van Home Assistant** geldt een paar seconden de eigen modus van
-Accupilot, tot het plan weer stuurt. Laat die daarom op Nul op de meter staan.
+## Veiligheidsfuncties
 
-## Teruggaan naar v0.5
-
-1. Zet **Strategie actief** uit in Accustrategie. De lopende opdracht stopt
-   meteen.
-2. Zet **Sturing** uit in Accupilot.
-3. Zet de automatiseringen die je bij het overstappen uitzette weer aan.
-4. Zet in v0.5 **Strategie Actief** aan.
-
-v0.5 heeft intussen gewoon doorgemeten, zolang je hem had laten staan.
-
-## Hoe het werkt
-
-1. **Prijzen:** import = (kaal + opslag + energiebelasting) × (1 + btw); export =
-   kaal + exportvergoeding, overdag eventueel met zonbonus.
-2. **Invoer:** zon uit Solcast, verbruik uit het geleerde profiel, plus het
-   aparte apparaat op de dagen dat het meetelt.
-3. **Plan:** per blok de voordeligste keuze tot het eind van de bekende prijzen.
-4. **Sturen:** elke minuut wordt het plan opnieuw berekend, maar per kwartier
-   valt één besluit.
-
-| Letter | Opdracht aan Accupilot |
+| Beveiliging | Werking |
 |---|---|
-| N | Nul op de meter |
-| H | Alleen laden (alleen zonne-overschot) |
-| O | Alleen ontladen |
-| C | Snel laden; in een reeks Handmatig met het vermogen bij reeks |
-| X | Snel ontladen (houdt 5% reserve); in een reeks Handmatig |
+| Niets zonder toestemming | *Strategie actief* staat na het installeren uit. Accustrategie zet *Externe opdrachten* nooit zelf aan |
+| Geen aangenomen waarden | Ontbreekt een verplichte sensor of instelling, dan is er geen plan |
+| Opdrachten lopen af | Een opdracht geldt 12 minuten en wordt elke 5 minuten vernieuwd. Stopt Accustrategie, dan neemt de eigen modus van Accupilot het over |
+| Plan valt weg | Na 5 minuten zonder plan stopt de opdracht |
+| Niet heen en weer | Een nieuwe berekening verandert de opdracht pas vanaf het volgende kwartier |
 
-- **Terugkijken:** de grafiek toont voor kwartieren die voorbij zijn de modus die bij
-  het begin gekozen is, in dezelfde kleur maar doorzichtig. Grijs is niet bekend.
-- **Naadloos:** een nieuwe opdracht vervangt de vorige direct. Dezelfde opdracht
-  wordt elke 5 minuten verlengd en geldt 12 minuten.
-- **Binnen een kwartier** wisselt hij alleen als de accu vol is of op de reserve
-  komt.
-- **Vol** is het maximale laadpercentage van Accupilot. Bij een maximum van 100%
-  laadt hij door tot Accupilot *Laadlimiet bereikt* meldt.
-- **Valt het plan weg,** dan loopt de opdracht nog 5 minuten door. Daarna geldt de
-  eigen modus van Accupilot, tot er weer een plan is.
-- **Leren:** elk kwartier schuift het profiel van dat uur een stukje richting het
-  gemeten verbruik. Het apparaatprofiel leert alleen als *Apparaat vandaag* aan
-  staat. Om middernacht neemt vandaag de stand van morgen over.
-- **Geen aangenomen waarden:** ontbreekt een bron of instelling, dan is er geen
-  plan in plaats van een plan met verkeerde cijfers.
+Vermogensgrenzen, laadgrenzen en fasebewaking regelt Accupilot, zie de [veiligheidsfuncties van Accupilot](https://github.com/chrisv99/accupilot#veiligheidsfuncties).
 
-## Instellingen
+> [!WARNING]
+> Laat nooit twee systemen tegelijk sturen. Zet andere strategieën en pakketten uit voordat je *Strategie actief* aanzet.
 
-| Instelling | Betekenis |
-|---|---|
-| Opslag leverancier, Energiebelasting | Per kWh, zonder btw |
-| Btw | Over de importprijs |
-| Exportvergoeding | Vergoeding (+) of kosten (−) per teruggeleverde kWh |
-| Zonbonus terugleveren, percentage | Extra op de exportprijs overdag bij een positieve prijs |
-| Uurprijzen | Aan als je leverancier per uur afrekent |
-| Minimale winstmarge | Wat laden uit het net minstens moet opleveren per kWh |
-| Slijtagekosten | Per ontladen kWh |
-| Lengte planblok | 15 tot 120 minuten |
-| Voorzichtigheid zonvoorspelling | 0% = middenschatting, 100% = pessimistisch |
-| Rendement laden, ontladen | Waar het plan mee rekent. Het gemeten rendement van Accupilot staat er ter info bij |
-| Eigen verbruik in rust | Wat de batterij in rust zelf verbruikt |
-| Laad- en ontlaadvermogen los kwartier | Nooit meer dan het snelle vermogen van Accupilot |
-| Vermogen bij reeks | Bij twee of meer kwartieren achter elkaar |
-| Leertempo verbruiksprofiel | 0 = niet bijleren, bijvoorbeeld tijdens vakantie |
-| Verbruiksprofiel, Apparaatprofiel per uur | 24 waarden in W, met de hand te wijzigen. Leeg = opnieuw leren |
+Het plan rust op voorspellingen van zon en verbruik. Een besparing is niet gegarandeerd.
 
-## Verschillen met v0.5
+## Schermen
 
-- De fasebeperking zit in Accupilot.
-- De automatiseringen en de losse modules zitten in de integratie.
-- De modusnamen zijn die van Accupilot.
-- De kosten van het kwartier van 23:45 gebruiken de prijs van dat kwartier. v0.5
-  nam de prijs van 00:00.
-- Een zonvoorspelling met een ongeldige waarde maakt het plan niet beschikbaar.
-  v0.5 telde die soms als 0.
+Het dashboard wordt meegeleverd. Kleuren en achtergrond hangen af van je thema.
 
-## Problemen oplossen
+**Planning:** prijs en plan voor vandaag en morgen.
 
-| Probleem | Oplossing |
-|---|---|
-| Geen plan | Kijk in het blok Controle wat er ontbreekt |
-| Nordpool wordt geweigerd | Gebruik een sensor per kWh zonder extra kosten (`additional_costs`) |
-| Plan verspringt rond 13:00 | Normaal: de prijzen van morgen zijn binnen |
-| Prijsverwachting 5 dagen niet zichtbaar | Alleen met EpexPredictor |
+<img src="docs/schermen/breed-plan.jpg" alt="Grafiek met prijs, plan, laadpercentage, zon en verbruik van vandaag en morgen" width="880">
 
-## Tests
+**Vooruit:** de prijsverwachting van vijf dagen en de planning in tijden.
 
-```bash
-python3.14 -m venv .venv
-.venv/bin/pip install -r requirements_test.txt
-.venv/bin/python -m pytest
-```
+<img src="docs/schermen/breed-verwachting.jpg" alt="Prijsverwachting van vijf dagen en de planning in tijden" width="880">
 
-`tests/v05` laat het pakket en de automatiseringen van v0.5 (een ongewijzigde
-kopie in `tests/v05/bron`) rekenen in een nagebootst Home Assistant en vergelijkt
-de uitkomst. Met `V05_AANTAL=500` draaien er meer scenario's. `tests/integratie`
-test de integratie en het dashboard met een nagebootste Accupilot.
-`python -m tests.kern.vergelijk` vergelijkt de verwachte kosten met v0.5.
+**Kosten:** verwacht en werkelijk, hier met voorbeeldcijfers.
+
+<img src="docs/schermen/breed-kosten.jpg" alt="Verwachte en werkelijke kosten" width="880">
+
+**Instellingen:** prijzen, vermogen, rendement en verbruiksprofiel.
+
+<img src="docs/schermen/breed-instellingen.jpg" alt="Instellingen op een breed scherm" width="880">
+
+**Op de telefoon**
+
+| Status | Vandaag |
+|:---:|:---:|
+| <img src="docs/schermen/status.jpg" alt="Status op de telefoon" width="380"> | <img src="docs/schermen/vandaag.jpg" alt="Grafiek van vandaag op de telefoon" width="380"> |
 
 ## Licentie
 
-Niet-commercieel gebruik, zie [LICENSE](LICENSE).
+Deze integratie is gratis voor persoonlijk, niet-commercieel gebruik. Zie [LICENSE](LICENSE).
