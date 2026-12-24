@@ -16,6 +16,10 @@ Regels zoals in v0.5:
 - bij de zonnemeter telt een terugsprong of een sprong van meer dan 10 kWh als
   0; de zon volgt dan uit de netbalans;
 - bijleren alleen als de vorige meting minder dan 20 minuten oud is;
+- een uur dat nog niet geleerd is, neemt de eerste meetdag het gemiddelde van
+  zijn kwartieren over; daarna schuift het met het leertempo. Uren van het
+  gewone profiel die nog niet gemeten zijn, krijgen het gemiddelde van de
+  gemeten uren (anders dan v0.5; alleen met `geleerd`);
 - met een apart apparaat leert het gewone profiel het huisverbruik zonder het
   apparaat, en het apparaatprofiel alleen als 'apparaat vandaag' aan staat.
 """
@@ -33,6 +37,7 @@ TERUGSPRONG_KWH = 0.05
 GELDIG_S = 3900  # verschillen tellen als de vorige meting minder dan 65 min oud is
 LEREN_S = 1200  # bijleren als de vorige meting minder dan 20 min oud is
 MAX_PROFIEL_W = 10000
+EERSTE_DAG = 4  # kwartieren per uur; zo veel heeft een geleerd uur er minstens
 
 
 @dataclass(frozen=True)
@@ -64,6 +69,8 @@ class Meetuitkomst:
     profiel: list[float] | None = None
     apparaat_profiel: list[float] | None = None
     sprong: bool = False
+    geleerd: list[int] | None = None
+    apparaat_geleerd: list[int] | None = None
     meldingen: list[str] = field(default_factory=list)
 
 
@@ -80,10 +87,14 @@ def meten(
     apparaat_vorige: Apparaatmeting | None = None,
     apparaat_profiel: Sequence[float] | None = None,
     apparaat_vandaag: bool = False,
+    geleerd: Sequence[int] | None = None,
+    apparaat_geleerd: Sequence[int] | None = None,
 ) -> Meetuitkomst:
     """Eén kwartiermeting. `standen[i]` None = ontbreekt of verkeerde eenheid.
 
     `profiel` en `apparaat_profiel`: None of leeg = nog niet gevuld.
+    `geleerd` en `apparaat_geleerd`: gemeten kwartieren per uur (0 tot 4);
+    None = leren zoals v0.5.
     """
     ts = int(nu)
     rd = [-1.0 if s is None else float(s) for s in standen]
@@ -160,6 +171,24 @@ def meten(
     )
     uur = lokaal(nu - 450, tz).hour
 
+    mag_huis = recent and (not app or app_d is not None)
+    mag_app = recent and app and app_d is not None and apparaat_vandaag
+    if geleerd is not None:
+        if mag_huis and leertempo != 0:
+            uit.profiel, uit.geleerd = _leer_vanaf_nul(
+                profiel, geleerd, huis_basis, uur, leertempo, vul_aan=True
+            )
+        if mag_app and leertempo != 0:
+            uit.apparaat_profiel, uit.apparaat_geleerd = _leer_vanaf_nul(
+                apparaat_profiel,
+                apparaat_geleerd or [0] * 24,
+                app_d,
+                uur,
+                leertempo,
+                vul_aan=False,
+            )
+        return uit
+
     prof = list(profiel) if profiel else []
     if not prof and recent and (not app or app_d is not None):
         prof = [rond(min(huis_basis * 4000, MAX_PROFIEL_W), 1)] * 24
@@ -181,6 +210,32 @@ def meten(
         if len(aprof) == 24 and leertempo is not None and leertempo > 0 and recent:
             uit.apparaat_profiel = _leer(aprof, app_d, uur, leertempo)
     return uit
+
+
+def _leer_vanaf_nul(
+    profiel: Sequence[float] | None,
+    geleerd: Sequence[int],
+    kwh: float,
+    uur: int,
+    leertempo: float | None,
+    *,
+    vul_aan: bool,
+) -> tuple[list[float], list[int]]:
+    """De eerste meetdag telt de meting zelf, daarna het leertempo."""
+    prof = list(profiel) if profiel else [0.0] * 24
+    tel = list(geleerd)
+    n = tel[uur]
+    if n < EERSTE_DAG:
+        w = min(kwh * 4000, MAX_PROFIEL_W)
+        prof[uur] = rond((prof[uur] * n + w) / (n + 1), 1)
+        tel[uur] = n + 1
+    elif leertempo:
+        prof = _leer(prof, kwh, uur, leertempo)
+    gemeten = [prof[i] for i in range(24) if tel[i]]
+    if vul_aan and gemeten:
+        gemiddeld = rond(sum(gemeten) / len(gemeten), 1)
+        prof = [prof[i] if tel[i] else gemiddeld for i in range(24)]
+    return prof, tel
 
 
 def _leer(prof: list[float], kwh: float, uur: int, leertempo: float) -> list[float]:

@@ -73,7 +73,7 @@ def neem_over(hass: HomeAssistant, g: Gegevens) -> list[str]:
         (c.V05_APPARAAT_PROFIEL, "apparaat_profiel", "Apparaatprofiel"),
     ):
         if (t := _tekst(hass, eid)) and (w := _getallen(t, 24)):
-            setattr(g, veld, w)
+            g.zet_profiel(veld, w)
             uit.append(naam)
     if (t := _tekst(hass, c.V05_KWARTIERMETING)) and (m := _meting(t)):
         g.meting = m

@@ -11,7 +11,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.storage import Store
 
 from .const import DOMAIN, INSTELLINGEN, SCHAKELAARS
-from .kern.meten import Apparaatmeting, Kwartiermeting
+from .kern.meten import EERSTE_DAG, Apparaatmeting, Kwartiermeting
 from .kern.werkelijk import Dag, Werkelijk
 
 VERSIE = 1
@@ -31,11 +31,20 @@ class Gegevens:
     )
     profiel: list[float] | None = None  # 24 waarden in W, None = leeg
     apparaat_profiel: list[float] | None = None
+    # Gemeten kwartieren per uur (0 tot 4), zie kern/meten.py
+    geleerd: list[int] = field(default_factory=lambda: [0] * 24)
+    apparaat_geleerd: list[int] = field(default_factory=lambda: [0] * 24)
     meting: Kwartiermeting | None = None
     apparaat_meting: Apparaatmeting | None = None
     werkelijk: Werkelijk = field(default_factory=Werkelijk)
     # Begin van het kwartier -> gekozen planletter, alleen van vandaag
     gekozen: dict[int, str] = field(default_factory=dict)
+
+    def zet_profiel(self, veld: str, waarden: list[float] | None) -> None:
+        """Zelf ingevuld of overgenomen geldt als geleerd; leeg = opnieuw."""
+        setattr(self, veld, waarden)
+        geleerd = [EERSTE_DAG if waarden else 0] * 24
+        setattr(self, veld.replace("profiel", "geleerd"), geleerd)
 
 
 def _dag(d: Dag | None) -> dict[str, Any] | None:
@@ -56,6 +65,8 @@ def naar_dict(g: Gegevens) -> dict[str, Any]:
         "schakelaars": g.schakelaars,
         "profiel": g.profiel,
         "apparaat_profiel": g.apparaat_profiel,
+        "geleerd": g.geleerd,
+        "apparaat_geleerd": g.apparaat_geleerd,
         "meting": None
         if m is None
         else {
@@ -84,8 +95,12 @@ def uit_dict(data: dict[str, Any] | None) -> Gegevens:
     for k, v in (data.get("schakelaars") or {}).items():
         if k in g.schakelaars:
             g.schakelaars[k] = bool(v)
-    g.profiel = data.get("profiel")
-    g.apparaat_profiel = data.get("apparaat_profiel")
+    for veld in ("profiel", "apparaat_profiel"):
+        g.zet_profiel(veld, data.get(veld))
+        teller = veld.replace("profiel", "geleerd")
+        # Ouder dan 0.3: een bestaand profiel is al geleerd
+        if teller in data:
+            setattr(g, teller, [int(x) for x in data[teller]])
     if m := data.get("meting"):
         g.meting = Kwartiermeting(
             int(m["ts"]), m["standen"], m["verschillen"], m["zon"], m["huis"]

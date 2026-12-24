@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (24 december 2026)
+
+- Meteen na installatie toont het plan al iets: het verbruik begint op 0 W. De eerste meetdag neemt elk uur de gemeten waarde over, daarna leert het met het leertempo
+- Hetzelfde geldt voor het aparte apparaat
+
 ## 0.2.0 (24 december 2026)
 
 - Het dashboard zit in de integratie: kies bij **Dashboard toevoegen** onder *Community-dashboards* **Accustrategie**. Het werkt mee met elke nieuwe versie.

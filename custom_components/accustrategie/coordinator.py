@@ -246,7 +246,8 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
             zon_op=zon_op,
             zon_onder=zon_onder,
             zonbronnen=zonbronnen,
-            profiel=g.profiel,
+            # Nog niets geleerd: het plan rekent met 0 W en toont al wat
+            profiel=g.profiel or [0.0] * 24,
             apparaat_module=self.bron(c.CONF_APPARAAT_ENERGIE) is not None,
             apparaat_profiel=g.apparaat_profiel,
             apparaat_vandaag=g.schakelaars["apparaat_vandaag"],
@@ -394,6 +395,8 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
             apparaat_vorige=g.apparaat_meting,
             apparaat_profiel=g.apparaat_profiel,
             apparaat_vandaag=g.schakelaars["apparaat_vandaag"],
+            geleerd=g.geleerd,
+            apparaat_geleerd=g.apparaat_geleerd,
         )
         for m in uit.meldingen:
             _LOGGER.warning(m)
@@ -406,6 +409,10 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
             g.profiel = uit.profiel
         if uit.apparaat_profiel is not None:
             g.apparaat_profiel = uit.apparaat_profiel
+        if uit.geleerd is not None:
+            g.geleerd = uit.geleerd
+        if uit.apparaat_geleerd is not None:
+            g.apparaat_geleerd = uit.apparaat_geleerd
         g.werkelijk = tel_op(
             g.werkelijk, uit.meting, self.prijs_op, nu, dt_util.get_default_time_zone()
         )
@@ -478,10 +485,10 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
             )
 
         # Profielen en het aparte apparaat
-        if not g.profiel:
+        if (uren := sum(1 for n in g.geleerd if n)) < 24:
             let.append(
-                "Het verbruiksprofiel is nog leeg; bij de eerste twee metingen "
-                "wordt het gevuld"
+                f"Verbruik wordt nog geleerd ({uren} van 24 uur); tot dan is het "
+                "plan een schatting"
             )
         if module:
             mee = {True: "mee", False: "niet mee"}

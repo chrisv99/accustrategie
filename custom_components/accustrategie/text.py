@@ -54,5 +54,5 @@ class Profiel(Vast, TextEntity):
                     "gescheiden door komma's"
                 )
             nieuw = [round(float(x), 1) for x in delen]
-        setattr(self.coordinator.gegevens, self.key, nieuw)
+        self.coordinator.gegevens.zet_profiel(self.key, nieuw)
         await self._bewaar_en_reken()

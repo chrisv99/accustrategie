@@ -227,7 +227,7 @@ class Huis:
         if vul:
             g = self.co.gegevens
             g.instellingen.update(INSTELLINGEN)
-            g.profiel = [400.0] * 24
+            g.zet_profiel("profiel", [400.0] * 24)
             g.schakelaars["actief"] = actief
             await self.co.async_refresh()
             await self.hass.async_block_till_done()

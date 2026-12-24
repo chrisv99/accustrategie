@@ -27,7 +27,7 @@ Gemaakt voor een dynamisch energiecontract met prijzen per kwartier of per uur.
 | P1: totale afname | `energy` | Wh, kWh of MWh | Meterstand | Verplicht |
 | P1: totale teruglevering | `energy` | Wh, kWh of MWh | Meterstand | Verplicht |
 | Solcast: voorspelling vandaag en morgen | | | Voorspelling van [Solcast](https://github.com/BJReplay/ha-solcast-solar) | Optioneel, met zonnepanelen |
-| Zonne-opbrengst | `energy` | Wh, kWh of MWh | Meterstand van alle zonnepanelen samen | Optioneel |
+| Zonne-opbrengst | `energy` | Wh, kWh of MWh | Meterstand van alle zonnepanelen samen | Nodig met zonnepanelen |
 | Apart apparaat, bijvoorbeeld de airco of laadpaal | `energy` | Wh, kWh of MWh | Meterstand van dat apparaat | Optioneel |
 
 De sensoren moeten aan het volgende voldoen:
@@ -87,7 +87,7 @@ Duurt snel laden of ontladen meerdere kwartieren achter elkaar, dan geldt het *v
 
 ### Verbruik leren
 
-Elk kwartier past Accustrategie het verbruiksprofiel van dat uur een stukje aan. Hoe snel, stel je in met het leertempo.
+Na installatie begint het verbruik op 0 W, zodat je meteen een plan ziet. De eerste dag neemt elk uur de gemeten waarde over; uren die nog niet gemeten zijn krijgen het gemiddelde. Daarna past Accustrategie het profiel elk kwartier een stukje aan. Hoe snel, stel je in met het leertempo.
 
 Een groot apparaat, zoals de airco of laadpaal, kun je apart laten leren. Met de schakelaars *Apparaat vandaag* en *Apparaat morgen* bepaal je of het plan er rekening mee houdt. Die kun je ook vanuit een automatisering bedienen.
 

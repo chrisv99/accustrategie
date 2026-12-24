@@ -206,3 +206,15 @@ async def test_opslag_overleeft_herladen(hass, huis) -> None:
     g = huis.co.gegevens
     assert g.meting is not None
     assert g.profiel == [400.0] * 24
+
+
+async def test_plan_bij_leeg_profiel(hass, huis) -> None:
+    """Direct na installatie is er een plan, met de melding dat er geleerd wordt."""
+    huis.prijzen([0.02, 0.1, 0.35, 0.2] * 24, [0.1] * 96)
+    huis.zon(0.8)
+    huis.accupilot(soc=45)
+    await huis.start()
+    huis.co.gegevens.zet_profiel("profiel", None)
+    await huis.co.async_refresh()
+    assert huis.co.data.invoer.verbruik[0] == 0
+    assert huis.co.data.uitkomst is not None

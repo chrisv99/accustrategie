@@ -40,6 +40,7 @@ Bronnen wijzig je later via **Configureren** bij de integratie. Instellingen en 
 - **Vol** is het maximale laadpercentage van Accupilot. Bij een maximum van 100% laadt de batterij door tot Accupilot *Laadlimiet bereikt* meldt.
 - **Valt het plan weg,** dan loopt de opdracht nog 5 minuten door. Daarna geldt de eigen modus van Accupilot.
 - **Na een herstart van Home Assistant** geldt een paar seconden de eigen modus van Accupilot, tot het plan weer stuurt.
+- **Eerste dag:** het verbruik begint op 0 W en elk uur neemt de eerste meetdag de gemeten waarde over. Tot alle 24 uur gemeten zijn is het plan een schatting; zet *Strategie actief* liever pas daarna aan.
 - **Leren:** het apparaatprofiel leert alleen als *Apparaat vandaag* aan staat. Om middernacht neemt vandaag de stand van morgen over.
 
 ## Problemen oplossen
