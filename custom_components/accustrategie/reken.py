@@ -50,6 +50,7 @@ class Momentopname:
     vermogen_nu: float | None
     vorige_modus: str | None
     vorige_reeks: str | None
+    vol_geweest: bool = False
 
 
 @dataclass
@@ -187,5 +188,6 @@ def reken(m: Momentopname) -> Resultaat:
         m.vorige_modus,
         m.vorige_reeks,
         g,
+        m.vol_geweest,
     )
     return Resultaat(m.nu, prijzen, invoer, uitkomst, bat, vm)

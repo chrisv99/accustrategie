@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 (26 december 2026)
+
+- Is de batterij vol geweest, dan plant Accustrategie pas weer snel laden als hij meer dan 5 procent onder het maximum zit (bij 100% dus onder 95%). Laden op zonne-overschot mag altijd
+- Dashboard: prijzen in de grafieken weer op 3 decimalen
+
 ## 0.3.0 (24 december 2026)
 
 - Meteen na installatie toont het plan al iets: het verbruik begint op 0 W. De eerste meetdag neemt elk uur de gemeten waarde over, daarna leert het met het leertempo

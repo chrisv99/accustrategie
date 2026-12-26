@@ -7,6 +7,7 @@ from homeassistant.exceptions import ServiceValidationError
 import pytest
 
 from custom_components.accustrategie.const import INSTELLINGEN
+from custom_components.accustrategie.opslag import naar_dict, uit_dict
 from tests.v05.harness import PAKKET, REEKS
 from tests.v05.scenario import TZ
 
@@ -218,3 +219,17 @@ async def test_plan_bij_leeg_profiel(hass, huis) -> None:
     await huis.co.async_refresh()
     assert huis.co.data.invoer.verbruik[0] == 0
     assert huis.co.data.uitkomst is not None
+
+
+async def test_vol_geweest_blijft_bewaard(hass, huis) -> None:
+    """Vol geweest geldt tot onder 95%, ook na een herstart."""
+    huis.prijzen([0.02, 0.1, 0.35, 0.2] * 24, [0.1] * 96)
+    huis.zon(0.8)
+    huis.accupilot(soc=100)
+    await huis.start()
+    assert huis.co.gegevens.vol_geweest
+    assert uit_dict(naar_dict(huis.co.gegevens)).vol_geweest
+    for soc, vol in ((96, True), (94, False), (97, False)):
+        huis.ap("sensor", "laadpercentage", soc)
+        await huis.co.async_refresh()
+        assert huis.co.gegevens.vol_geweest is vol

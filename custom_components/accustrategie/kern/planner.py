@@ -20,6 +20,12 @@ from .prijzen import Prijzen
 RESERVE = 0.05
 """Deel van de capaciteit dat snel ontladen in de batterij laat."""
 
+VOL_MARGE = 0.5
+"""Zoveel procent onder het maximum geldt de batterij al als vol."""
+
+HERLADEN_ONDER = 5
+"""Na vol pas weer snel laden als hij zoveel procent onder het maximum zit."""
+
 MODUS_LETTER = {
     "Nul op de meter": "N",
     "Alleen slim opladen": "H",
@@ -87,6 +93,13 @@ class Regelgrenzen:
     ontladen_stoppen_onder: float
     ontlaadmarge: float
     richting_nu: int = 0  # +1 laadt nu, -1 ontlaadt nu, 0 staat stil
+
+
+def is_vol_geweest(vorige: bool, soc: float, max_soc: float) -> bool:
+    """Vol geweest en sindsdien niet onder de herlaadgrens gezakt?"""
+    if soc >= max_soc - VOL_MARGE:
+        return True
+    return vorige and soc >= max_soc - HERLADEN_ONDER
 
 
 def _grenzen(
@@ -594,6 +607,24 @@ def simuleren(
     )
 
 
+def _laden_na_vol(plan: str, sim: Simulatie, bat: Batterij, vol: bool) -> int | None:
+    """Het eerste kwartier snel laden na vol en boven de herlaadgrens.
+
+    Dit kijkt naar het verwachte verloop, niet naar de tussenstand van de
+    planner: die rekent een los kwartier met het lagere reeksvermogen en denkt
+    daardoor soms dat er nog een kwartier nodig is.
+    """
+    soc = sim.soc_start
+    for t, na in enumerate(sim.soc):
+        if na is None:
+            continue
+        vol = is_vol_geweest(vol, soc, bat.max_soc)
+        if plan[t] == "C" and vol:
+            return t
+        soc = na
+    return None
+
+
 def gewenste_modus(plan: str | None, prijzen: Prijzen, bat: Batterij) -> str:
     """De modus die nu bij het plan hoort (sensor Gewenste modus van v0.5)."""
     p = plan if isinstance(plan, str) else "unavailable"
@@ -625,11 +656,16 @@ def bereken(
     vorige_modus: str | None,
     vorige_reeks: str | None,
     g: Regelgrenzen | None = None,
+    vol_geweest: bool | None = None,
 ) -> Planuitkomst:
     """Het hele planner-blok: planblok, plan, reeks, simulatie, gewenste modus.
 
     Ontbreekt iets, dan is het plan None (sensor niet beschikbaar), net als in
     v0.5: geen stille terugvalwaarden.
+
+    `vol_geweest`: na vol geen snel laden tot de batterij onder de herlaadgrens
+    zit; die kwartieren worden Alleen laden, dus zon mag altijd. None = zonder
+    die regel (v0.5).
     """
     blok = (
         begin_planblok(prijzen, inst.planblok_min)
@@ -649,8 +685,15 @@ def bereken(
     ):
         rest = rest_van_interval(prijzen, nu)
         plan = plan_maken(prijzen, invoer, bat, inst, vm, blok, rest, vorige_modus, g)
-        reeks = reeks_nu(plan, prijzen.kwartier_nu, vm, vorige_reeks)
-        sim = simuleren(plan, prijzen, invoer, bat, inst, vm, rest, reeks, g)
+        while True:
+            reeks = reeks_nu(plan, prijzen.kwartier_nu, vm, vorige_reeks)
+            sim = simuleren(plan, prijzen, invoer, bat, inst, vm, rest, reeks, g)
+            if vol_geweest is None or sim is None:
+                break
+            t = _laden_na_vol(plan, sim, bat, vol_geweest)
+            if t is None:
+                break
+            plan = plan[:t] + "H" + plan[t + 1 :]
     elif vm is not None and prijzen is not None:
         reeks = reeks_nu(None, prijzen.kwartier_nu, vm, vorige_reeks)
     modus = gewenste_modus(plan, prijzen, bat) if prijzen and bat else None
@@ -668,4 +711,5 @@ __all__ = [
     "Simulatie",
     "Vermogens",
     "bereken",
+    "is_vol_geweest",
 ]

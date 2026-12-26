@@ -38,6 +38,7 @@ Bronnen wijzig je later via **Configureren** bij de integratie. Instellingen en 
 - **Reeks:** duurt snel laden of ontladen meerdere kwartieren achter elkaar, dan krijgt Accupilot de modus Handmatig met het vermogen bij reeks.
 - **Naadloos:** een nieuwe opdracht vervangt de vorige direct.
 - **Vol** is het maximale laadpercentage van Accupilot. Bij een maximum van 100% laadt de batterij door tot Accupilot *Laadlimiet bereikt* meldt.
+- **Na vol** plant Accustrategie pas weer snel laden als de batterij meer dan 5 procent onder het maximum zit, bij 100% dus onder 95%. Laden op zonne-overschot mag altijd.
 - **Valt het plan weg,** dan loopt de opdracht nog 5 minuten door. Daarna geldt de eigen modus van Accupilot.
 - **Na een herstart van Home Assistant** geldt een paar seconden de eigen modus van Accupilot, tot het plan weer stuurt.
 - **Eerste dag:** het verbruik begint op 0 W en elk uur neemt de eerste meetdag de gemeten waarde over. Tot alle 24 uur gemeten zijn is het plan een schatting; zet *Strategie actief* liever pas daarna aan.

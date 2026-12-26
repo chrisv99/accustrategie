@@ -38,7 +38,7 @@ from .bronnen import (
     zon_op_onder,
 )
 from .kern.meten import meten
-from .kern.planner import Vermogens
+from .kern.planner import Vermogens, is_vol_geweest
 from .kern.prijzen import Prijzen
 from .kern.sturing import Actie, Stand, Sturing
 from .kern.werkelijk import tel_op
@@ -227,7 +227,19 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
                 return p.importprijs[ix], p.exportprijs[ix]
         return None
 
+    def _onthoud_vol(self) -> None:
+        """Bijhouden of de batterij vol is geweest; blijft na een herstart."""
+        g, ap = self.gegevens, self.accupilot
+        soc, max_soc = ap.getal(c.AP_SOC), ap.getal(c.AP_MAX_SOC)
+        if soc is None or max_soc is None:
+            return
+        vol = is_vol_geweest(g.vol_geweest, soc, max_soc)
+        if vol != g.vol_geweest:
+            g.vol_geweest = vol
+            self.opslag.bewaren()
+
     def _momentopname(self) -> Momentopname:
+        self._onthoud_vol()
         g = self.gegevens
         ap = self.accupilot
         zon_op, zon_onder = zon_op_onder(self.hass)
@@ -264,6 +276,7 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
             vermogen_nu=ap.getal(c.AP_VERMOGEN),
             vorige_modus=self._modus_nu(),
             vorige_reeks=self._vorige_reeks,
+            vol_geweest=g.vol_geweest,
         )
 
     def _modus_nu(self) -> str | None:
