@@ -1,5 +1,9 @@
 # Changelog
 
+## Nog niet uitgebracht
+
+- Dashboard: bij *Max. laden* en *Max. ontladen* staat alleen nog iets achter het vermogen als er een reeks loopt
+
 ## 0.4.0 (27 december 2026)
 
 - Bij een reeks stel je het laad- en ontlaadvermogen nu apart in. De waarde van *Vermogen bij reeks* wordt voor allebei overgenomen; gebruik je die instelling in een eigen dashboard of automatisering, pas dat dan aan
