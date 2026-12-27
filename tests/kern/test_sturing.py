@@ -125,7 +125,7 @@ def test_reserve_flipt_niet_tussen_ontladen_en_nul_op_de_meter():
         standen.append(stand(t, letter="X", reeks="Ontladen", soc=soc))
     draai(st, ap, standen)
     assert [(o.modus, o.vermogen) for _, o in ap.wissels] == [
-        ("Handmatig", -3500),
+        ("Snel ontladen", -3500),
         ("Nul op de meter", None),
     ]
 

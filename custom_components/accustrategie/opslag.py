@@ -10,7 +10,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.storage import Store
 
-from .const import DOMAIN, INSTELLINGEN, SCHAKELAARS
+from .const import DOMAIN, INSTELLINGEN, OUD_VERMOGEN_REEKS, SCHAKELAARS
 from .kern.meten import EERSTE_DAG, Apparaatmeting, Kwartiermeting
 from .kern.werkelijk import Dag, Werkelijk
 
@@ -92,7 +92,12 @@ def uit_dict(data: dict[str, Any] | None) -> Gegevens:
     g = Gegevens()
     if not data:
         return g
-    for k, v in (data.get("instellingen") or {}).items():
+    instellingen = dict(data.get("instellingen") or {})
+    if OUD_VERMOGEN_REEKS in instellingen:
+        oud = instellingen.pop(OUD_VERMOGEN_REEKS)
+        for k in ("laadvermogen_reeks", "ontlaadvermogen_reeks"):
+            instellingen.setdefault(k, oud)
+    for k, v in instellingen.items():
         if k in g.instellingen:
             g.instellingen[k] = None if v is None else float(v)
     for k, v in (data.get("schakelaars") or {}).items():

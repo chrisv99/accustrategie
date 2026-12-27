@@ -80,7 +80,6 @@ async def beide(hass, huis):
         "rendement_laden",
         "rendement_ontladen",
         "slijtagekosten",
-        "vermogen_bij_reeks",
         "btw",
         "energiebelasting",
         "opslag_leverancier",
@@ -92,6 +91,7 @@ async def beide(hass, huis):
         ("eigen_verbruik_batterij", "eigen_verbruik_in_rust"),
         ("laadvermogen_planning", "laadvermogen_los_kwartier"),
         ("ontlaadvermogen_planning", "ontlaadvermogen_los_kwartier"),
+        ("vermogen_bij_reeks", "laadvermogen_bij_reeks"),
     ):
         kopie(f"input_number.strategie_{oud}", f"number.accustrategie_{nieuw}")
     kopie("sensor.zendure_2400_ac_laadpercentage", "sensor.accupilot_laadpercentage")
@@ -137,7 +137,7 @@ async def test_zelfde_tekst_als_v05(hass, beide, zoek, bevat) -> None:
         oud = oud.replace(a, b)
 
     def kaal(t):
-        # Alleen de bronvermelding en, in een reeks, de modus Handmatig wijken af.
+        # Alleen de bronvermelding en de naam van de modus wijken af.
         t = re.sub(
             r"Elk kwartier bijgewerkt met de.*?gekozen\)|"
             r"Elk kwartier bijgewerkt met de.*?ingevuld\)",

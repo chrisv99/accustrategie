@@ -7,11 +7,12 @@ from dataclasses import dataclass
 from typing import Any
 
 from homeassistant.components.sensor import (
+    SensorDeviceClass,
     SensorEntity,
     SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.const import PERCENTAGE, EntityCategory
+from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfPower
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
@@ -19,7 +20,7 @@ from homeassistant.util import dt as dt_util
 from . import const as c
 from .coordinator import AccustrategieEntry, Coordinator
 from .entity import AccustrategieEntity
-from .kern.opdracht import NAAR_ACCUPILOT
+from .kern.opdracht import NAAR_ACCUPILOT, effectief
 from .kern.werkelijk import Dag
 
 DIAG = EntityCategory.DIAGNOSTIC
@@ -105,6 +106,25 @@ def _sturing(co: Coordinator) -> dict[str, Any]:
         "accupilot_sturing": ap.aan(c.AP_STURING),
         "eigen_modus": ap.tekst(c.AP_MODUS),
     }
+
+
+def _vermogen_nu(laden: bool) -> Sensor:
+    """Het laad- of ontlaadvermogen dat nu geldt: reeks of los kwartier."""
+
+    def nu(co: Coordinator) -> tuple[int, str] | None:
+        d = co.data
+        return d.vm and effectief(d.vm, d.uitkomst.reeks, co.sturing.lopend, laden)
+
+    wat = "laadvermogen" if laden else "ontlaadvermogen"
+    return Sensor(
+        key=f"{wat}_nu",
+        name=f"{wat.capitalize()} nu",
+        icon="mdi:battery-arrow-down" if laden else "mdi:battery-arrow-up",
+        native_unit_of_measurement=UnitOfPower.WATT,
+        device_class=SensorDeviceClass.POWER,
+        lees=lambda co: (x := nu(co)) and x[0],
+        attributen=lambda co: (x := nu(co)) and {"geldt_voor": x[1]},
+    )
 
 
 def _meting(co: Coordinator) -> dict[str, Any] | None:
@@ -209,6 +229,8 @@ SENSOREN = (
         icon="mdi:speedometer-medium",
         lees=lambda co: co.data.uitkomst.reeks,
     ),
+    _vermogen_nu(laden=True),
+    _vermogen_nu(laden=False),
     Sensor(
         key="sturing",
         name="Sturing",

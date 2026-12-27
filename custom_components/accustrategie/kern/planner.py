@@ -59,9 +59,10 @@ class Planinstellingen:
 
 @dataclass(frozen=True)
 class Vermogens:
-    """Vermogens in W: plafond laden en ontladen, en het reeksvermogen.
+    """Vermogens in W: plafond laden en ontladen, en het vermogen in een reeks.
 
-    `reeks` None = geen reeks (v0.5 zonder de reeks-aanvulling).
+    `reeks` None = geen reeks (v0.5 zonder de reeks-aanvulling). `reeks` geldt
+    voor laden, en ook voor ontladen zolang `reeks_ontlaad` None is (v0.5).
     """
 
     laad: float
@@ -71,6 +72,20 @@ class Vermogens:
     # aan laad/ontlaad (zo rekent v0.5). Bij Accupilot: max. (ont)laadvermogen.
     nom_laad: float | None = None
     nom_ontlaad: float | None = None
+    reeks_ontlaad: float | None = None
+
+    @property
+    def laad_in_reeks(self) -> float:
+        """Laadvermogen in een reeks, nooit meer dan bij een los interval."""
+        return self.laad if self.reeks is None else min(self.laad, self.reeks)
+
+    @property
+    def ontlaad_in_reeks(self) -> float:
+        """Ontlaadvermogen in een reeks, nooit meer dan bij een los interval."""
+        if self.reeks is None:
+            return self.ontlaad
+        w = self.reeks if self.reeks_ontlaad is None else self.reeks_ontlaad
+        return min(self.ontlaad, w)
 
 
 @dataclass(frozen=True)
@@ -201,9 +216,8 @@ def plan_maken(
     marge = inst.winstmarge
     wear = inst.slijtage
     rust = inst.eigen_verbruik / 1000
-    prk = vm.reeks / 1000 if vm.reeks is not None else None
-    pmax = min(vm.laad / 1000, prk) if prk is not None else vm.laad / 1000
-    pout = min(vm.ontlaad / 1000, prk) if prk is not None else vm.ontlaad / 1000
+    pmax = vm.laad_in_reeks / 1000
+    pout = vm.ontlaad_in_reeks / 1000
     plN = (vm.nom_laad if vm.nom_laad is not None else vm.laad) / 1000
     poN = (vm.nom_ontlaad if vm.nom_ontlaad is not None else vm.ontlaad) / 1000
     cap = bat.capaciteit
@@ -522,7 +536,6 @@ def simuleren(
     eta_o = inst.rend_ontladen / 100
     pmax = vm.laad / 1000
     pout = vm.ontlaad / 1000
-    prk = vm.reeks / 1000 if vm.reeks is not None else None
     cap = bat.capaciteit
     minsoc, maxsoc, soc = bat.min_soc, bat.max_soc, bat.soc
     U = cap * (maxsoc - minsoc) / 100
@@ -530,8 +543,8 @@ def simuleren(
     e0 = min(cap * (soc - minsoc) / 100, U)
     pms = pmax * dt
     pos = pout * dt
-    pmsR = min(pmax, prk) * dt if prk is not None else pms
-    posR = min(pout, prk) * dt if prk is not None else pos
+    pmsR = vm.laad_in_reeks / 1000 * dt
+    posR = vm.ontlaad_in_reeks / 1000 * dt
     pmsN = (vm.nom_laad / 1000 * dt) if vm.nom_laad is not None else pms
     posN = (vm.nom_ontlaad / 1000 * dt) if vm.nom_ontlaad is not None else pos
     en_nu = e0
@@ -559,7 +572,7 @@ def simuleren(
         sur = pvx - dr
         D, Z, M = (R, sur, 0) if g is None else _grenzen(g, R, sur, f * dt, t == kw)
         en = en_nu
-        inr = prk is not None and (
+        inr = vm.reeks is not None and (
             (t > 0 and dp[t - 1] == m)
             or (t + 1 < n and dp[t + 1] == m)
             or (

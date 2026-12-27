@@ -83,7 +83,7 @@ Na het installeren staat *Strategie actief* uit: het plan wordt berekend, maar e
 | Snel laden | Laadt ook van het net |
 | Snel ontladen | Ontlaadt ook naar het net |
 
-Duurt snel laden of ontladen meerdere kwartieren achter elkaar, dan geldt het *vermogen bij reeks*. Dat kun je lager zetten dan het vermogen voor een los kwartier.
+Duurt snel laden of ontladen meerdere kwartieren achter elkaar, dan geldt het *laadvermogen* of *ontlaadvermogen bij reeks*. Die kun je lager zetten dan het vermogen voor een los kwartier. Het dashboard toont welk vermogen op dit moment geldt.
 
 ### Verbruik leren
 

@@ -3,12 +3,12 @@
   Nul op de meter       -> Nul op de meter
   Alleen slim opladen   -> Alleen laden
   Alleen slim ontladen  -> Alleen ontladen
-  Snel opladen          -> Snel laden, of Handmatig +reeksvermogen in een reeks
-  Snel ontladen         -> Snel ontladen, of Handmatig -reeksvermogen in een reeks
+  Snel opladen          -> Snel laden
+  Snel ontladen         -> Snel ontladen
 
-Een los kwartier gebruikt het snelle vermogen van Accupilot. Is het
-planvermogen lager, dan gaat dat mee als `vermogen` (Accupilot neemt dan het
-laagste). In een reeks gaat de opdracht via Handmatig met het reeksvermogen.
+Het planvermogen gaat mee als `vermogen`; Accupilot neemt het laagste van dat
+en zijn eigen snelle vermogen. Een los kwartier op vol vermogen gaat zonder. In
+een reeks geldt het reeksvermogen; laden en ontladen hebben elk hun eigen.
 """
 
 from __future__ import annotations
@@ -33,6 +33,31 @@ class Opdracht:
     modus: str
     vermogen: int | None
     reden: str
+    in_reeks: bool = False
+
+
+def effectief(
+    vm: Vermogens, reeks: str, lopend: Opdracht | None, laden: bool
+) -> tuple[int, str]:
+    """Het vermogen dat nu geldt voor laden of ontladen, en waarom.
+
+    Een lopende opdracht gaat voor: die staat het hele kwartier vast, ook als
+    een instelling of het plan intussen wijzigt. Alleen een lager maximum van
+    de batterij werkt meteen door.
+    """
+    richting = 1 if laden else -1
+    if lopend is not None:
+        w = (lopend.vermogen or 0) * richting
+        in_reeks = lopend.in_reeks and w > 0
+        if w > 0:
+            grens = vm.nom_laad if laden else vm.nom_ontlaad
+            w = w if grens is None else int(min(w, grens))
+            return w, "Reeks" if in_reeks else "Los kwartier"
+    else:
+        in_reeks = reeks == ("Laden" if laden else "Ontladen")
+    if in_reeks:
+        return int(vm.laad_in_reeks if laden else vm.ontlaad_in_reeks), "Reeks"
+    return int(vm.laad if laden else vm.ontlaad), "Los kwartier"
 
 
 def opdracht_voor(
@@ -52,16 +77,16 @@ def opdracht_voor(
         return None
     if modus == "Snel laden":
         if reeks == "Laden" and vm.reeks is not None:
-            w = int(min(vm.laad, vm.reeks))
-            return Opdracht("Handmatig", w, f"reeks laden met {w} W")
+            w = int(vm.laad_in_reeks)
+            return Opdracht(modus, w, f"reeks laden met {w} W", True)
         w = int(vm.laad)
         return Opdracht(
             modus, w if w < snel_laadvermogen else None, "los kwartier snel laden"
         )
     if modus == "Snel ontladen":
         if reeks == "Ontladen" and vm.reeks is not None:
-            w = int(min(vm.ontlaad, vm.reeks))
-            return Opdracht("Handmatig", -w, f"reeks ontladen met {w} W")
+            w = int(vm.ontlaad_in_reeks)
+            return Opdracht(modus, -w, f"reeks ontladen met {w} W", True)
         w = int(vm.ontlaad)
         return Opdracht(
             modus,

@@ -2,6 +2,7 @@
 
 from datetime import datetime, timedelta
 
+from homeassistant.helpers import entity_registry as er
 import pytest
 
 from custom_components.accustrategie.kern.planner import Planuitkomst
@@ -46,12 +47,53 @@ async def test_dag_naadloos(hass, huis) -> None:
     assert len(set(huis.verloop)) > 1
 
 
-async def test_reeks_via_handmatig_los_via_snel(hass, huis) -> None:
+async def test_reeks_via_snel_met_reeksvermogen(hass, huis) -> None:
     await huis.start()
-    assert huis.doet() == "Handmatig 3500"
-    await zet(hass, "set_value", "number.accustrategie_vermogen_bij_reeks", value=3000)
+    assert huis.doet() == "Snel laden 3500"
+    nu = "sensor.accustrategie_laadvermogen_nu"
+    assert huis.staat(nu) == "3500"
+    assert hass.states.get(nu).attributes["geldt_voor"] == "Reeks"
+    assert huis.staat("sensor.accustrategie_ontlaadvermogen_nu") == "4000"
+    e = "number.accustrategie_{}_bij_reeks"
+    await zet(hass, "set_value", e.format("ontlaadvermogen"), value=2000)
+    await zet(hass, "set_value", e.format("laadvermogen"), value=3000)
+    assert huis.staat(nu) == "3500"  # de lopende opdracht staat dit kwartier vast
     await huis.loop(15)
-    assert huis.doet() == "Handmatig 3000"
+    assert huis.doet() == "Snel laden 3000"
+    assert huis.staat(nu) == "3000"
+
+
+async def test_maximum_van_de_batterij_geldt_direct(hass, huis) -> None:
+    await huis.start()
+    assert huis.doet() == "Snel laden 3500"
+    huis.ap("number", "max_laadvermogen", 2000)
+    huis.ap("number", "omvormer_max_ontladen", 1500)
+    await huis.loop(2)
+    assert huis.doet() == "Snel laden 2000"
+    assert huis.staat("sensor.accustrategie_laadvermogen_nu") == "2000"
+    huis.ap("number", "max_ontlaadvermogen", 2400)
+    await huis.loop(2)
+    assert huis.staat("sensor.accustrategie_ontlaadvermogen_nu") == "1500"
+
+
+async def test_oude_reeksinstelling_gesplitst(hass, huis, hass_storage) -> None:
+    """Van 0.3: één waarde gaat naar beide instellingen, de oude entiteit weg."""
+    await huis.start(actief=False)
+    entry = huis.entry
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+    inst = hass_storage[f"accustrategie.{entry.entry_id}"]["data"]["instellingen"]
+    del inst["laadvermogen_reeks"], inst["ontlaadvermogen_reeks"]
+    inst["vermogen_reeks"] = 3000.0
+    reg = er.async_get(hass)
+    oud = reg.async_get_or_create(
+        "number", "accustrategie", "accustrategie_vermogen_reeks", config_entry=entry
+    ).entity_id
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert reg.async_get(oud) is None
+    for k in ("laadvermogen", "ontlaadvermogen"):
+        assert huis.staat(f"number.accustrategie_{k}_bij_reeks") == "3000.0"
 
 
 async def test_externe_opdrachten_uit_en_aan(hass, huis) -> None:
@@ -66,7 +108,7 @@ async def test_externe_opdrachten_uit_en_aan(hass, huis) -> None:
     assert len(huis.staat("sensor.accustrategie_plan")) == 96  # rekent door
     huis.zet_extern(True)
     await hass.async_block_till_done()
-    assert huis.doet() == "Handmatig 3500"  # direct, zonder te wachten
+    assert huis.doet() == "Snel laden 3500"  # direct, zonder te wachten
 
 
 @pytest.mark.parametrize("extern", [True, False])
@@ -84,7 +126,7 @@ async def test_herstart(hass, huis, extern) -> None:
     assert huis.staat("switch.accustrategie_strategie_actief") == "on"
     assert huis.staat("number.accustrategie_btw") == "21.0"
     if extern:
-        assert huis.doet() == "Handmatig 3500"
+        assert huis.doet() == "Snel laden 3500"
     else:
         await huis.loop(10)
         assert len(huis.verstuurd) == n
@@ -98,7 +140,7 @@ async def test_accupilot_later_dan_wij(hass, huis) -> None:
     assert huis.verstuurd == []
     huis.ap("sensor", "laadpercentage", 20)
     await huis.loop(1, 15)
-    assert huis.doet() == "Handmatig 3500"
+    assert huis.doet() == "Snel laden 3500"
 
 
 async def test_plan_weg(hass, huis) -> None:
@@ -106,7 +148,7 @@ async def test_plan_weg(hass, huis) -> None:
     goed = hass.states.get("sensor.nordpool_test")
     hass.states.async_set("sensor.nordpool_test", "unavailable")
     await huis.loop(3)
-    assert huis.doet() == "Handmatig 3500"  # even weg: niets veranderen
+    assert huis.doet() == "Snel laden 3500"  # even weg: niets veranderen
     assert huis.staat("sensor.accustrategie_plan") == "unavailable"
     await huis.loop(4)
     assert huis.doet() == "eigen: Nul op de meter"
@@ -114,7 +156,7 @@ async def test_plan_weg(hass, huis) -> None:
     assert huis.staat("sensor.accustrategie_sturing") == "Geen plan"
     hass.states.async_set(goed.entity_id, goed.state, goed.attributes)
     await huis.loop(1)
-    assert huis.doet() == "Handmatig 3500"
+    assert huis.doet() == "Snel laden 3500"
 
 
 async def test_berekening_blijft_mislukken(hass, huis, monkeypatch) -> None:
@@ -136,14 +178,14 @@ async def test_versturen_mislukt_en_lukt_weer(hass, huis) -> None:
     assert "mislukt" in a["laatste_fout"]
     huis.stuk = False
     await huis.loop(1)
-    assert huis.doet() == "Handmatig 3500"
+    assert huis.doet() == "Snel laden 3500"
 
 
 async def test_vol_bij_laadlimiet(hass, huis) -> None:
     await huis.start()
     huis.ap("sensor", "laadpercentage", 100)
     await hass.async_block_till_done()
-    assert huis.doet() == "Handmatig 3500"  # 100% maar nog geen laadlimiet
+    assert huis.doet() == "Snel laden 3500"  # 100% maar nog geen laadlimiet
     huis.ap("sensor", "soc_limiet", "Laadlimiet bereikt")
     await hass.async_block_till_done()
     assert huis.doet() == "Alleen laden"

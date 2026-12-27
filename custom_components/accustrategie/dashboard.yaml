@@ -34,19 +34,25 @@ views:
         columns: 6
       name: Huidige modus batterij
       type: tile
-    - entity: number.accupilot_max_laadvermogen
+    - entity: sensor.accustrategie_laadvermogen_nu
       color: red
       grid_options:
         columns: 6
       icon: mdi:battery-arrow-down
       name: Max. laden
+      state_content:
+      - state
+      - geldt_voor
       type: tile
-    - entity: number.accupilot_max_ontlaadvermogen
+    - entity: sensor.accustrategie_ontlaadvermogen_nu
       color: green
       grid_options:
         columns: 6
       icon: mdi:battery-arrow-up
       name: Max. ontladen
+      state_content:
+      - state
+      - geldt_voor
       type: tile
     - entity: sensor.accustrategie_importprijs_nu
       color: red
@@ -2755,7 +2761,8 @@ views:
         {% set minsoc = states('number.accupilot_minimaal_laadpercentage') | float(0) %}
         {% set pin = [states('number.accustrategie_laadvermogen_los_kwartier') | float(0), states('number.accupilot_snel_laadvermogen') | float(0)] | min %}
         {% set pout = [states('number.accustrategie_ontlaadvermogen_los_kwartier') | float(0), states('number.accupilot_snel_ontlaadvermogen') | float(0)] | min %}
-        {% set prk = [states('number.accustrategie_vermogen_bij_reeks') | float(0), states('number.accupilot_max_laadvermogen') | float(0), states('number.accupilot_max_ontlaadvermogen') | float(0)] | min %}
+        {% set prl = [states('number.accustrategie_laadvermogen_bij_reeks') | float(0), states('number.accupilot_max_laadvermogen') | float(0)] | min %}
+        {% set pro = [states('number.accustrategie_ontlaadvermogen_bij_reeks') | float(0), states('number.accupilot_max_ontlaadvermogen') | float(0)] | min %}
         {% set soc_nu = states('sensor.accupilot_laadpercentage') | float(0) | round(0) | int %}
         {% set nowts = now().timestamp() %}{% set vandaag = now().strftime('%Y-%m-%d') %}
         {% set ok = n >= 2 and (plan | length) == n and (gc | length) == n and (sp | length) == n and state_attr(sm, 'start') == t0 and cap > 0 %}
@@ -2812,8 +2819,8 @@ views:
         {% if blk.m == 'H' and l.ac > 0.05 %}{% set le = later_ev | map(attribute='dst') | list %}{% set wy.t = wy.t + ['Ontlaadt nu niet: stroom kost nu gemiddeld ' ~ eur(pi_gem) ~ ', de batterij wordt bewaard voor ' ~ periode(le | min, le | max) ~ ' (gemiddeld <b>' ~ eur(l.v / l.ac) ~ '</b>).'] %}{% endif %}
         {% set vb = ns.blocks[loop.index0 + 1] if loop.index0 + 1 < (ns.blocks | length) else none %}{% if blk.m == 'H' and g_net.v <= 0.05 and vb and vb.m == 'C' and vb.s == e %}{% set vp = namespace(v=0) %}{% for t in range(vb.s, vb.e) %}{% set vp.v = vp.v + pi[t] %}{% endfor %}{% set vg = vp.v / (vb.e - vb.s) %}{% if vg < pi_gem %}{% set wy.t = wy.t + [('Het laden gaat ' ~ periode(vb.s, vb.e - 1) ~ ' verder, dan is het goedkoper (gemiddeld <b>' ~ eur(vg) ~ '</b>).') if l.ac > 0.05 else ('Laden pauzeert: stroom kost nu gemiddeld ' ~ eur(pi_gem) ~ ', het laden gaat verder ' ~ periode(vb.s, vb.e - 1) ~ ' voor gemiddeld <b>' ~ eur(vg) ~ '</b>.')] %}{% endif %}{% endif %}{% if blk.m == 'O' and p1 > minsoc + 1 %}{% set wy.t = wy.t + ['Zonne-overschot gaat naar het net: de batterij heeft die ruimte later beter nodig.'] %}{% endif %}
         {% if not wy.t %}{% if blk.m == 'N' and p1 <= minsoc + 1 %}{% set wy.t = ['De batterij zit op het minimum en wacht op zon of een goedkoper moment om te laden.'] %}{% elif blk.m == 'O' %}{% set wy.t = ['De batterij zit op het minimum; er is in deze periode niets te ontladen.'] %}{% elif blk.m == 'N' %}{% set wy.t = ['Volgt het verbruik en het zonne-overschot; er is in deze periode weinig te doen.'] %}{% else %}{% set wy.t = ['Er gaat in deze periode weinig energie in of uit de batterij.'] %}{% endif %}{% endif %}
-        {% set det = ((([pin, prk] | min) if inr else pin) | int ~ ' W') if blk.m == 'C' else (('max. ' ~ ((([pout, prk] | min) if inr else pout) | int) ~ ' W') if blk.m == 'X' else '') %}
-        <blockquote><font color="{{ x[0] }}"><ha-icon icon="{{ x[1] }}"></ha-icon></font> {% set eo = (b - 1) | timestamp_custom('%Y-%m-%d') != a | timestamp_custom('%Y-%m-%d') %}{% set be = b | timestamp_custom('%H:%M') %}<b>{{ a | timestamp_custom('%H:%M') }} – {{ ('morgen ' ~ be) if eo else be }}</b> <small>{{ duur(b - a) }}</small>{% if isnu %} <mark>nu</mark>{% endif %}<br><b>{{ x[2] }}</b>{% if det %} <small>· {{ det }}</small>{% endif %}{% set md = 'Handmatig' if inr and blk.m in ['C', 'X'] else x[3] %}{% if md != x[2] %} <small>· modus {{ md }}</small>{% endif %}<br>{{ bar(p1) }} <small>{{ p0 }}% → <b>{{ p1 }}%</b></small><br><small>{{ wy.t | join(' ') }}</small></blockquote>
+        {% set det = ((([pin, prl] | min) if inr else pin) | int ~ ' W') if blk.m == 'C' else (('max. ' ~ ((([pout, pro] | min) if inr else pout) | int) ~ ' W') if blk.m == 'X' else '') %}
+        <blockquote><font color="{{ x[0] }}"><ha-icon icon="{{ x[1] }}"></ha-icon></font> {% set eo = (b - 1) | timestamp_custom('%Y-%m-%d') != a | timestamp_custom('%Y-%m-%d') %}{% set be = b | timestamp_custom('%H:%M') %}<b>{{ a | timestamp_custom('%H:%M') }} – {{ ('morgen ' ~ be) if eo else be }}</b> <small>{{ duur(b - a) }}</small>{% if isnu %} <mark>nu</mark>{% endif %}<br><b>{{ x[2] }}</b>{% if det %} <small>· {{ det }}</small>{% endif %}{% if x[3] != x[2] %} <small>· modus {{ x[3] }}</small>{% endif %}<br>{{ bar(p1) }} <small>{{ p0 }}% → <b>{{ p1 }}%</b></small><br><small>{{ wy.t | join(' ') }}</small></blockquote>
         {% endfor %}
         <small>Bedragen zijn schattingen uit de planning, met de zonvoorspelling en het verbruiksprofiel. Wat het eerst geladen is, gaat er het eerst weer uit.</small>
       grid_options:
@@ -3198,8 +3205,10 @@ views:
         name: Laadvermogen – los kwartier
       - entity: number.accustrategie_ontlaadvermogen_los_kwartier
         name: Ontlaadvermogen – los kwartier
-      - entity: number.accustrategie_vermogen_bij_reeks
-        name: Laad- en ontlaadvermogen – reeks
+      - entity: number.accustrategie_laadvermogen_bij_reeks
+        name: Laadvermogen – reeks
+      - entity: number.accustrategie_ontlaadvermogen_bij_reeks
+        name: Ontlaadvermogen – reeks
       type: entities
     - heading: Rendement en verbruiksprofiel
       icon: mdi:home-lightning-bolt

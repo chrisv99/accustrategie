@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (27 december 2026)
+
+- Bij een reeks stel je het laad- en ontlaadvermogen nu apart in. De waarde van *Vermogen bij reeks* wordt voor allebei overgenomen; gebruik je die instelling in een eigen dashboard of automatisering, pas dat dan aan
+- Een reeks stuurt Accupilot nu ook met *Snel laden* of *Snel ontladen*, met het reeksvermogen erbij, in plaats van met *Handmatig*
+- Nieuwe sensoren *Laadvermogen nu* en *Ontlaadvermogen nu*: het vermogen dat op dit moment geldt, voor een reeks of een los kwartier
+- Het maximale laad- en ontlaadvermogen van Accupilot en van de omvormer geldt nu ook voor een los kwartier. Verlaag je het, dan werkt dat meteen door
+- Dashboard: *Max. laden* en *Max. ontladen* tonen het vermogen dat op dit moment geldt
+
 ## 0.3.2 (27 december 2026)
 
 - Na middernacht kiest Accustrategie pas om 00:01 een nieuwe modus. Tot dan loopt de vorige opdracht door. Zo stuurt hij niet een kwartier lang op een plan waarin prijzen en zonvoorspelling nog niet allemaal om zijn

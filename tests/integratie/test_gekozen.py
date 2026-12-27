@@ -11,7 +11,7 @@ def gekozen(hass) -> str:
 
 async def test_besluit_per_kwartier(hass, huis) -> None:
     await huis.start()
-    assert huis.doet() == "Handmatig 3500"
+    assert huis.doet() == "Snel laden 3500"
     g = gekozen(hass)
     assert len(g) == 96
     assert g == "...." + "C" + "." * 91  # 01:00, een laadreeks

@@ -51,6 +51,9 @@ class Momentopname:
     vorige_modus: str | None
     vorige_reeks: str | None
     vol_geweest: bool = False
+    # Grens van de omvormer zelf; None = niet gemeld, dan telt hij niet mee
+    omvormer_laad: float | None = None
+    omvormer_ontlaad: float | None = None
 
 
 @dataclass
@@ -86,6 +89,10 @@ RICHTING_W = 30  # onder dit vermogen staat de batterij stil
 
 def _alles(*w: float | None) -> bool:
     return all(x is not None for x in w)
+
+
+def _laagste(w: float, grens: float | None) -> float:
+    return w if grens is None else min(w, grens)
 
 
 def reken(m: Momentopname) -> Resultaat:
@@ -157,18 +164,23 @@ def reken(m: Momentopname) -> Resultaat:
     if _alles(
         i["laadvermogen_los"],
         i["ontlaadvermogen_los"],
-        i["vermogen_reeks"],
+        i["laadvermogen_reeks"],
+        i["ontlaadvermogen_reeks"],
         m.snel_laad,
         m.snel_ontlaad,
         m.max_laad,
         m.max_ontlaad,
     ):
+        # Het maximum van de batterij geldt overal, ook voor een los kwartier.
+        max_laad = _laagste(m.max_laad, m.omvormer_laad)
+        max_ontlaad = _laagste(m.max_ontlaad, m.omvormer_ontlaad)
         vm = Vermogens(
-            laad=min(i["laadvermogen_los"], m.snel_laad),
-            ontlaad=min(i["ontlaadvermogen_los"], m.snel_ontlaad),
-            reeks=min(i["vermogen_reeks"], m.max_laad, m.max_ontlaad),
-            nom_laad=m.max_laad,
-            nom_ontlaad=m.max_ontlaad,
+            laad=min(i["laadvermogen_los"], m.snel_laad, max_laad),
+            ontlaad=min(i["ontlaadvermogen_los"], m.snel_ontlaad, max_ontlaad),
+            reeks=min(i["laadvermogen_reeks"], max_laad),
+            reeks_ontlaad=min(i["ontlaadvermogen_reeks"], max_ontlaad),
+            nom_laad=max_laad,
+            nom_ontlaad=max_ontlaad,
         )
 
     g = None

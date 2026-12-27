@@ -8,7 +8,7 @@ from homeassistant.const import Platform
 
 DOMAIN = "accustrategie"
 NAAM = "Accustrategie"
-VERSIE = "0.3.2"
+VERSIE = "0.4.0"
 
 PLATFORMS = [Platform.NUMBER, Platform.SENSOR, Platform.SWITCH, Platform.TEXT]
 
@@ -62,7 +62,8 @@ INSTELLINGEN: tuple[Instelling, ...] = (
     Instelling("laadvermogen_los", "Laadvermogen los kwartier", 400, 12000, 10, "W", "mdi:battery-charging-high", v05="strategie_laadvermogen_planning"),
     Instelling("ontlaadvermogen_los", "Ontlaadvermogen los kwartier", 400, 12000, 10, "W", "mdi:battery-arrow-up", v05="strategie_ontlaadvermogen_planning"),
     # Bewust een eigen beginwaarde, niet uit v0.5: daar gold de fasebeperking nog.
-    Instelling("vermogen_reeks", "Vermogen bij reeks", 400, 12000, 10, "W", "mdi:speedometer-medium", begin=3500),
+    Instelling("laadvermogen_reeks", "Laadvermogen bij reeks", 400, 12000, 10, "W", "mdi:battery-charging-high", begin=3500),
+    Instelling("ontlaadvermogen_reeks", "Ontlaadvermogen bij reeks", 400, 12000, 10, "W", "mdi:battery-arrow-up", begin=3500),
     # Profiel
     Instelling("leertempo", "Leertempo verbruiksprofiel", 0, 30, 1, "% per dag", "mdi:school-outline", schuif=True, v05="strategie_profiel_leertempo"),
 )  # fmt: skip
@@ -87,6 +88,9 @@ SCHAKELAARS: tuple[Schakelaar, ...] = (
     Schakelaar("apparaat_morgen", "Apparaat morgen", "mdi:calendar-arrow-right", "strategie_apparaat_meenemen_morgen"),
 )  # fmt: skip
 
+# Tot en met 0.3 één instelling voor laden en ontladen samen
+OUD_VERMOGEN_REEKS = "vermogen_reeks"
+
 # Opslag van v0.5 (input_text), voor het overnemen
 V05_PROFIEL = "input_text.strategie_verbruiksprofiel_per_uur"
 V05_APPARAAT_PROFIEL = "input_text.strategie_apparaat_profiel_per_uur"
@@ -108,6 +112,8 @@ AP_MIN_SOC = ("number", "minimaal_laadpercentage")
 AP_MAX_SOC = ("number", "maximaal_laadpercentage")
 AP_MAX_LAAD = ("number", "max_laadvermogen")
 AP_MAX_ONTLAAD = ("number", "max_ontlaadvermogen")
+AP_OMVORMER_LAAD = ("number", "omvormer_max_laden")
+AP_OMVORMER_ONTLAAD = ("number", "omvormer_max_ontladen")
 AP_SNEL_LAAD = ("number", "snel_laadvermogen")
 AP_SNEL_ONTLAAD = ("number", "snel_ontlaadvermogen")
 AP_LADEN_STARTEN = ("number", "laden_starten_bij")

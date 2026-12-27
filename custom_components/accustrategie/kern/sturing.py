@@ -8,15 +8,17 @@ zelf koos. De regels hieronder zorgen dat dat alleen gebeurt als het moet.
    de opdracht en houdt die het hele kwartier vast. Een herberekening midden in
    het kwartier (nieuw percentage, nieuwe prijzen) verandert de opdracht niet;
    het nieuwe plan geldt vanaf het volgende kwartier.
-2. Twee uitzonderingen, alleen in één richting:
+2. Drie uitzonderingen, alleen in één richting:
    - snel laden of een laadreeks en de accu is vol: Alleen laden. Vol is het
      maximale percentage. Alleen bij een maximum van 100% wacht de sturing tot
      Accupilot 'Laadlimiet bereikt' meldt (SOC-limiet 1), zodat de accu af en
      toe echt helemaal vol laadt;
    - snel ontladen of een ontlaadreeks en de accu zit op de reserve:
-     Nul op de meter.
-   Dat blijft zo zolang het plan blijft laden of ontladen, ook in de volgende
-   kwartieren. Zakt een volle accu meer dan 3 procent, dan mag laden weer.
+     Nul op de meter;
+   - het maximum van de batterij wordt lager dan de lopende opdracht: dezelfde
+     opdracht met dat lagere vermogen.
+   Vol en reserve blijven zo zolang het plan blijft laden of ontladen, ook in
+   de volgende kwartieren. Zakt een volle accu meer dan 3 procent, dan mag laden weer.
 3. Vernieuwen: elke 5 minuten dezelfde opdracht met een duur van 12 minuten,
    en direct bij een nieuwe opdracht. Zo loopt een opdracht nooit af, ook niet
    als een vernieuwing een keer mislukt.
@@ -34,7 +36,7 @@ zelf koos. De regels hieronder zorgen dat dat alleen gebeurt als het moet.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .opdracht import Opdracht, opdracht_voor
 from .planner import RESERVE, Vermogens
@@ -173,18 +175,25 @@ class Sturing:
         """Binnen een kwartier: alleen van laden naar vol, of ontladen naar reserve."""
         if huidig is None:
             return None
-        laadt = huidig.modus == "Snel laden" or (
-            huidig.modus == "Handmatig" and (huidig.vermogen or 0) > 0
-        )
-        ontlaadt = huidig.modus == "Snel ontladen" or (
-            huidig.modus == "Handmatig" and (huidig.vermogen or 0) < 0
-        )
+        laadt = huidig.modus == "Snel laden"
+        ontlaadt = huidig.modus == "Snel ontladen"
         if laadt and _vol(s):
             self._vol = True
             return opdracht_voor("Alleen slim opladen", "Geen", s.vm, 0, 0)
         if ontlaadt and s.soc <= s.min_soc + RESERVE * 100:
             self._reserve = True
             return opdracht_voor("Nul op de meter", "Geen", s.vm, 0, 0)
+        if laadt or ontlaadt:
+            grens = s.vm.nom_laad if laadt else s.vm.nom_ontlaad
+            snel = s.snel_laadvermogen if laadt else s.snel_ontlaadvermogen
+            nu = snel if huidig.vermogen is None else abs(huidig.vermogen)
+            if grens is not None and grens < nu:
+                w = int(grens)
+                return replace(
+                    huidig,
+                    vermogen=w if laadt else -w,
+                    reden=f"{'laden' if laadt else 'ontladen'} met maximum van {w} W",
+                )
         return huidig
 
 

@@ -28,7 +28,8 @@ async def test_installeren(hass, huis) -> None:
     assert huis.staat("switch.accustrategie_strategie_actief") == "off"
     # Niets ingevuld: geen aangenomen waarden, dus geen prijzen en geen plan.
     assert huis.staat("number.accustrategie_btw") == "unknown"
-    assert huis.staat("number.accustrategie_vermogen_bij_reeks") == "3500"
+    assert huis.staat("number.accustrategie_laadvermogen_bij_reeks") == "3500"
+    assert huis.staat("number.accustrategie_ontlaadvermogen_bij_reeks") == "3500"
     for s in ("prijzen", "invoer", "plan", "simulatie"):
         assert huis.staat(f"sensor.accustrategie_{s}") == "unavailable"
     m = hass.states.get("sensor.accustrategie_controle").attributes["fouten"]
@@ -71,7 +72,7 @@ async def test_bronnen_wijzigen(hass, huis) -> None:
 
 def test_zelfde_grenzen_als_v05() -> None:
     oud = {**PAKKET["input_number"], **REEKS["input_number"]}
-    assert len(INSTELLINGEN) == 16
+    assert len(INSTELLINGEN) == 17
     for i in INSTELLINGEN:
         o = oud[i.v05 or "strategie_vermogen_bij_reeks"]
         assert (i.laag, i.hoog, i.stap) == (o["min"], o["max"], o["step"]), i.key
@@ -168,7 +169,7 @@ async def test_overnemen(hass, huis, bij_installatie) -> None:
         assert "Btw: 21 %" in r["overgenomen"]
     g = huis.co.gegevens
     assert g.instellingen["btw"] == 21
-    assert g.instellingen["vermogen_reeks"] == 3500  # besluit: niet uit v0.5
+    assert g.instellingen["laadvermogen_reeks"] == 3500  # besluit: niet uit v0.5
     assert g.instellingen["winstmarge"] is None
     assert not g.schakelaars["actief"]  # nooit vanzelf aan
     assert g.schakelaars["zonbonus"] and g.schakelaars["apparaat_vandaag"]

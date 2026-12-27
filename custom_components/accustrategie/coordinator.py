@@ -138,6 +138,19 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
             for k in (c.CONF_NORDPOOL, c.CONF_ZON_VANDAAG, c.CONF_ZON_MORGEN)
             if (e := self.bron(k))
         ]
+        # Een ander maximum werkt meteen door, ook in de lopende opdracht.
+        bronnen += [
+            e
+            for k in (
+                c.AP_MAX_LAAD,
+                c.AP_MAX_ONTLAAD,
+                c.AP_OMVORMER_LAAD,
+                c.AP_OMVORMER_ONTLAAD,
+                c.AP_SNEL_LAAD,
+                c.AP_SNEL_ONTLAAD,
+            )
+            if (e := self.accupilot.entiteit(k))
+        ]
         entry.async_on_unload(
             async_track_state_change_event(self.hass, bronnen, self._bron_gewijzigd)
         )
@@ -285,6 +298,8 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
             vorige_modus=self._modus_nu(),
             vorige_reeks=self._vorige_reeks,
             vol_geweest=g.vol_geweest,
+            omvormer_laad=ap.getal(c.AP_OMVORMER_LAAD),
+            omvormer_ontlaad=ap.getal(c.AP_OMVORMER_ONTLAAD),
         )
 
     def _modus_nu(self) -> str | None:
@@ -292,8 +307,6 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
         o = self.sturing.lopend
         if o is None:
             return self._vorige_modus
-        if o.modus == "Handmatig":
-            return "Snel opladen" if (o.vermogen or 0) > 0 else "Snel ontladen"
         return NAAR_PLANNER.get(o.modus)
 
     # ── Sturen ─────────────────────────────────────────────────────────────

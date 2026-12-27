@@ -26,8 +26,8 @@ Het meegeleverde dashboard werkt mee met elke nieuwe versie. Wil je het aanpasse
 | Voorzichtigheid zonvoorspelling | 0% = middenschatting, 100% = pessimistisch |
 | Rendement laden, ontladen | Waar het plan mee rekent. Het gemeten rendement van Accupilot staat er ter info bij |
 | Eigen verbruik in rust | Wat de batterij in rust zelf verbruikt |
-| Laad- en ontlaadvermogen los kwartier | Nooit meer dan het snelle vermogen van Accupilot |
-| Vermogen bij reeks | Bij twee of meer kwartieren achter elkaar |
+| Laad- en ontlaadvermogen los kwartier | Nooit meer dan het snelle en het maximale vermogen van Accupilot |
+| Laad- en ontlaadvermogen bij reeks | Bij twee of meer kwartieren achter elkaar. Nooit meer dan bij een los kwartier |
 | Leertempo verbruiksprofiel | 0 = niet bijleren, bijvoorbeeld tijdens vakantie |
 | Verbruiksprofiel, Apparaatprofiel per uur | 24 waarden in W, met de hand te wijzigen. Leeg = opnieuw leren |
 
@@ -36,7 +36,8 @@ Bronnen wijzig je later via **Configureren** bij de integratie. Instellingen en 
 ## Hoe de opdrachten werken
 
 - **Dagwissel:** om middernacht loopt de vorige opdracht nog een minuut door. Om 00:01 zijn alle prijzen en voorspellingen om en kiest hij de modus.
-- **Reeks:** duurt snel laden of ontladen meerdere kwartieren achter elkaar, dan krijgt Accupilot de modus Handmatig met het vermogen bij reeks.
+- **Reeks:** duurt snel laden of ontladen meerdere kwartieren achter elkaar, dan gaat de opdracht *Snel laden* of *Snel ontladen* met het laad- of ontlaadvermogen bij reeks.
+- **Maximum:** het maximale laad- en ontlaadvermogen van Accupilot en van de omvormer geldt altijd, ook voor een los kwartier. Verlaag je het, dan werkt dat meteen door in de lopende opdracht.
 - **Naadloos:** een nieuwe opdracht vervangt de vorige direct.
 - **Vol** is het maximale laadpercentage van Accupilot. Bij een maximum van 100% laadt de batterij door tot Accupilot *Laadlimiet bereikt* meldt.
 - **Na vol** plant Accustrategie pas weer snel laden als de batterij meer dan 5 procent onder het maximum zit, bij 100% dus onder 95%. Laden op zonne-overschot mag altijd.

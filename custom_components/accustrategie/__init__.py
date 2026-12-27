@@ -11,6 +11,7 @@ from homeassistant.core import (
     SupportsResponse,
 )
 from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import entity_registry as er
 import homeassistant.helpers.config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
@@ -57,6 +58,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: AccustrategieEntry) -> b
         hass.config_entries.async_update_entry(
             entry, data={k: v for k, v in entry.data.items() if k != c.CONF_OVERNEMEN}
         )
+    # De oude instelling is gesplitst; opslag.py nam de waarde al over.
+    reg = er.async_get(hass)
+    uid = f"{c.DOMAIN}_{c.OUD_VERMOGEN_REEKS}"
+    if oud := reg.async_get_entity_id("number", c.DOMAIN, uid):
+        reg.async_remove(oud)
     coordinator = Coordinator(hass, entry, opslag)
     entry.runtime_data = coordinator
     await coordinator.async_config_entry_first_refresh()
