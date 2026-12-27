@@ -24,6 +24,9 @@ zelf koos. De regels hieronder zorgen dat dat alleen gebeurt als het moet.
    blijft de laatste opdracht lopen zonder vernieuwing. Pas na 5 minuten zonder
    plan, of als het plan 16 minuten niet is bijgewerkt, stopt de sturing de
    opdracht: dan geldt de eigen modus van de gebruiker.
+   De eerste minuut na middernacht kiest de sturing nog niet: prijzen en
+   zonvoorspelling schuiven dan niet precies tegelijk een dag op. De lopende
+   opdracht gaat door en regel 2 blijft gelden.
 5. Externe opdrachten uit: niets sturen. Weer aan, Strategie actief aan of
    een herstart: direct de opdracht van het plan sturen.
 6. Strategie actief uit: één keer stoppen, daarna niets meer.
@@ -63,6 +66,7 @@ class Stand:
     # SOC-limiet van Accupilot: 0 normaal, 1 laadlimiet, 2 ontlaadlimiet;
     # None = onbekend (dan geldt alleen het percentage).
     soc_limiet: int | None = None
+    dagwissel: bool = False  # eerste minuut na middernacht: nog niet kiezen
 
 
 @dataclass(frozen=True)
@@ -116,7 +120,7 @@ class Sturing:
         if s.nu - s.plan_bijgewerkt >= PLAN_OUD_S:
             return self._stop()
 
-        if s.kwartier != self._kwartier:
+        if s.kwartier != self._kwartier and not s.dagwissel:
             self._kwartier = s.kwartier
             self._besluit = self._kies(s)
         else:

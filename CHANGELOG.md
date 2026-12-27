@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 (27 december 2026)
+
+- Na middernacht kiest Accustrategie pas om 00:01 een nieuwe modus. Tot dan loopt de vorige opdracht door. Zo stuurt hij niet een kwartier lang op een plan waarin prijzen en zonvoorspelling nog niet allemaal om zijn
+- Staat dezelfde dag even in beide zonvoorspellingen, dan telt de zon maar één keer
+
 ## 0.3.1 (26 december 2026)
 
 - Is de batterij vol geweest, dan plant Accustrategie pas weer snel laden als hij meer dan 5 procent onder het maximum zit (bij 100% dus onder 95%). Laden op zonne-overschot mag altijd

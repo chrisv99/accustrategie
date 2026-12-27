@@ -35,6 +35,7 @@ Bronnen wijzig je later via **Configureren** bij de integratie. Instellingen en 
 
 ## Hoe de opdrachten werken
 
+- **Dagwissel:** om middernacht loopt de vorige opdracht nog een minuut door. Om 00:01 zijn alle prijzen en voorspellingen om en kiest hij de modus.
 - **Reeks:** duurt snel laden of ontladen meerdere kwartieren achter elkaar, dan krijgt Accupilot de modus Handmatig met het vermogen bij reeks.
 - **Naadloos:** een nieuwe opdracht vervangt de vorige direct.
 - **Vol** is het maximale laadpercentage van Accupilot. Bij een maximum van 100% laadt de batterij door tot Accupilot *Laadlimiet bereikt* meldt.

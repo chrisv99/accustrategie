@@ -274,3 +274,37 @@ def test_maximum_onder_100_gewoon_het_percentage():
         (0, "Snel laden"),
         (300, "Alleen laden"),
     ]
+
+
+def test_dagwissel_kiest_pas_na_een_minuut() -> None:
+    """27 december: de eerste berekening na middernacht gaf even een fout plan."""
+    st, ap = Sturing(), NepAccupilot()
+    voor = [stand(T0 + t, "H") for t in range(0, 900, STAP)]
+    fout = [stand(T0 + 900 + t, "N", dagwissel=True) for t in (1, 30, 59)]
+    na = [stand(T0 + 960 + t, "H") for t in range(0, 840, STAP)]
+    draai(st, ap, [*voor, *fout, *na])
+    assert [o.modus for _, o in ap.wissels] == ["Alleen laden"]
+    assert not ap.terugval
+
+
+def test_dagwissel_kiest_daarna_wel_het_nieuwe_plan() -> None:
+    st, ap = Sturing(), NepAccupilot()
+    draai(st, ap, [stand(T0 + t, "H") for t in range(0, 900, STAP)])
+    draai(st, ap, [stand(T0 + 901, "N", dagwissel=True)])
+    assert ap.lopend.modus == "Alleen laden"
+    draai(st, ap, [stand(T0 + 960, "N")])
+    assert ap.lopend.modus == "Nul op de meter"
+
+
+def test_dagwissel_vol_stopt_het_laden_wel() -> None:
+    st, ap = Sturing(), NepAccupilot()
+    draai(st, ap, [stand(T0 + 870, "C", soc=99)])
+    assert ap.lopend.modus == "Snel laden"
+    draai(st, ap, [stand(T0 + 910, "C", soc=100, dagwissel=True)])
+    assert ap.lopend.modus == "Alleen laden"
+
+
+def test_start_tijdens_dagwissel_wacht() -> None:
+    st = Sturing()
+    assert st.stap(stand(T0 + 5, "N", dagwissel=True)) is None
+    assert st.stap(stand(T0 + 60, "N")).opdracht.modus == "Nul op de meter"

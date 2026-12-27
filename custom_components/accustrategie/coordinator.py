@@ -5,6 +5,7 @@
 - Sturen: na elke berekening, en direct bij een wijziging van Strategie
   actief, Externe opdrachten, het laadpercentage of de SOC-limiet. Alleen via
   accupilot.geef_opdracht en accupilot.stop_opdracht.
+  De eerste minuut na middernacht wacht de keuze tot alle bronnen om zijn.
 - Meten: elk kwartier om :00, :15, :30 en :45.
 """
 
@@ -127,6 +128,11 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
                 self.hass, self._async_kwartier, minute=[0, 15, 30, 45], second=0
             )
         )
+        entry.async_on_unload(
+            async_track_time_change(
+                self.hass, self._async_na_dagwissel, hour=0, minute=1, second=0
+            )
+        )
         bronnen = [
             e
             for k in (c.CONF_NORDPOOL, c.CONF_ZON_VANDAAG, c.CONF_ZON_MORGEN)
@@ -200,6 +206,8 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
         of de keuze van het plan als er niets gestuurd wordt.
         """
         ts, p = res.kwartier, res.prijzen
+        if self._dagwissel():
+            return
         if res.letter is None or ts is None or p is None:
             return
         g = self.gegevens
@@ -311,7 +319,18 @@ class Coordinator(DataUpdateCoordinator[Resultaat]):
             snel_laadvermogen=sl or 0,
             snel_ontlaadvermogen=so or 0,
             soc_limiet=ap.soc_limiet(c.AP_SOC_LIMIET),
+            dagwissel=self._dagwissel(),
         )
+
+    @staticmethod
+    def _dagwissel() -> bool:
+        """De eerste minuut na middernacht: de bronnen schuiven nog een dag op."""
+        lokaal = dt_util.now()
+        return lokaal.hour == 0 and lokaal.minute == 0
+
+    async def _async_na_dagwissel(self, _nu: datetime) -> None:
+        """Alle bronnen zijn om: opnieuw rekenen en de modus kiezen."""
+        await self.async_refresh()
 
     async def _async_stuur(self) -> None:
         async with self._slot:  # opdrachten in volgorde versturen

@@ -4,7 +4,8 @@ Vanaf het eerste interval van de prijzen tot het eind van morgen, ook als de
 prijzen van morgen er nog niet zijn.
   zon[i]      = (1 - z) x P50 + z x P10 van Solcast, z = zon-voorzichtigheid;
                 een Solcast-periode van 30 minuten gaat gelijk over de
-                intervallen erin
+                intervallen erin; een periode die in twee sensoren staat,
+                telt één keer
   verbruik[i] = verbruiksprofiel van het uur (W) x intervallengte, plus het
                 apparaatprofiel als het apparaat die dag meetelt
 """
@@ -87,8 +88,13 @@ def bereken_invoer(
     zw = voorzichtigheid / 100
     cnt = max(1800 // slot_s, 1)
     zon: list[float] = [0] * n
+    geteld: set[float] = set()
     for bron in zonbronnen:
         for f in bron or []:
+            # Rond middernacht staat dezelfde dag soms even in beide sensoren.
+            if f.start in geteld:
+                continue
+            geteld.add(f.start)
             ix = int((f.start - t0) // slot_s)
             p50 = als_getal(f.p50, 0)
             p10 = als_getal(f.p10, p50)

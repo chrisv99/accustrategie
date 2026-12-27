@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import UTC
 
+from custom_components.accustrategie.kern.invoer import Zonperiode, bereken_invoer
 from custom_components.accustrategie.kern.planner import bereken, is_vol_geweest
 
 from .maak import GRENZEN, INST, T0, VM_ACCUPILOT, bat, invoer, prijzen
@@ -75,3 +77,15 @@ def test_vol_geweest_onthoudt_tot_onder_de_grens():
         verloop.append(vol)
     assert verloop == [False, True, True, True, False, False]
     assert is_vol_geweest(False, 90, 90) and not is_vol_geweest(True, 84, 90)
+
+
+def test_zelfde_dag_in_twee_zonvoorspellingen_telt_een_keer() -> None:
+    """27 december: met dubbele zon ging hij om 00:00 onnodig ontladen."""
+    pr = prijzen([0.25] * 96)
+    dag = [Zonperiode(pr.start + i * 1800, 1.0, 1.0) for i in range(48)]
+    uit = [
+        bereken_invoer(pr, [400.0] * 24, b, 0, pr.start, UTC)
+        for b in ([dag, []], [dag, dag], [[], dag])
+    ]
+    assert uit[0].zon == uit[1].zon == uit[2].zon
+    assert sum(uit[0].zon) > 0

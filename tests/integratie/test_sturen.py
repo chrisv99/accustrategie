@@ -1,10 +1,11 @@
 """Sturen: naadloos, overrulen, herstart en een plan dat wegvalt."""
 
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 import pytest
 
 from custom_components.accustrategie.kern.planner import Planuitkomst
+from tests.v05.scenario import TZ
 
 
 async def zet(hass, dienst, e, **data):
@@ -170,3 +171,34 @@ async def test_oude_opdracht_komt_niet_terug(hass, huis) -> None:
 
 def test_planuitkomst_zonder_plan() -> None:
     assert Planuitkomst(None, None, "Geen", None, None).plan is None
+
+
+async def test_dagwissel_met_bronnen_die_na_elkaar_omgaan(hass, huis) -> None:
+    """27 december: Solcast vandaag was al om, Solcast morgen nog niet."""
+    huis.freezer.move_to(datetime(2026, 12, 21, 23, 40, 5, tzinfo=TZ))
+    huis.prijzen([0.10] * 96, [0.02] * 28 + [0.30] * 68)
+    huis.zon()
+    huis.accupilot(soc=60)
+    await huis.start()
+    await huis.naar(datetime(2026, 12, 21, 23, 59, 50, tzinfo=TZ))
+    voor, eind = huis.doet(), huis.eind
+    huis.verloop.clear()
+    middernacht = datetime(2026, 12, 22, 0, 0, 0, 300000, tzinfo=TZ)
+    huis.freezer.move_to(middernacht)
+    morgen = hass.states.get("sensor.zon_m")
+    hass.states.async_set("sensor.zon_v", "2", morgen.attributes)
+    await huis.naar(middernacht)
+    enkel = huis.co._res.invoer.zon
+    assert huis.doet() == voor
+    assert huis.eind >= eind and huis.eind - huis.nu().timestamp() > 300
+    assert huis.staat("sensor.accustrategie_plan")  # het plan blijft zichtbaar
+    # Nu gaan ook de andere bronnen om.
+    huis.zon()
+    huis.prijzen([0.02] * 28 + [0.30] * 68)
+    await huis.naar(datetime(2026, 12, 22, 0, 0, 40, tzinfo=TZ))
+    assert huis.doet() == voor and huis.co._res.invoer.zon[:96] == enkel[96:192]
+    assert huis.co.gegevens.gekozen.get(huis.co._res.kwartier) is None
+    await huis.naar(datetime(2026, 12, 22, 0, 1, 0, 100, tzinfo=TZ))
+    assert huis.co.gegevens.gekozen[huis.co._res.kwartier] == huis.co._res.letter
+    assert huis.co.sturing._kwartier == huis.co._res.kwartier
+    assert not any(v.startswith("eigen") for v in huis.verloop)
